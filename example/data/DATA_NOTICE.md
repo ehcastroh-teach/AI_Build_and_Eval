@@ -11,9 +11,11 @@ This folder holds the only data the end-to-end example reads. Nothing is downloa
 
 It is a byte-for-byte copy of the repository's `data/ames.csv` (the course copy, with the focal columns named `price` and `area`). Its SHA-256 is `e4da1dc91445cb6b798a7dcd6fdfe0a225659d10be7b298fd62513678fc0f5ab`, and `example/tests/test_numbers.py` checks it. The copy is here so this folder runs on its own.
 
+**Where this copy comes from.** The file appears to be the OpenIntro distribution of De Cock's data, not the original `AmesHousing` file. Evidence: its header starts `Order,PID,area,price,MS.SubClass,...`, so De Cock's `Gr.Liv.Area` and `SalePrice` carry the OpenIntro names `area` and `price`, and the [OpenIntro `ames` page](https://www.openintro.org/data/index.php?data=ames) (read 2026-12-07) describes 2,930 rows and 82 variables with those two column names. The builder compared the header and the shape to that description; the file was not compared byte for byte with a file downloaded from OpenIntro. It reached this repository through an Ames regression class activity.
+
 The sales file ends in July 2010, so 2010 is a partial year.
 
-**License: an open owner item.** No redistribution license for this data has been confirmed. It is included only so the example runs offline. The code and text licenses of this repository (`LICENSE`, `LICENSE-CONTENT` at the repository root) do not cover `ames.csv`. If you reuse the data, follow the terms of the original publication and cite De Cock (2011). Before this repository is made public, the owner must confirm that redistributing the file is allowed, or replace the copy with a download step.
+**License: an open owner item.** No redistribution license for this data has been confirmed. It is included only so the example runs offline. The code and text licenses of this repository (`LICENSE`, `LICENSE-CONTENT` at the repository root) do not cover `ames.csv`. If you reuse the data, follow the terms of the original publication and cite De Cock (2011). The repository is already public, so the owner must confirm that redistributing the file is allowed (OpenIntro's terms may settle it; they have not been read), or replace the copy with a download step.
 
 ## The invented parts
 
