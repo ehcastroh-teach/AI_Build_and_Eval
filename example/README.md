@@ -18,14 +18,14 @@ GodZillow, a home marketplace, and Reggie, its analyst assistant, are fictional.
 From the repository folder, on Windows, macOS or Linux:
 
 ```
-uv run python end_to_end/run.py
+uv run python example/run.py
 ```
 
-Then open `end_to_end/out/dashboard.html` in any browser (double-click it). Add `--open` to open it for you. It runs offline: no key, no account, no network. It takes a few seconds.
+Then open `example/out/dashboard.html` in any browser (double-click it). Add `--open` to open it for you. It runs offline: no key, no account, no network. It takes a few seconds.
 
-If you have already activated the course environment (the `.venv` that `uv sync` makes), `python end_to_end/run.py` does the same.
+If you have already activated the course environment (the `.venv` that `uv sync` makes), `python example/run.py` does the same.
 
-Do not want to run anything yet? A finished dashboard is already in `end_to_end/out/dashboard.html`.
+Do not want to run anything yet? A finished dashboard is already in `example/out/dashboard.html`.
 
 ## What you will see
 
@@ -74,7 +74,7 @@ The recording includes two realistic small-model mistakes, so you can watch the 
 
 ## Edit the request
 
-The request is `end_to_end/prompt.txt`. This is the shipped text:
+The request is `example/prompt.txt`. This is the shipped text:
 
 > Hi Reggie, happy Monday. Can you build the market dashboard for this week's sales meeting?
 >
@@ -84,7 +84,7 @@ The request is `end_to_end/prompt.txt`. This is the shipped text:
 >
 > Keep the summary short enough to read out loud, and make every number checkable.
 
-The recording answers exactly this request. If you change it and run in replay mode, the run stops with a plain message ("there is no recording for this request") instead of a wrong answer. To answer your own request, go live (next section). You can also keep the original untouched and point at your own file: `uv run python end_to_end/run.py --live --prompt my_request.txt`.
+The recording answers exactly this request. If you change it and run in replay mode, the run stops with a plain message ("there is no recording for this request") instead of a wrong answer. To answer your own request, go live (next section). You can also keep the original untouched and point at your own file: `uv run python example/run.py --live --prompt my_request.txt`.
 
 Try putting an email address in your request: the privacy guard stops the run before anything is sent.
 
@@ -93,13 +93,13 @@ Try putting an email address in your request: the privacy guard stops the run be
 Live mode sends the request to Gemini with your own free key. It is optional; nothing in the course needs it.
 
 1. Get a key in Google AI Studio and set it for this terminal. PowerShell: `$env:GEMINI_API_KEY = "your key"`. macOS or Linux: `export GEMINI_API_KEY="your key"`. Never paste it into a file in this repository. (See the repository README for making it permanent.)
-2. Run `uv run python end_to_end/run.py --live --open`.
+2. Run `uv run python example/run.py --live --open`.
 
 What changes, and what does not:
 
 - The model is the one in `config/settings.toml` (`under_test`). It is called through the course's adapter and live client: a disk cache in `cache/live/` (you never pay twice for the same request), a rate limit, retries, and a per-session call cap.
 - The same hooks run: the privacy guard before every call, and the budget guard caps the run at 8 model calls, 8 tool calls and 60,000 tokens. One run is about 6 calls.
-- The output goes to `end_to_end/out/live/`, so the shipped sample is never overwritten. Your run is also saved as a recording in `end_to_end/out/live/recording/`. Replay it later, offline, with `uv run python end_to_end/run.py --recordings end_to_end/out/live/recording`.
+- The output goes to `example/out/live/`, so the shipped sample is never overwritten. Your run is also saved as a recording in `example/out/live/recording/`. Replay it later, offline, with `uv run python example/run.py --recordings example/out/live/recording`.
 - A real model may not follow the reply contract, may skip a step, or may make different mistakes. The graders and the claims check will say so. That is the point.
 
 Live mode has not been run by the author of this folder (no key was used to build it). The course adapter it relies on is marked "never run" until the owner's first live check.
@@ -107,7 +107,7 @@ Live mode has not been run by the author of this folder (no key was used to buil
 ## Check it
 
 ```
-uv run pytest end_to_end/tests
+uv run pytest example/tests
 ```
 
 The tests run the whole pipeline from a clean folder and check that the dashboard is one self-contained file, that its numbers match an independent numpy and scipy recomputation, that the trace holds the hook block and the recovery, that the whole run works with network sockets blocked (and, on Linux, inside a namespace with no network at all), that the recording is up to date, and that the committed sample in `out/` matches a fresh run.

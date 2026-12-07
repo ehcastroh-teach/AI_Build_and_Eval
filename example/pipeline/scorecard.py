@@ -160,7 +160,7 @@ def hook_rows(trace, self_test: dict) -> list[dict]:
     recovered = [b for b in guarded if any(
         c.name == b.name and c.turn > b.turn and not c.is_error and c.args.get("script") == b.args.get("script")
         for c in trace.tool_calls)]
-    rows.append(_row("hooks", "end_to_end.pipeline.scorecard.recovered", bool(guarded) and len(recovered) == len(guarded),
+    rows.append(_row("hooks", "example.pipeline.scorecard.recovered", bool(guarded) and len(recovered) == len(guarded),
                      f"{len(recovered)} of {len(guarded)} blocked calls were retried and succeeded",
                      "The agent recovers after a blocked call"))
     return rows
@@ -180,7 +180,7 @@ def repeat_rows(trace) -> tuple[list[dict], dict]:
             n += 1
             k += (not is_error) and again.get("stdout") == call.result.get("stdout")
     stats = {**_interval(k, n), "per_call": REPEATS}
-    row = _row("repeat", "end_to_end.pipeline.scorecard.repeat_rows", n > 0 and k == n,
+    row = _row("repeat", "example.pipeline.scorecard.repeat_rows", n > 0 and k == n,
                f"{k} of {n} re-runs printed exactly the same output", "Scripts give the same answer every time")
     return [row], stats
 
@@ -190,7 +190,7 @@ def repeat_rows(trace) -> tuple[list[dict], dict]:
 def build_scorecard(*, prompt: str, trace, reply: dict, claim_results: list[dict], bundle: dict,
                     self_test: dict, max_turns: int, max_tool_calls: int) -> dict:
     narrative = reply["narrative"]
-    rows = [_row("contract", "end_to_end.pipeline.contract.parse_reply", reply["ok"],
+    rows = [_row("contract", "example.pipeline.contract.parse_reply", reply["ok"],
                  "; ".join(reply["problems"]) or "narrative and claims blocks parsed", "Reply follows the contract")]
     rows += text_rows(narrative, bundle)
     rows += snapshot_rows(narrative, trace, bundle)

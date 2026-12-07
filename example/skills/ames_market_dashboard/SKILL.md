@@ -2,7 +2,7 @@
 name: ames_market_dashboard
 description: Use when asked for a market dashboard, a neighborhood price comparison, or price versus size and quality from the Ames 2006-2010 sales file, with every number computed by script.
 ---
-<!-- Written for the end_to_end example. It builds on skills/ames_market_snapshot (same data rules, same name resolver idea) and adds a price model, intervals and a dashboard. -->
+<!-- Written for the example example. It builds on skills/ames_market_snapshot (same data rules, same name resolver idea) and adds a price model, intervals and a dashboard. -->
 
 # Ames market dashboard
 
@@ -14,18 +14,18 @@ round or compare numbers yourself: copy them from a script result in this sessio
 
 Scripts run from the repository root, so every path is relative to it:
 
-- the data file is `end_to_end/data/ames.csv`
-- the work folder for the data bundle is `end_to_end/out/work/`
+- the data file is `example/data/ames.csv`
+- the work folder for the data bundle is `example/out/work/`
 
 A path may not climb out of the repository and may not be absolute. The harness blocks such a call.
 
 ## Procedure
 
 1. Resolve every neighborhood the user named, in one call:
-   `scripts/resolve.py end_to_end/data/ames.csv "North Ames" "Old Town"`
+   `scripts/resolve.py example/data/ames.csv "North Ames" "Old Town"`
    Use the codes it prints. Read each warning: North Ames (NAmes) is not Northwest Ames (NWAmes).
 2. Compute everything in one call, with the codes joined by commas:
-   `scripts/analyze.py end_to_end/data/ames.csv --hoods NAmes,OldTown --out end_to_end/out/work/bundle.json`
+   `scripts/analyze.py example/data/ames.csv --hoods NAmes,OldTown --out example/out/work/bundle.json`
    If the user asks about one home, add `--home AREA QUALITY`, for example `--home 1800 7`.
 3. Read `references/narrative-contract.md` and write your final reply in exactly that shape: a short summary,
    then a list of claims, one per number you state.

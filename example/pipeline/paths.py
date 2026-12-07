@@ -5,7 +5,7 @@ from pathlib import Path
 
 from build_eval.config import REPO_ROOT
 
-HERE = Path(__file__).resolve().parent.parent          # the end_to_end folder
+HERE = Path(__file__).resolve().parent.parent          # the example folder
 PROMPT_FILE = HERE / "prompt.txt"                       # the request: edit this one
 SYSTEM_FILE = HERE / "prompts" / "system.txt"           # Reggie's standing instructions
 SKILLS_DIR = HERE / "skills"

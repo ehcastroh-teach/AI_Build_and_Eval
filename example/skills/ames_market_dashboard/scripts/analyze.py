@@ -2,7 +2,7 @@
 """Every number on the Monday market dashboard, computed from the Ames sales file. Standard library only.
 
 Usage:
-    python analyze.py end_to_end/data/ames.csv --hoods NAmes,OldTown,... --home 1800 7 --out end_to_end/out/work/bundle.json
+    python analyze.py example/data/ames.csv --hoods NAmes,OldTown,... --home 1800 7 --out example/out/work/bundle.json
 
 What it computes (and why each is done this way):
   per neighborhood   sales counts (all and arm's-length), the arm's-length median price with a 95% interval,

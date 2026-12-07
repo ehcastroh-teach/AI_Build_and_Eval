@@ -81,11 +81,11 @@ def test_the_planted_mistake_is_caught_and_nothing_else_fails(outputs):
 
 
 def test_committed_sample_output_is_up_to_date(pipeline_out):
-    """end_to_end/out/ is committed so students can open it without running anything. It must match a fresh run."""
+    """example/out/ is committed so students can open it without running anything. It must match a fresh run."""
     for name in ("dashboard.html", "run.json", "evals.json", "bundle.json", "monday_dashboard.jsonl"):
         committed = (E2E / "out" / name).read_bytes()
         assert committed == (pipeline_out / name).read_bytes(), (
-            f"out/{name} is stale. Fix: uv run python end_to_end/run.py, then commit end_to_end/out/")
+            f"out/{name} is stale. Fix: uv run python example/run.py, then commit example/out/")
 
 
 def test_skill_passes_the_repo_linter():

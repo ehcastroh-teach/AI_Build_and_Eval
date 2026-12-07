@@ -5,7 +5,7 @@ Adapted from skills/ames_market_snapshot/scripts/check_codes.py (same matching r
 in one call and prints one JSON object.
 
 Usage:
-    python resolve.py end_to_end/data/ames.csv "North Ames" "Old Town" ...
+    python resolve.py example/data/ames.csv "North Ames" "Old Town" ...
 
 For each name it prints the code, the full name, the number of sales, and a warning about look-alikes
 (North Ames is NAmes; Northwest Ames is NWAmes, a different place with different prices).

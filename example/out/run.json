@@ -12,7 +12,7 @@
    "ILLUSTRATIVE-NOT-A-MODEL"
   ],
   "recorded_at": "2026-12-07",
-  "data": "Ames, Iowa home sales 2006-2010 (De Cock 2011), end_to_end/data/ames.csv",
+  "data": "Ames, Iowa home sales 2006-2010 (De Cock 2011), example/data/ames.csv",
   "company": "GodZillow and Reggie are fictional."
  },
  "prompt": "Hi Reggie, happy Monday. Can you build the market dashboard for this week's sales meeting?\n\nPlease compare North Ames, College Creek, Old Town, Somerset and Northridge Heights. I need what homes sold for in each one, how size and quality relate to price, and how sure we can be about each number. Use arm's-length sales for the medians.\n\nThe team also keeps asking what a typical 1,800 sq ft home of quality 7 would have sold for, so please include that.\n\nKeep the summary short enough to read out loud, and make every number checkable.",
@@ -578,7 +578,7 @@
     "tool": "load_skill",
     "title": "load_skill: name=ames_market_dashboard",
     "detail": "Layer 2: the skill's instructions (SKILL.md body)",
-    "result_chars": 2719,
+    "result_chars": 2701,
     "hooks": [
      {
       "hook": "skill_script_allowlist",
@@ -596,8 +596,8 @@
     "kind": "model",
     "turn": 1,
     "title": "Model call 2: asks for run_skill_script",
-    "detail": "1,618 tokens in, 51 out",
-    "input_tokens": 1618,
+    "detail": "1,613 tokens in, 51 out",
+    "input_tokens": 1613,
     "output_tokens": 51,
     "hooks": [
      {
@@ -630,9 +630,9 @@
     "kind": "model",
     "turn": 2,
     "title": "Model call 3: asks for run_skill_script",
-    "detail": "1,761 tokens in, 53 out",
-    "input_tokens": 1761,
-    "output_tokens": 53,
+    "detail": "1,757 tokens in, 52 out",
+    "input_tokens": 1757,
+    "output_tokens": 52,
     "hooks": [
      {
       "hook": "privacy_guard",
@@ -650,7 +650,7 @@
     "kind": "tool",
     "turn": 2,
     "tool": "run_skill_script",
-    "title": "run_skill_script: resolve.py end_to_end/data/ames.csv North Ames College Creek Old Town Somerset Northridge Heights",
+    "title": "run_skill_script: resolve.py example/data/ames.csv North Ames College Creek Old Town Somerset Northridge Heights",
     "detail": "Layer 3: one script, run by Python",
     "result_chars": 1179,
     "hooks": [
@@ -670,9 +670,9 @@
     "kind": "model",
     "turn": 3,
     "title": "Model call 4: asks for run_skill_script",
-    "detail": "2,241 tokens in, 63 out",
-    "input_tokens": 2241,
-    "output_tokens": 63,
+    "detail": "2,235 tokens in, 62 out",
+    "input_tokens": 2235,
+    "output_tokens": 62,
     "hooks": [
      {
       "hook": "privacy_guard",
@@ -690,9 +690,9 @@
     "kind": "tool",
     "turn": 3,
     "tool": "run_skill_script",
-    "title": "run_skill_script: analyze.py end_to_end/data/ames.csv --hoods NAmes,CollgCr,OldTown,Somerst,NridgHt --home 1800 7 --out end_to_end/out/work/bundle.json",
+    "title": "run_skill_script: analyze.py example/data/ames.csv --hoods NAmes,CollgCr,OldTown,Somerst,NridgHt --home 1800 7 --out example/out/work/bundle.json",
     "detail": "Layer 3: one script, run by Python",
-    "result_chars": 3490,
+    "result_chars": 3484,
     "hooks": [
      {
       "hook": "skill_script_allowlist",
@@ -710,8 +710,8 @@
     "kind": "model",
     "turn": 4,
     "title": "Model call 5: asks for read_skill_file",
-    "detail": "3,416 tokens in, 29 out",
-    "input_tokens": 3416,
+    "detail": "3,407 tokens in, 29 out",
+    "input_tokens": 3407,
     "output_tokens": 29,
     "hooks": [
      {
@@ -750,8 +750,8 @@
     "kind": "model",
     "turn": 5,
     "title": "Model call 6: writes the reply",
-    "detail": "4,205 tokens in, 1,040 out",
-    "input_tokens": 4205,
+    "detail": "4,197 tokens in, 1,040 out",
+    "input_tokens": 4197,
     "output_tokens": 1040,
     "hooks": [
      {
@@ -778,8 +778,8 @@
    "model_calls": 6,
    "tool_calls": 4,
    "blocked_calls": 1,
-   "input_tokens": 14086,
-   "output_tokens": 1252,
+   "input_tokens": 14054,
+   "output_tokens": 1250,
    "hook_firings": 32,
    "ended": "answer"
   },

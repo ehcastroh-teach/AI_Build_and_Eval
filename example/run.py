@@ -2,9 +2,9 @@
 """The whole course in one run: a plain-English request becomes a checked, interactive dashboard.
 
 Usage (from the repository root, on Windows, macOS or Linux):
-    uv run python end_to_end/run.py            replay the recorded run (offline, no key, no network)
-    uv run python end_to_end/run.py --open     the same, then open the dashboard in your browser
-    uv run python end_to_end/run.py --live     run it for real on your own Gemini key (see README.md)
+    uv run python example/run.py            replay the recorded run (offline, no key, no network)
+    uv run python example/run.py --open     the same, then open the dashboard in your browser
+    uv run python example/run.py --live     run it for real on your own Gemini key (see README.md)
 
 What happens:
   1. prompt.txt is the request. Reggie (an agent: the repo's own loop in build_eval/agents/loop.py) gets it,
@@ -46,7 +46,7 @@ try:
     from build_eval.llm import LLMCallError, NoRecording, RecordingMismatch, SessionLimitReached
 except ImportError as exc:  # most often: plain `python` outside the course environment
     print(f"Could not load the course code ({exc}).\n"
-          "Fix: from the repository folder run `uv sync`, then `uv run python end_to_end/run.py`.", file=sys.stderr)
+          "Fix: from the repository folder run `uv sync`, then `uv run python example/run.py`.", file=sys.stderr)
     sys.exit(2)
 
 OUTPUTS = (paths.BUNDLE_NAME, paths.RUN_NAME, paths.EVALS_NAME, paths.DASHBOARD_NAME, f"{paths.EXPERIMENT}.jsonl")
@@ -100,9 +100,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Prompt -> agent -> skill -> scripts -> dashboard -> evals, in one run.")
     parser.add_argument("--live", action="store_true", help="call Gemini with your own key instead of replaying")
     parser.add_argument("--open", action="store_true", help="open the dashboard in your browser when it is done")
-    parser.add_argument("--out", type=Path, help="output folder (default: end_to_end/out, or end_to_end/out/live with --live)")
+    parser.add_argument("--out", type=Path, help="output folder (default: example/out, or example/out/live with --live)")
     parser.add_argument("--prompt", type=Path, default=paths.PROMPT_FILE,
-                        help="the request file (default: end_to_end/prompt.txt)")
+                        help="the request file (default: example/prompt.txt)")
     parser.add_argument("--recordings", type=Path, default=paths.RECORDED_DIR,
                         help="folder that holds monday_dashboard.jsonl (replay only)")
     args = parser.parse_args(argv)
@@ -130,7 +130,7 @@ def main(argv: list[str] | None = None) -> int:
         recording = args.recordings / f"{paths.EXPERIMENT}.jsonl"
         info = recording_info(recording)
         if info is None:
-            return fail(2, f"No recording at {recording}. Fix: run `uv run python end_to_end/make_recording.py`.")
+            return fail(2, f"No recording at {recording}. Fix: run `uv run python example/make_recording.py`.")
         model, recorded_at = info["model"], info["recorded_at"]
         if info["provenance"] == "illustrative":
             say(ILLUSTRATIVE_NOTE + " Tool and script calls run for real.")
@@ -155,9 +155,9 @@ def main(argv: list[str] | None = None) -> int:
         trace = agent.run(setup, prompt)
     except (RecordingMismatch, NoRecording) as exc:
         return fail(2, f"{exc}\n\nThe recording answers the request in prompt.txt exactly as shipped. If you edited "
-                       "prompt.txt (or a skill file), either undo the edit (the original text is in end_to_end/README.md, "
-                       "or run `git checkout end_to_end/prompt.txt`) or run it for real with --live "
-                       "(see end_to_end/README.md, 'Go live').")
+                       "prompt.txt (or a skill file), either undo the edit (the original text is in example/README.md, "
+                       "or run `git checkout example/prompt.txt`) or run it for real with --live "
+                       "(see example/README.md, 'Go live').")
     except SessionLimitReached as exc:
         return fail(1, str(exc))
     finally:
@@ -207,7 +207,7 @@ def main(argv: list[str] | None = None) -> int:
             "model": model,
             "model_ids": sorted({str(t["model_id"]) for t in turns}),
             "recorded_at": recorded_at,
-            "data": "Ames, Iowa home sales 2006-2010 (De Cock 2011), end_to_end/data/ames.csv",
+            "data": "Ames, Iowa home sales 2006-2010 (De Cock 2011), example/data/ames.csv",
             "company": "GodZillow and Reggie are fictional.",
         },
         "prompt": prompt,

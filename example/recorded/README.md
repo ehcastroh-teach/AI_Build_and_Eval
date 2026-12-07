@@ -18,7 +18,7 @@ What is staged in it, on purpose:
 Each request in the file is identified by a SHA-256 hash of the prompt, the conversation and the tool list. If you change `prompt.txt`, a skill file or a script's output, replay stops with a plain message instead of a wrong answer. To rebuild the file after such a change, run:
 
 ```
-uv run python end_to_end/make_recording.py
+uv run python example/make_recording.py
 ```
 
-`uv run python end_to_end/make_recording.py --check` (also run by the tests) fails if the file is out of date.
+`uv run python example/make_recording.py --check` (also run by the tests) fails if the file is out of date.

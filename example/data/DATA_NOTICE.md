@@ -9,7 +9,7 @@ This folder holds the only data the end-to-end example reads. Nothing is downloa
 - Paper: [Ames, Iowa: Alternative to the Boston Housing Data as an End of Semester Regression Project](https://jse.amstat.org/v19n3/decock.pdf)
 - Variable documentation: [Ames Data Documentation](https://jse.amstat.org/v19n3/decock/DataDocumentation.txt)
 
-It is a byte-for-byte copy of the repository's `data/ames.csv` (the course copy, with the focal columns named `price` and `area`). Its SHA-256 is `e4da1dc91445cb6b798a7dcd6fdfe0a225659d10be7b298fd62513678fc0f5ab`, and `end_to_end/tests/test_numbers.py` checks it. The copy is here so this folder runs on its own.
+It is a byte-for-byte copy of the repository's `data/ames.csv` (the course copy, with the focal columns named `price` and `area`). Its SHA-256 is `e4da1dc91445cb6b798a7dcd6fdfe0a225659d10be7b298fd62513678fc0f5ab`, and `example/tests/test_numbers.py` checks it. The copy is here so this folder runs on its own.
 
 The sales file ends in July 2010, so 2010 is a partial year.
 

@@ -8,7 +8,7 @@
  "graders": [
   {
    "section": "contract",
-   "grader": "end_to_end.pipeline.contract.parse_reply",
+   "grader": "example.pipeline.contract.parse_reply",
    "label": "Reply follows the contract",
    "passed": true,
    "detail": "narrative and claims blocks parsed"
@@ -176,14 +176,14 @@
   },
   {
    "section": "hooks",
-   "grader": "end_to_end.pipeline.scorecard.recovered",
+   "grader": "example.pipeline.scorecard.recovered",
    "label": "The agent recovers after a blocked call",
    "passed": true,
    "detail": "1 of 1 blocked calls were retried and succeeded"
   },
   {
    "section": "repeat",
-   "grader": "end_to_end.pipeline.scorecard.repeat_rows",
+   "grader": "example.pipeline.scorecard.repeat_rows",
    "label": "Scripts give the same answer every time",
    "passed": true,
    "detail": "6 of 6 re-runs printed exactly the same output"

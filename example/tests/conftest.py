@@ -16,7 +16,7 @@ RUN = E2E / "run.py"
 
 
 def run_pipeline(*args: str, timeout: int = 240) -> subprocess.CompletedProcess:
-    """Run end_to_end/run.py in a fresh interpreter, the way a student does."""
+    """Run example/run.py in a fresh interpreter, the way a student does."""
     return subprocess.run([sys.executable, str(RUN), *args], capture_output=True, text=True, encoding="utf-8",
                           errors="replace", timeout=timeout, check=False)
 

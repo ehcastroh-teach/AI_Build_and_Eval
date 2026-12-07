@@ -38,5 +38,5 @@ constraint-dependencies = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "example/tests"]
 addopts = "-q"

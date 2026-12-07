@@ -2,8 +2,8 @@
 """Write recorded/monday_dashboard.jsonl: the ILLUSTRATIVE recording that run.py replays.
 
 Usage:
-    uv run python end_to_end/make_recording.py            write the recording
-    uv run python end_to_end/make_recording.py --check    write it to a temporary folder and compare (exit 1 if it differs)
+    uv run python example/make_recording.py            write the recording
+    uv run python example/make_recording.py --check    write it to a temporary folder and compare (exit 1 if it differs)
 
 No model is called. pipeline/illustrative.py plays Reggie with a fixed policy, inside the repo's real loop, with
 the real hooks, and the skill's scripts really run against data/ames.csv. Its final summary is filled from the
@@ -76,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
             same = committed.is_file() and committed.read_bytes() == written.read_bytes()
             print("=== Verdict ===")
             print("PASS - the committed recording is up to date." if same else
-                  "FAIL - the recording would change. Run: uv run python end_to_end/make_recording.py")
+                  "FAIL - the recording would change. Run: uv run python example/make_recording.py")
             return 0 if same else 1
         print(f"Wrote {paths.rel(written)}: {trace.n_model_calls} illustrative model turns, "
               f"{len(trace.tool_calls)} tool calls run for real, {len(trace.blocked_calls)} blocked by a hook.")
