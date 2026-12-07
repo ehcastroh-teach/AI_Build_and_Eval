@@ -44,11 +44,13 @@ echo instead, delete the .venv folder first.
 :check_venv
 rem The programs inside .venv hold the absolute path of the folder they were
 rem built in, so a moved folder leaves them broken. .venv\course_folder.txt
-rem remembers the folder; when it differs, the environment is rebuilt.
+rem remembers the folder; when it differs, the environment is rebuilt. Python
+rem writes and compares that note (as UTF-8): cmd's echo would store a folder
+rem name with an accented letter in the console code page. If the .venv python
+rem cannot even start, the answer is also "rebuild".
 if not exist ".venv" goto :find_uv
-set "STAMPED="
-if exist ".venv\course_folder.txt" set /p STAMPED=<".venv\course_folder.txt"
-if /i "%STAMPED%"=="%HERE%" goto :find_uv
+".venv\Scripts\python.exe" scripts\venv_stamp.py check >nul 2>&1
+if not errorlevel 1 goto :find_uv
 echo.
 echo The Python environment (.venv) was built for another folder or by hand,
 echo so it is being rebuilt for this one. This takes a minute.
@@ -87,8 +89,8 @@ echo.
 echo Step 1 of 3: installing the course packages. The first run takes a few minutes.
 "%UV%" sync --frozen
 if errorlevel 1 goto :fail_sync
-if not exist ".venv" goto :stamp_done
->".venv\course_folder.txt" echo %HERE%
+if not exist ".venv\Scripts\python.exe" goto :stamp_done
+".venv\Scripts\python.exe" scripts\venv_stamp.py write
 :stamp_done
 
 echo.

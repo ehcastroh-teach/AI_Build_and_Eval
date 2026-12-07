@@ -180,10 +180,14 @@ def check_environment_location(root: Path) -> CheckResult:
     if not venv.is_dir():
         return _ok("no .venv folder here (uv keeps the environment elsewhere or builds it on first run)")
     stamp = venv / STAMP_NAME
-    try:
-        stamped = stamp.read_text(encoding="utf-8").strip() if stamp.is_file() else ""
-    except OSError:
-        stamped = ""
+    stamped, unreadable = "", False
+    if stamp.is_file():
+        try:
+            stamped = stamp.read_bytes().decode("utf-8").strip()
+        except (OSError, UnicodeDecodeError):
+            # Written by something that is not UTF-8 (for example cmd's echo in a console code page, with an accented
+            # folder name). We cannot tell what it says, so it is "unknown": not a failure and not a crash.
+            unreadable = True
     if stamped and os.path.normcase(os.path.realpath(stamped)) != os.path.normcase(os.path.realpath(root)):
         return _fail(f"The .venv was built for another folder ({stamped}), not this one.", STALE_FIX)
     target = venv_script_python(venv)
@@ -192,6 +196,13 @@ def check_environment_location(root: Path) -> CheckResult:
         there = os.path.normcase(os.path.realpath(target.parent.parent))
         if there != here:
             return _fail(f"The .venv points at another folder ({target.parent.parent}), not this one.", STALE_FIX)
+        return _ok("the .venv belongs to this folder")
+    if unreadable:
+        return _warn(
+            "The note in .venv that says which folder it was built for cannot be read, so it was not checked.",
+            "Fix: if jupyter stops with 'No such file or directory' after you moved the course folder, delete the "
+            "folder named .venv inside it and start the launcher again.",
+        )
     return _ok("the .venv belongs to this folder")
 
 

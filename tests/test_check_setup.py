@@ -220,3 +220,40 @@ def test_venv_check_fails_on_a_stamp_for_another_folder(tmp_path):
 def test_move_advice_always_says_to_delete_the_venv(tmp_path):
     result = cs.check_path_length(tmp_path / ("a" * 100), windows=True)
     assert result.status == "warn" and ".venv" in result.fix
+
+
+# ---------------------------------------------------------------- an accented folder name and a stamp that is not UTF-8
+
+CP850_STAMP = "D:\\cours\\Jos\u00e9\\course".encode("cp850")  # what cmd's echo stores for an accented path
+
+
+def test_a_stamp_that_is_not_utf8_does_not_crash_check_setup(tmp_path):
+    """The round 2 crash: UnicodeDecodeError 'utf-8' codec can't decode byte 0x82, uncaught, so check_setup died."""
+    with pytest.raises(UnicodeDecodeError):
+        CP850_STAMP.decode("utf-8")  # the premise: these bytes are not valid UTF-8
+    (tmp_path / ".venv").mkdir()
+    (tmp_path / ".venv" / cs.STAMP_NAME).write_bytes(CP850_STAMP)
+    result = cs.check_environment_location(tmp_path)  # used to raise
+    assert result.status == "warn" and "cannot be read" in result.message  # unknown, not stale and not a crash
+    assert ".venv" in result.fix
+
+
+def test_an_unreadable_stamp_does_not_hide_a_stale_venv_that_can_be_seen_another_way(tmp_path):
+    old = tmp_path.parent / "old_location"
+    _fake_venv(tmp_path, old / ".venv" / "bin" / "python")
+    (tmp_path / ".venv" / cs.STAMP_NAME).write_bytes(CP850_STAMP)
+    assert cs.check_environment_location(tmp_path).status == "fail"
+
+
+def test_an_unreadable_stamp_with_a_matching_venv_is_fine(tmp_path):
+    _fake_venv(tmp_path, tmp_path / ".venv" / "bin" / "python")
+    (tmp_path / ".venv" / cs.STAMP_NAME).write_bytes(CP850_STAMP)
+    assert cs.check_environment_location(tmp_path).status == "ok"
+
+
+def test_main_exits_cleanly_with_an_unreadable_stamp(tmp_path, monkeypatch, capsys):
+    (tmp_path / ".venv").mkdir()
+    (tmp_path / ".venv" / cs.STAMP_NAME).write_bytes(CP850_STAMP)
+    monkeypatch.setattr(cs, "REPO_ROOT", tmp_path)
+    cs.main([])  # must not raise; the ames file is missing in tmp_path, so the exit code is not the point
+    assert "Traceback" not in capsys.readouterr().out

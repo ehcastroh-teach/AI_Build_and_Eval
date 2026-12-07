@@ -44,7 +44,7 @@ Do one install, then double-click a launcher or type two commands. You need no P
      uv run python -m jupyterlab orientation.ipynb
      ```
 
-   If you move the course folder after the first setup, delete the `.venv` folder inside it before you start again. The programs inside `.venv` remember the folder they were built in, so after a move `uv run jupyter lab` stops with "No such file or directory". The launchers notice a move and rebuild `.venv` for you, and `check_setup` reports it; when you start by hand, delete `.venv` yourself and run `uv sync`.
+   If you move the course folder after the first setup, delete the `.venv` folder inside it before you start again. The programs inside `.venv` remember the folder they were built in, so after a move `uv run jupyter lab` stops with "No such file or directory". The launchers notice a move and rebuild `.venv` for you, and `check_setup` reports it; when you start by hand, delete `.venv` yourself and run `uv sync`. A `.venv` you built by hand before the first launcher run has no note of its folder, so the first launcher run rebuilds it once (about a minute). On Windows that note is written by Python (`scripts/venv_stamp.py`), so accented letters in the folder name are safe.
 
    The first `uv sync` downloads Python and the packages from the internet (this needs a connection once). After that, everything runs offline. Open `orientation.ipynb` first. It checks your setup and explains each line it prints.
 
