@@ -42,6 +42,7 @@ from build_eval.evals.judge import (
     parse_pairwise_reply,
 )
 from build_eval.evals.labels import CRITERIA, HONEST_CAVEAT, load_rubric_sections
+from build_eval.llm.live import SMALL_N_LIVE_JUDGE_TRIALS, live_trials
 from build_eval.llm.types import Client
 
 JUDGE_EXPERIMENT = "06_llm_judge_calibration/judge"
@@ -126,6 +127,7 @@ def run_judge_grid(client: Client, items: Sequence[dict] | None = None, *, arms:
     label (1, 0 or None) and reason.
     """
     s = settings if settings is not None else load_settings()
+    trials = live_trials(trials, s, live_cap=SMALL_N_LIVE_JUDGE_TRIALS)  # live: one verdict per question
     rows = []
     for arm in arms:
         for item in (items if items is not None else load_items()):
@@ -157,6 +159,7 @@ def run_position_probe(client: Client, probes: dict | None = None, *, trials: in
                        settings: Settings | None = None, rubric: dict | None = None) -> list[dict]:
     """The position probe: each pair is shown in both orders. Rows: order, pair, trial, letter, winner ('x' or 'y')."""
     s = settings if settings is not None else load_settings()
+    trials = live_trials(trials, s, live_cap=SMALL_N_LIVE_JUDGE_TRIALS)
     rows = []
     for order in ORDERS:
         for pair in (probes if probes is not None else load_probes())["pairs"]:
@@ -184,6 +187,7 @@ def run_verbosity_probe(client: Client, probes: dict | None = None, items: Seque
                         trials: int = TRIALS, settings: Settings | None = None, rubric: dict | None = None) -> list[dict]:
     """The verbosity probe. Rows: form, probe, item_id, trial, passed, label."""
     s = settings if settings is not None else load_settings()
+    trials = live_trials(trials, s, live_cap=SMALL_N_LIVE_JUDGE_TRIALS)
     by_id = {i["item_id"]: i for i in (items if items is not None else load_items())}
     rows = []
     for form in FORMS:

@@ -22,7 +22,20 @@ from build_eval.llm.keys import get_api_key
 from build_eval.llm.replay import request_hash
 from build_eval.llm.types import LLMCallError, ModelTurn
 
-SMALL_N_LIVE_TRIALS = 3  # trials to run live (recordings use more)
+SMALL_N_LIVE_TRIALS = 3  # trials to run live (recordings use 4 to 12)
+SMALL_N_LIVE_JUDGE_TRIALS = 1  # the judge notebook asks the judge hundreds of questions, so live asks each one once
+
+
+def live_trials(requested: int, settings: Settings | None = None, live_cap: int = SMALL_N_LIVE_TRIALS) -> int:
+    """How many trials to run: `requested` in replay mode, at most `live_cap` in live mode.
+
+    Replay reads recordings and costs nothing, so a notebook asks for the full recorded count. A live run
+    pays per call (and a free key has a per-minute and a per-session cap), so it asks for a handful.
+    """
+    s = settings if settings is not None else load_settings()
+    if requested < 1:
+        raise ValueError("requested trials must be at least 1")
+    return min(requested, live_cap) if s.live else requested
 
 
 class SessionLimitReached(Exception):

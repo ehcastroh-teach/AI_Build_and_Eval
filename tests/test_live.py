@@ -119,3 +119,47 @@ def test_token_bucket_waits_only_when_empty():
     assert waited == pytest.approx(30.0) and slept == [pytest.approx(30.0)]
     now[0] += 60  # a quiet minute refills the bucket
     assert bucket.take() == 0.0
+
+
+# ---------------------------------------------------------------- live uses far fewer trials
+
+def test_live_trials_is_the_full_count_in_replay_and_small_when_live():
+    from build_eval.llm import SMALL_N_LIVE_JUDGE_TRIALS, SMALL_N_LIVE_TRIALS, live_trials
+
+    replay = _settings(live=False)
+    live = _settings(live=True)
+    assert live_trials(6, replay) == 6
+    assert live_trials(6, live) == SMALL_N_LIVE_TRIALS == 3
+    assert live_trials(2, live) == 2  # never more than asked for
+    assert live_trials(3, live, live_cap=SMALL_N_LIVE_JUDGE_TRIALS) == 1
+    with pytest.raises(ValueError):
+        live_trials(0, live)
+
+
+def test_judge_notebook_helpers_ask_a_live_judge_once_per_question():
+    """In live mode the 06 grid, position and verbosity probes must not make the 432 recorded-size calls."""
+    from build_eval.evals import calibrate
+
+    class CountingClient:
+        def __init__(self):
+            self.n = 0
+            self.trials = set()
+
+        def generate(self, **kw):
+            self.n += 1
+            self.trials.add(kw["trial"])
+            return ModelTurn(text="{}", provenance="real", model_id="m")
+
+    live = _settings(live=True)
+    replay = _settings(live=False)
+    counts = {}
+    for label, s in (("live", live), ("replay", replay)):
+        total = 0
+        for run in (calibrate.run_judge_grid, calibrate.run_position_probe, calibrate.run_verbosity_probe):
+            client = CountingClient()
+            run(client, settings=s)
+            assert client.trials == ({0} if label == "live" else {0, 1, 2})
+            total += client.n
+        counts[label] = total
+    assert counts["replay"] == 432  # 288 judge + 72 position + 72 verbosity
+    assert counts["live"] == 144

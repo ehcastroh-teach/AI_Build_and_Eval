@@ -13,7 +13,13 @@ from build_eval.config import Settings, load_settings
 from build_eval.hooks.registry import Hooks, RunBlocked
 from build_eval.llm.hooked import HookedClient
 from build_eval.llm.keys import get_api_key, key_status
-from build_eval.llm.live import SMALL_N_LIVE_TRIALS, LiveClient, SessionLimitReached
+from build_eval.llm.live import (
+    SMALL_N_LIVE_JUDGE_TRIALS,
+    SMALL_N_LIVE_TRIALS,
+    LiveClient,
+    SessionLimitReached,
+    live_trials,
+)
 from build_eval.llm.replay import (
     MISMATCH_MESSAGE,
     NoRecording,
@@ -51,7 +57,7 @@ def get_client(
 
 __all__ = [
     "Client", "FunctionCall", "HookedClient", "LLMCallError", "LiveClient", "MISMATCH_MESSAGE", "ModelTurn",
-    "NoRecording", "RecordingMismatch", "ReplayClient", "RunBlocked", "SMALL_N_LIVE_TRIALS", "ScriptedClient",
-    "SessionLimitReached", "Usage", "get_api_key", "get_client", "key_status", "make_record",
+    "NoRecording", "RecordingMismatch", "ReplayClient", "RunBlocked", "SMALL_N_LIVE_JUDGE_TRIALS", "SMALL_N_LIVE_TRIALS", "ScriptedClient",
+    "SessionLimitReached", "Usage", "get_api_key", "get_client", "key_status", "live_trials", "make_record",
     "request_hash", "turn_from_record",
 ]
