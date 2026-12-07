@@ -175,3 +175,8 @@ def test_no_course_text_calls_kappa_undefined_for_one_constant_rater():
         text = file.read_text(encoding="utf-8")
         for phrase in wrong:
             assert phrase not in text, f"{file.name} still says: {phrase}"
+
+
+def test_a_constant_rater_gives_exactly_zero_not_a_rounding_residue():
+    assert stats.cohen_kappa([1] * 5 + [0] * 5, [0] * 10) == 0.0
+    assert stats.cohen_kappa([0] * 10, [1] * 5 + [0] * 5) == 0.0

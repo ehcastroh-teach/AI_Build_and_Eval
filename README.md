@@ -36,7 +36,7 @@ Do one install, then double-click a launcher or type two commands. You need no P
    - Linux: the same `curl` line as macOS.
 3. **Start the course.**
    - Windows: double-click `start_windows.bat`.
-   - macOS: double-click `start_mac.command`. The file is committed with its executable bit, so a clone or a GitHub ZIP should keep it. Two different things can still stop a double-click. If macOS says the file is from an unidentified developer, right-click it, choose Open, then confirm (that only gets past Gatekeeper). If you see "you do not have appropriate access privileges", a copy tool dropped the executable bit and right-click and Open will not fix it. In both cases open Terminal in the folder and run `sh start_mac.command`: it needs no executable bit, and it also works on Linux and for unzipped copies. This launcher has not been tried on a real Mac yet.
+   - macOS: double-click `start_mac.command`. The file is committed with its executable bit. A clone keeps it, and so does the macOS Archive Utility on a GitHub ZIP, but some other unzip tools drop it. Two different things can still stop a double-click. If macOS says the file is from an unidentified developer, right-click it, choose Open, then confirm (that only gets past Gatekeeper). If you see "you do not have appropriate access privileges", a copy tool dropped the executable bit and right-click and Open will not fix it. In both cases open Terminal in the folder and run `sh start_mac.command`: it needs no executable bit, and it also works on Linux and for unzipped copies. This launcher has not been tried on a real Mac yet.
    - Any system, by hand, from the repo folder:
 
      ```bash

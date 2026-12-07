@@ -19,8 +19,9 @@
 #     "quarantined" and macOS may refuse it with a message about an
 #     unidentified developer. Right-click (or Control-click) this file, choose
 #     Open, then click Open in the dialog. You only have to do this once.
-#   - The executable bit: this file is committed with it, so a clone or a
-#     GitHub ZIP should keep it. If some copy tool dropped it, you see "you
+#   - The executable bit: this file is committed with it. A clone keeps it, and
+#     so does macOS Archive Utility on a GitHub ZIP; some other unzip tools
+#     drop it. If yours did, you see "you
 #     do not have appropriate access privileges", and right-click > Open does
 #     NOT fix that. Use the fallback below, which needs no executable bit.
 # The fallback that always works:

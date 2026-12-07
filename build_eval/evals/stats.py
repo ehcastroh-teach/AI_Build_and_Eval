@@ -184,7 +184,8 @@ def cohen_kappa(a: Sequence, b: Sequence) -> float:
     pe = a_yes * b_yes + (1 - a_yes) * (1 - b_yes)
     if math.isclose(pe, 1.0):
         return float("nan")
-    return (po - pe) / (1.0 - pe)
+    kappa = (po - pe) / (1.0 - pe)
+    return 0.0 if abs(kappa) < 1e-12 else kappa  # a rater that never varies gives exactly 0, not -7.9e-17
 
 
 def simulate_binomial(p: float, n: int, reps: int, seed: int) -> np.ndarray:

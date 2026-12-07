@@ -4,7 +4,8 @@
 # Job "checks" runs the full gate on a normal checkout. Job "zip_copy" repeats
 # the environment build and the notebooks from an unzipped copy placed in a
 # deep Downloads path, the way a student who clicked "Download ZIP" would
-# have it (no git history, no executable bits, a doubled folder name).
+# have it (no git history, a doubled folder name, and the executable bits dropped
+# the way some unzip tools drop them; macOS Archive Utility would keep them).
 #
 # The pinned action versions were looked up on 2026-12-07:
 #   astral-sh/setup-uv   v10.4.2  (latest release tag that day)
