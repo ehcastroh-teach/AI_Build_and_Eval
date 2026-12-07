@@ -10,6 +10,7 @@ The two main helpers:
 """
 from __future__ import annotations
 
+import io
 import textwrap
 from pathlib import Path
 
@@ -205,3 +206,19 @@ def save_figure(fig: Figure, target: Path) -> Path:
     target.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(target, format="png", dpi=DPI, metadata={"Software": None}, facecolor="white")
     return target
+
+
+def same_image(a: bytes, b: bytes) -> bool:
+    """True when two PNGs hold exactly the same pixels (same mode, same size, same decoded bytes).
+
+    WHY: the pixels are what a student compares, but the PNG file bytes also depend on the deflate library inside
+    Pillow, which differs by platform (the Windows and macOS wheels bundle zlib-ng, the Linux wheel uses the system
+    zlib). The same picture is therefore a different file on each OS. Equal bytes are accepted at once; otherwise
+    the decoded pixels must match exactly, with no tolerance, so a changed digit or a moved label still fails.
+    """
+    if a == b:
+        return True
+    from PIL import Image  # Pillow comes with matplotlib, which this module already needs
+
+    with Image.open(io.BytesIO(a)) as first, Image.open(io.BytesIO(b)) as second:
+        return first.mode == second.mode and first.size == second.size and first.tobytes() == second.tobytes()

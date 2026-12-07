@@ -19,7 +19,7 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 from expected import hw_b  # noqa: E402
-from expected.common import save_figure  # noqa: E402
+from expected.common import same_image, save_figure  # noqa: E402
 
 NOTEBOOKS = {
     "hw05": "skills_as_folders_homework",
@@ -80,7 +80,7 @@ def test_images_in_assets_are_current():
         for stem, func in hw_b.RENDERERS.items():
             fresh = save_figure(func(), Path(tmp) / f"{stem}_expected.png").read_bytes()
             on_disk = REPO_ROOT / "assets" / f"{stem}_expected.png"
-            assert on_disk.is_file() and on_disk.read_bytes() == fresh, f"{stem} is out of date: re-run scripts/make_expected_outputs.py"
+            assert on_disk.is_file() and same_image(on_disk.read_bytes(), fresh), f"{stem} is out of date: re-run scripts/make_expected_outputs.py"
 
 
 @pytest.mark.parametrize("stem", sorted(NOTEBOOKS.values()))

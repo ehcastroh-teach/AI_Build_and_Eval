@@ -43,7 +43,7 @@ for _folder in (_HERE.parent, _HERE):  # the repo root (for build_eval) and scri
 
 from build_eval.config import path as repo_path  # noqa: E402
 from expected import MODULES  # noqa: E402
-from expected.common import save_figure  # noqa: E402
+from expected.common import same_image, save_figure  # noqa: E402
 
 SUFFIX = "_expected.png"
 
@@ -131,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
             with tempfile.TemporaryDirectory() as tmp:
                 fresh = render_all(Path(tmp), args.only, renderers)
                 stale = [image_name(s) for s, f in fresh.items()
-                         if not (assets / f.name).is_file() or (assets / f.name).read_bytes() != f.read_bytes()]
+                         if not (assets / f.name).is_file() or not same_image((assets / f.name).read_bytes(), f.read_bytes())]
             for name in stale:
                 print(f"  out of date or missing: assets/{name}")
             print(f"checked {len(fresh)} image(s), {len(stale)} out of date or missing")

@@ -109,7 +109,7 @@ def test_the_committed_images_are_what_the_solutions_draw(maker, renderers):
         for stem, file in maker.render_all(Path(tmp), renderers=renderers).items():
             committed = ASSETS / maker.image_name(stem)
             assert committed.is_file(), f"assets/{committed.name} is missing: run scripts/make_expected_outputs.py"
-            assert committed.read_bytes() == file.read_bytes(), f"assets/{committed.name} is out of date"
+            assert maker.same_image(committed.read_bytes(), file.read_bytes()), f"assets/{committed.name} is out of date"
 
 
 @pytest.mark.parametrize("stem", HOMEWORKS_A)
@@ -150,3 +150,25 @@ def test_check_mode_reports_an_out_of_date_image(maker, renderers):
     with tempfile.TemporaryDirectory() as tmp:
         result = subprocess.run([sys.executable, str(SCRIPT), "--check", "--out", tmp], capture_output=True, text=True, encoding="utf-8", check=False)
         assert result.returncode == 1 and "NEEDS ATTENTION" in result.stdout
+
+
+def _png(pixels, level):
+    import io
+
+    from PIL import Image
+
+    image = Image.new("RGB", (40, 40), "white")
+    for xy in pixels:
+        image.putpixel(xy, (10, 20, 30))
+    buffer = io.BytesIO()
+    image.save(buffer, format="PNG", compress_level=level)
+    return buffer.getvalue()
+
+
+def test_same_image_ignores_the_compressor_but_not_a_single_pixel(maker):
+    """The PNG bytes differ by platform (zlib vs zlib-ng); the pixels must still match exactly."""
+    plain, packed = _png([(3, 4)], 0), _png([(3, 4)], 9)
+    assert plain != packed  # the premise: same picture, different file bytes
+    assert maker.same_image(plain, packed)
+    assert not maker.same_image(plain, _png([(3, 5)], 0))  # one pixel moved
+    assert not maker.same_image(plain, _png([], 0))  # one pixel missing

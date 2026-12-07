@@ -1,6 +1,7 @@
 """The first-run smoke test: each check, the exit code, and the key never being shown."""
 
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -180,6 +181,16 @@ def test_real_repo_run_never_crashes(capsys):
 
 # ---------------------------------------------------------------- a moved folder leaves a stale .venv
 
+# A POSIX venv keeps its entry points in .venv/bin as scripts whose first line names the Python that built them, and
+# check_environment_location reads that line to spot a moved folder (venv_script_python). A Windows venv has no such
+# script: its entry points are .exe launchers in .venv/Scripts, so there is nothing to read, and the Windows launcher
+# relies on the course_folder.txt stamp instead (covered by the stamp tests below, which run on every OS).
+posix_venv_only = pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="a Windows venv has no #! script in .venv/bin; the moved-folder check there is the stamp file, tested separately",
+)
+
+
 def _fake_venv(root, python_path, stamp=None, exec_style=False):
     scripts = root / ".venv" / "bin"
     scripts.mkdir(parents=True)
@@ -201,6 +212,7 @@ def test_venv_check_passes_for_a_venv_built_here(tmp_path):
     assert cs.check_environment_location(tmp_path).status == "ok"
 
 
+@posix_venv_only
 @pytest.mark.parametrize("exec_style", [False, True])
 def test_venv_check_fails_when_the_folder_was_moved(tmp_path, exec_style):
     old = tmp_path.parent / "old_location"
@@ -238,6 +250,7 @@ def test_a_stamp_that_is_not_utf8_does_not_crash_check_setup(tmp_path):
     assert ".venv" in result.fix
 
 
+@posix_venv_only
 def test_an_unreadable_stamp_does_not_hide_a_stale_venv_that_can_be_seen_another_way(tmp_path):
     old = tmp_path.parent / "old_location"
     _fake_venv(tmp_path, old / ".venv" / "bin" / "python")
@@ -245,6 +258,7 @@ def test_an_unreadable_stamp_does_not_hide_a_stale_venv_that_can_be_seen_another
     assert cs.check_environment_location(tmp_path).status == "fail"
 
 
+@posix_venv_only
 def test_an_unreadable_stamp_with_a_matching_venv_is_fine(tmp_path):
     _fake_venv(tmp_path, tmp_path / ".venv" / "bin" / "python")
     (tmp_path / ".venv" / cs.STAMP_NAME).write_bytes(CP850_STAMP)
