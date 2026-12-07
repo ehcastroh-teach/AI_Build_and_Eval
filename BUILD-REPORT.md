@@ -33,9 +33,9 @@ All rows ran at the head of the `review-fixes` branch, from a clean working tree
 
 | Check | Command | Exit | Secs | Last line |
 |---|---|---|---|---|
-| uv sync | `uv sync --frozen` | 0 | 0 | Checked 130 packages in 0.66ms |
-| dependency contract | `bash <teach-skill>/scripts/check_dependency_contract.sh .` | 0 | 1 | PASS - dependency contract satisfied (toolchain and project layers are separate). |
-| check_dependencies | `uv run python scripts/check_dependencies.py` | 0 | 0 | Dependency contract: OK (layout, interpreter, imports, stale-refs, installers) |
+| uv sync | `uv sync --frozen` | 0 | 0 | Checked 130 packages in 0.64ms |
+| dependency contract | `bash <teach-skill>/scripts/check_dependency_contract.sh .` | 0 | 0 | PASS - dependency contract satisfied (toolchain and project layers are separate). |
+| check_dependencies | `uv run python scripts/check_dependencies.py` | 0 | 1 | Dependency contract: OK (layout, interpreter, imports, stale-refs, installers) |
 | check_portability | `uv run python scripts/check_portability.py` | 0 | 0 | PASS - names, paths, line endings, secrets and wheels look portable. |
 | check_no_emdash | `bash <teach-skill>/scripts/check_no_emdash.sh .` | 0 | 0 | PASS - no em-dashes found. |
 | check_source_citations | `python3 <teach-skill>/scripts/check_source_citations.py .` | 0 | 0 | PASS - all notebooks have Sources Consulted with URLs and dates. |
@@ -48,7 +48,7 @@ All rows ran at the head of the `review-fixes` branch, from a clean working tree
 | validate_notebook 04_human_labels_and_agreement.ipynb | `uv run python <teach-skill>/scripts/validate_notebook.py 04_human_labels_and_agreement.ipynb` | 0 | 0 |   [PASS] kernel metadata: ok |
 | validate_notebook 05_skills_as_folders.ipynb | `uv run python <teach-skill>/scripts/validate_notebook.py 05_skills_as_folders.ipynb` | 0 | 0 |   [PASS] kernel metadata: ok |
 | validate_notebook 06_llm_judge_calibration.ipynb | `uv run python <teach-skill>/scripts/validate_notebook.py 06_llm_judge_calibration.ipynb` | 0 | 0 |   [PASS] kernel metadata: ok |
-| validate_notebook 07_hooks_and_guardrails.ipynb | `uv run python <teach-skill>/scripts/validate_notebook.py 07_hooks_and_guardrails.ipynb` | 0 | 0 |   [PASS] kernel metadata: ok |
+| validate_notebook 07_hooks_and_guardrails.ipynb | `uv run python <teach-skill>/scripts/validate_notebook.py 07_hooks_and_guardrails.ipynb` | 0 | 1 |   [PASS] kernel metadata: ok |
 | validate_notebook 08_eval_suite_capstone.ipynb | `uv run python <teach-skill>/scripts/validate_notebook.py 08_eval_suite_capstone.ipynb` | 0 | 0 |   [PASS] kernel metadata: ok |
 | validate_notebook agents_tool_loop_homework.ipynb | `uv run python <teach-skill>/scripts/validate_notebook.py agents_tool_loop_homework.ipynb` | 0 | 0 |   [PASS] no API key literals: ok |
 | validate_notebook code_graders_and_small_samples_homework.ipynb | `uv run python <teach-skill>/scripts/validate_notebook.py code_graders_and_small_samples_homework.ipynb` | 0 | 0 |   [PASS] no API key literals: ok |
@@ -69,8 +69,8 @@ All rows ran at the head of the `review-fixes` branch, from a clean working tree
 | --help label | `uv run python scripts/label.py --help` | 0 | 1 | Exit codes: 0 saved, 1 problem with the data, 2 usage error. |
 | --help judge_calibrate | `uv run python scripts/judge_calibrate.py --help` | 0 | 1 | Exit codes: 0 ok, 1 problem with the data, 2 usage error or unreadable labels. |
 | --help record_runs | `uv run python scripts/record_runs.py --help` | 0 | 0 | usage error. |
-| --help regrade | `uv run python scripts/regrade.py --help` | 0 | 1 | Exit codes: 0 ok, 1 problems with the data, 2 could not run. |
-| --help run_eval | `uv run python scripts/run_eval.py --help` | 0 | 0 | Exit codes: 0 ok, 1 problems with the data, 2 usage error. |
+| --help regrade | `uv run python scripts/regrade.py --help` | 0 | 0 | Exit codes: 0 ok, 1 problems with the data, 2 could not run. |
+| --help run_eval | `uv run python scripts/run_eval.py --help` | 0 | 1 | Exit codes: 0 ok, 1 problems with the data, 2 usage error. |
 | --help check_recordings | `uv run python scripts/check_recordings.py --help` | 0 | 0 | PASS - no recordings to validate |
 | --help check_portability | `uv run python scripts/check_portability.py --help` | 0 | 0 |   --root ROOT  repo root (default: this repo) |
 | --help run_all_notebooks | `uv run python scripts/run_all_notebooks.py --help` | 0 | 0 |   --fail-fast           stop at the first failing notebook |
@@ -79,16 +79,16 @@ All rows ran at the head of the `review-fixes` branch, from a clean working tree
 | sh -n start_mac.command | `sh -n start_mac.command` | 0 | 0 |  |
 | fixtures --check | `uv run python scripts/build_fixtures.py --check` | 0 | 0 | desk fixtures: up to date |
 | fixtures rebuild | `uv run python scripts/build_fixtures.py` | 0 | 0 | wrote data/desk/roster.json (1.9 KB) |
-| recordings generator run 1 | `uv run python scripts/make_illustrative_recordings.py` | 0 | 5 | PASS - 20 experiment(s) built, 2193 illustrative records |
+| recordings generator run 1 | `uv run python scripts/make_illustrative_recordings.py` | 0 | 4 | PASS - 20 experiment(s) built, 2193 illustrative records |
 | recordings generator run 2 | `uv run python scripts/make_illustrative_recordings.py` | 0 | 4 | PASS - 20 experiment(s) built, 2193 illustrative records |
-| regrade run 1 | `uv run python scripts/regrade.py` | 0 | 3 | PASS - 20 experiment(s) regraded, 7764 rows written to results.csv |
-| regrade run 2 | `uv run python scripts/regrade.py` | 0 | 4 | PASS - 20 experiment(s) regraded, 7764 rows written to results.csv |
+| regrade run 1 | `uv run python scripts/regrade.py` | 0 | 4 | PASS - 20 experiment(s) regraded, 7764 rows written to results.csv |
+| regrade run 2 | `uv run python scripts/regrade.py` | 0 | 3 | PASS - 20 experiment(s) regraded, 7764 rows written to results.csv |
 | regrade byte-identical | `cmp <scratch>/results1.csv cache/results.csv` | 0 | 0 |  |
 | expected images current (--check) | `uv run python scripts/make_expected_outputs.py --check` | 0 | 9 | PASS - 139 image(s) are current |
 | expected images rebuild | `uv run python scripts/make_expected_outputs.py` | 0 | 8 | PASS - 139 image(s) written to assets/ |
 | tree clean after generators | `bash -c cd '.' && s=$(git status --short / grep -v '^ M BUILD-REPORT.md\/^ M HANDOFF.md\/^ M README.md' ); test -z "$s" && echo 'clean (only docs differ)' // { echo "$s"; exit 1; }` | 0 | 0 | clean (only docs differ) |
-| pytest (whole suite, incl. example/tests) | `uv run pytest -q` | 0 | 194 | ........................                                                 [100%] |
-| execute_notebooks.sh (nbconvert, clean kernel) | `uv run bash <teach-skill>/scripts/execute_notebooks.sh .` | 0 | 92 | PASS - every notebook executes clean. |
+| pytest (whole suite, incl. example/tests) | `uv run pytest -q` | 0 | 193 | .............................................                            [100%] |
+| execute_notebooks.sh (nbconvert, clean kernel) | `uv run bash <teach-skill>/scripts/execute_notebooks.sh .` | 0 | 91 | PASS - every notebook executes clean. |
 | run_all_notebooks.py (socket-blocked offline) | `uv run python scripts/run_all_notebooks.py` | 0 | 73 | PASS - every notebook executes clean. |
 
 Offline execution time of each notebook in the socket-blocked run (seconds, on this Linux machine; reading and thinking time is what the "Time:" lines in the notebooks estimate): orientation 3.1, 01 3.4, 02 5.3, 03 7.9, 04 2.4, 05 5.0, 06 3.4, 07 10.5, 08 20.9, each homework 1.2 to 1.5.
