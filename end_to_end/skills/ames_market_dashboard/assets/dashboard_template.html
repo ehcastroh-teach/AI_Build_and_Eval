@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>__DASHBOARD_TITLE__</title>
+<script>
+  /* Apply the saved theme before the page paints, so there is no flash. Storage may be blocked: then Auto. */
+  (function () {
+    try { var t = localStorage.getItem("e2e-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  })();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f3f0; --surface: #fcfcfb; --surface-2: #f0efec; --surface-3: #e9e8e4;
+  --border: #e2e1dc; --border-strong: #cdccc6;
+  --text: #0b0b0b; --text-2: #52514e; --text-3: #6b6a65;
+  --accent: #2a78d6; --accent-ink: #1c5cab; --accent-soft: #e6f0fc;
+  --focus-series: #eb6834;
+  --point: #b8b7b0; --grid: #ebeae6; --axis: #8d8c86;
+  --band: rgba(42, 120, 214, 0.13); --band-edge: rgba(42, 120, 214, 0.45);
+  --good: #0ca30c; --good-ink: #0b6b0b; --good-bg: #e9f6e9;
+  --bad: #d03b3b; --bad-ink: #b02626; --bad-bg: #fcecec;
+  --warn: #fab219; --warn-ink: #7a5200; --warn-bg: #fff5dd;
+  --shadow: 0 1px 2px rgba(20, 20, 15, 0.04), 0 6px 20px rgba(20, 20, 15, 0.05);
+  --ring: 0 0 0 3px rgba(42, 120, 214, 0.35);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111110; --surface: #1a1a19; --surface-2: #222220; --surface-3: #2b2b29;
+    --border: #2f2f2c; --border-strong: #42423e;
+    --text: #f0efec; --text-2: #c3c2b7; --text-3: #9d9c93;
+    --accent: #3987e5; --accent-ink: #8dbcf2; --accent-soft: #1b2a3d;
+    --focus-series: #e2652f;
+    --point: #4b4b46; --grid: #262624; --axis: #7d7c75;
+    --band: rgba(57, 135, 229, 0.18); --band-edge: rgba(110, 167, 236, 0.55);
+    --good: #2fbf2f; --good-ink: #6fd96f; --good-bg: rgba(12, 163, 12, 0.14);
+    --bad: #e05252; --bad-ink: #ff9a9a; --bad-bg: rgba(208, 59, 59, 0.17);
+    --warn: #fab219; --warn-ink: #f6c35a; --warn-bg: rgba(250, 178, 25, 0.13);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.25);
+    --ring: 0 0 0 3px rgba(110, 167, 236, 0.45);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111110; --surface: #1a1a19; --surface-2: #222220; --surface-3: #2b2b29;
+  --border: #2f2f2c; --border-strong: #42423e;
+  --text: #f0efec; --text-2: #c3c2b7; --text-3: #9d9c93;
+  --accent: #3987e5; --accent-ink: #8dbcf2; --accent-soft: #1b2a3d;
+  --focus-series: #e2652f;
+  --point: #4b4b46; --grid: #262624; --axis: #7d7c75;
+  --band: rgba(57, 135, 229, 0.18); --band-edge: rgba(110, 167, 236, 0.55);
+  --good: #2fbf2f; --good-ink: #6fd96f; --good-bg: rgba(12, 163, 12, 0.14);
+  --bad: #e05252; --bad-ink: #ff9a9a; --bad-bg: rgba(208, 59, 59, 0.17);
+  --warn: #fab219; --warn-ink: #f6c35a; --warn-bg: rgba(250, 178, 25, 0.13);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.25);
+  --ring: 0 0 0 3px rgba(110, 167, 236, 0.45);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -0.01em; }
+h1 { font-size: clamp(26px, 4.2vw, 40px); font-weight: 680; letter-spacing: -0.02em; }
+h2 { font-size: 22px; font-weight: 650; }
+h3 { font-size: 16px; font-weight: 640; }
+p { margin: 0; }
+a { color: var(--accent-ink); text-underline-offset: 2px; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 0.86em; }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: none; box-shadow: var(--ring); border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 640px) { .wrap { padding: 0 16px; } }
+
+/* ---------- top bar ---------- */
+.top { border-bottom: 1px solid var(--border); background: var(--surface); }
+.top-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 640; min-width: 0; }
+.brand svg { flex: none; }
+.brand .crumb { color: var(--text-2); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tag { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+  letter-spacing: 0.02em; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); white-space: nowrap; }
+.seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); gap: 2px; }
+.seg button { border: 0; background: transparent; padding: 5px 11px; border-radius: 7px; font-size: 13px; font-weight: 560; color: var(--text-2); cursor: pointer; white-space: nowrap; }
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1px var(--border); }
+@media (max-width: 560px) {
+  .brand .crumb { display: none; }
+  .top-inner { gap: 10px; }
+  #theme button { padding: 4px 7px; font-size: 12px; }
+}
+
+/* ---------- hero ---------- */
+.hero { padding-top: 36px; padding-bottom: 8px; }
+.eyebrow { font-size: 12.5px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); margin-bottom: 10px; }
+.lede { font-size: 17px; color: var(--text-2); max-width: 760px; margin-top: 12px; }
+.banner { display: flex; gap: 12px; align-items: flex-start; margin-top: 22px; padding: 12px 16px; border-radius: 12px;
+  background: var(--warn-bg); border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); color: var(--text); font-size: 14px; }
+.banner svg { flex: none; margin-top: 2px; color: var(--warn-ink); }
+.banner strong { color: var(--warn-ink); }
+
+/* ---------- section nav ---------- */
+.sections { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--border); margin-top: 24px; }
+.sections .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.sections .wrap::-webkit-scrollbar { display: none; }
+.sections a { display: inline-flex; align-items: center; gap: 6px; padding: 13px 12px 11px; color: var(--text-2); text-decoration: none; font-size: 14px;
+  font-weight: 560; border-bottom: 2px solid transparent; white-space: nowrap; }
+.sections a:hover { color: var(--text); }
+.sections a[aria-current="true"] { color: var(--text); border-bottom-color: var(--accent); }
+.count { font-size: 11.5px; font-weight: 650; padding: 1px 7px; border-radius: 999px; background: var(--surface-3); color: var(--text-2); }
+.count.bad { background: var(--bad-bg); color: var(--bad-ink); }
+
+/* ---------- sections and cards ---------- */
+section.block { padding-top: 40px; padding-bottom: 8px; }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 18px; }
+.section-head p { color: var(--text-2); max-width: 720px; margin-top: 6px; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.span-12 { grid-column: span 12; } .span-8 { grid-column: span 8; } .span-7 { grid-column: span 7; }
+.span-6 { grid-column: span 6; } .span-5 { grid-column: span 5; } .span-4 { grid-column: span 4; } .span-3 { grid-column: span 3; }
+@media (max-width: 980px) { .span-8, .span-7, .span-6, .span-5, .span-4 { grid-column: span 12; } .span-3 { grid-column: span 6; } }
+@media (max-width: 520px) { .span-3 { grid-column: span 12; } }
+.top-align { align-self: start; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); min-width: 0; }
+@media (max-width: 640px) { .card { padding: 16px; border-radius: 14px; } }
+.card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; margin-bottom: 14px; }
+.card-head .sub { color: var(--text-2); font-size: 13.5px; margin-top: 3px; }
+.muted { color: var(--text-2); }
+.small { font-size: 13px; }
+.pulse { animation: pulse 1.6s ease-out 1; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent), var(--shadow); }
+  70% { box-shadow: 0 0 0 14px transparent, var(--shadow); } 100% { box-shadow: var(--shadow); } }
+.flash { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
+
+/* ---------- narrative ---------- */
+.narrative p { font-size: 16px; line-height: 1.7; margin-bottom: 14px; max-width: 70ch; }
+.narrative p:last-child { margin-bottom: 0; }
+.claim { color: inherit; text-decoration: none; cursor: pointer; border-radius: 4px; padding: 0 2px; margin: 0 -2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background-image: linear-gradient(transparent calc(100% - 1.5px), var(--claim-line) 0); background-repeat: no-repeat; }
+.claim.bad { background-image: linear-gradient(transparent calc(100% - 2px), var(--claim-line) 0); }
+.claim.ok { --claim-line: color-mix(in srgb, var(--good) 45%, transparent); }
+.claim.bad { --claim-line: var(--bad); background-color: var(--bad-bg); }
+.claim.unk { --claim-line: var(--warn); }
+.claim:hover { background-color: var(--surface-2); }
+.claim.bad:hover { background-color: color-mix(in srgb, var(--bad-bg) 70%, var(--bad) 12%); }
+.claim:focus-visible { box-shadow: var(--ring); }
+.claim .mark { display: inline-block; font-size: 0.72em; font-weight: 750; vertical-align: 0.28em; margin-left: 2px; }
+.claim.ok .mark { color: var(--good-ink); } .claim.bad .mark { color: var(--bad-ink); } .claim.unk .mark { color: var(--warn-ink); }
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-2); }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.key i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; }
+
+/* ---------- verdict ---------- */
+.verdict { display: flex; gap: 14px; align-items: flex-start; padding: 14px; border-radius: 12px; border: 1px solid; }
+.verdict.hold { background: var(--bad-bg); border-color: color-mix(in srgb, var(--bad) 40%, transparent); }
+.verdict.ready { background: var(--good-bg); border-color: color-mix(in srgb, var(--good) 40%, transparent); }
+.verdict .icon { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; }
+.verdict.hold .icon { background: var(--bad); } .verdict.ready .icon { background: var(--good); }
+.verdict h3 { font-size: 17px; }
+.verdict.hold h3 { color: var(--bad-ink); } .verdict.ready h3 { color: var(--good-ink); }
+.verdict ul { margin: 6px 0 0; padding-left: 18px; color: var(--text); font-size: 14px; }
+.verdict li { margin: 2px 0; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.tile { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface); min-width: 0; }
+.tile .label { font-size: 12.5px; color: var(--text-2); font-weight: 560; }
+.tile .value { font-size: 24px; font-weight: 680; letter-spacing: -0.02em; margin-top: 2px; line-height: 1.15; }
+.tile .value small { font-size: 14px; color: var(--text-2); font-weight: 560; letter-spacing: 0; }
+.tile .note { font-size: 12.5px; color: var(--text-2); margin-top: 3px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px; border-radius: 9px; border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--text); font-size: 13.5px; font-weight: 580; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+:root[data-theme="dark"] .btn.primary:hover { background: #2a78d6; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+/* ---------- explore ---------- */
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; border: 1px solid var(--border);
+  border-radius: 14px; background: var(--surface); margin-bottom: 16px; }
+.filters .group { display: flex; align-items: center; gap: 8px; }
+.filters .lab { font-size: 13px; color: var(--text-2); font-weight: 560; }
+.select { height: 34px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 30px 0 10px; font-size: 13.5px;
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-2) 50%), linear-gradient(135deg, var(--text-2) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 15px, calc(100% - 10px) 15px; background-size: 5px 5px; background-repeat: no-repeat; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 6px 0 11px; border-radius: 999px; background: var(--accent-soft);
+  color: var(--accent-ink); font-size: 13px; font-weight: 600; }
+.chip button { all: unset; cursor: pointer; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; }
+.chip button:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.chip button:focus-visible { box-shadow: var(--ring); }
+.spacer { flex: 1 1 auto; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+@media (max-width: 860px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kpis .tile { background: var(--surface); box-shadow: var(--shadow); }
+.scope { font-size: 13px; color: var(--text-2); margin: -6px 0 12px; }
+.chart { position: relative; width: 100%; user-select: none; -webkit-user-select: none; }
+.chart canvas { position: absolute; inset: 0; display: block; }
+.chart svg.overlay { position: absolute; inset: 0; overflow: visible; }
+.chart svg text { fill: var(--text-2); font-size: 11.5px; }
+.chart svg text.halo { fill: var(--text); font-weight: 650; font-size: 12px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.chart .axis-title { fill: var(--text-2); font-size: 12px; font-weight: 560; }
+.tooltip { position: absolute; pointer-events: none; z-index: 5; min-width: 150px; max-width: 260px; padding: 8px 10px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border-strong); box-shadow: 0 8px 24px rgba(0,0,0,.14); font-size: 12.5px; line-height: 1.45;
+  opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; }
+.tooltip.show { opacity: 1; transform: none; }
+.tooltip b { font-weight: 650; }
+.tooltip .t2 { color: var(--text-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 12.5px; color: var(--text-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.sw.ring { background: transparent; border: 1.5px solid var(--accent); }
+.sw.line { width: 18px; height: 2px; border-radius: 1px; }
+.sw.box { width: 16px; height: 10px; border-radius: 3px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 10px; }
+.range { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-2); }
+.range input[type="range"] { width: 150px; accent-color: var(--accent); }
+.range output { font-weight: 680; color: var(--text); min-width: 1.6em; text-align: center; }
+.strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.stat { flex: 1 1 140px; border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; min-width: 0; }
+.stat .k { font-size: 12px; color: var(--text-2); }
+.stat .v { font-size: 16px; font-weight: 680; }
+details.help { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+details.help summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--accent-ink); list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+details.help summary::-webkit-details-marker { display: none; }
+details.help summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid currentColor; font-size: 12px; line-height: 1; }
+details.help[open] summary::before { content: "\2212"; }
+details.help .body { margin-top: 10px; font-size: 14px; color: var(--text-2); display: grid; gap: 8px; max-width: 72ch; }
+details.help .body b { color: var(--text); }
+.area-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); margin-top: 10px; }
+.area-form input { width: 74px; height: 32px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 8px; }
+.note-line { font-size: 12.5px; color: var(--text-3); margin-top: 8px; }
+
+/* compare */
+.cmp-row { cursor: pointer; }
+.cmp-row:focus { outline: none; }
+.cmp-row:focus-visible .row-bg { stroke: var(--accent); stroke-width: 2; }
+.cmp-row .row-bg { fill: transparent; }
+.cmp-row:hover .row-bg { fill: var(--surface-2); }
+.cmp-row.focused .row-bg { fill: color-mix(in srgb, var(--focus-series) 11%, transparent); }
+.cmp-row.flash .row-bg { fill: color-mix(in srgb, var(--accent) 16%, transparent); }
+.chart svg .name { fill: var(--text); font-size: 13px; font-weight: 600; }
+.chart svg .val { fill: var(--text); font-size: 12px; font-weight: 650; }
+table.data { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.data th, table.data td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+table.data.compact th, table.data.compact td { padding: 6px 10px; }
+table.data caption.cap-left { caption-side: top; text-align: left; padding: 8px 10px; font-size: 12.5px; font-weight: 650; color: var(--text-2); border-bottom: 1px solid var(--border); }
+table.data th { font-size: 12px; color: var(--text-2); font-weight: 600; background: var(--surface-2); }
+.table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-top: 12px; }
+
+/* ---------- claims ---------- */
+.claims-top { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-bottom: 14px; }
+.big { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+.big small { font-size: 15px; color: var(--text-2); font-weight: 560; letter-spacing: 0; }
+.ci { min-width: 220px; flex: 1 1 260px; max-width: 420px; }
+.ci .track { position: relative; height: 10px; border-radius: 999px; background: var(--surface-3); margin: 8px 0 4px; }
+.ci .fill { position: absolute; top: 0; height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 55%, transparent); padding: 0; border: 0; }
+.ci .dot { position: absolute; top: -3px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
+.ci .ends { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-3); }
+.ci .cap { font-size: 12.5px; color: var(--text-2); }
+.claim-list { display: grid; gap: 10px; }
+.claim-row { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 14px 16px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.claim-row.bad { border-color: color-mix(in srgb, var(--bad) 45%, transparent); background: linear-gradient(90deg, var(--bad-bg), var(--surface) 70%); }
+@media (max-width: 720px) { .claim-row { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+.status { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 650; white-space: nowrap; }
+.status .ic { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 800; flex: none; }
+.status.ok { color: var(--good-ink); } .status.ok .ic { background: var(--good); }
+.status.bad { color: var(--bad-ink); } .status.bad .ic { background: var(--bad); }
+.status.unk { color: var(--warn-ink); } .status.unk .ic { background: var(--warn); color: #3a2800; }
+.quote { font-size: 15px; font-weight: 560; }
+.quote::before { content: "\201C"; color: var(--text-3); } .quote::after { content: "\201D"; color: var(--text-3); }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 13px; color: var(--text-2); }
+.facts b { color: var(--text); font-weight: 650; }
+.facts .wrong { color: var(--bad-ink); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pill { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+table.data.hooks-table th, table.data.hooks-table td { text-align: left; white-space: normal; padding: 6px 8px; }
+table.data.hooks-table td.num, table.data.hooks-table th.num { text-align: right; }
+.hooks-table code { font-size: 12px; }
+@media (max-width: 520px) { .hooks-table { font-size: 12.5px; } .hooks-table .kind-col { display: none; } }
+.rvg { display: grid; gap: 8px; margin-top: 8px; }
+.rvg-item { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; }
+.rvg-item .kind { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
+.rvg-item .rule { font-size: 14px; font-weight: 600; margin-top: 1px; }
+.rvg-item .what { font-size: 13px; color: var(--text-2); margin-top: 2px; }
+.rvg-item.bad { border-color: color-mix(in srgb, var(--bad) 40%, transparent); background: var(--bad-bg); }
+.list-head { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-3); margin: 10px 0 0; }
+.ok-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 860px) { .ok-grid { grid-template-columns: minmax(0, 1fr); } }
+.claim-mini { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 11px 12px; border: 1px solid var(--border);
+  border-radius: 12px; background: var(--surface); }
+.claim-mini .quote { font-size: 14px; }
+.claim-mini .facts { margin-top: 3px; font-size: 12.5px; }
+.btn.sm { height: 28px; padding: 0 10px; font-size: 12.5px; border-radius: 8px; }
+.explain { margin-top: 8px; font-size: 13px; color: var(--text); background: var(--surface); border-left: 3px solid var(--bad); padding: 6px 10px; border-radius: 0 8px 8px 0; }
+
+/* ---------- how it was made ---------- */
+.flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; counter-reset: stage; }
+@media (max-width: 1100px) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .flow { grid-template-columns: minmax(0, 1fr); } }
+.stage { position: relative; padding: 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); }
+.stage .n { counter-increment: stage; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft);
+  color: var(--accent-ink); font-size: 12.5px; font-weight: 750; margin-bottom: 8px; }
+.stage .n::before { content: counter(stage); }
+.stage h3 { font-size: 14.5px; }
+.stage p { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+.stage .lesson { margin-top: 8px; font-size: 11.5px; font-weight: 650; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; }
+.stage:not(:last-child)::after { content: ""; position: absolute; right: -10px; top: 50%; width: 8px; height: 8px; border-top: 2px solid var(--border-strong);
+  border-right: 2px solid var(--border-strong); transform: translateY(-50%) rotate(45deg); }
+@media (max-width: 1100px) { .stage:nth-child(3n)::after { display: none; } }
+@media (max-width: 560px) { .stage::after { display: none; } }
+blockquote.prompt { margin: 0; padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 10px 10px 0; font-size: 14.5px; white-space: pre-wrap; }
+pre.sys { white-space: pre-wrap; font-size: 12.5px; background: var(--surface-2); padding: 12px; border-radius: 10px; max-height: 320px; overflow: auto; margin: 8px 0 0; }
+.counters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 420px) { .counters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+.timeline li { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 8px 0; }
+.timeline .dot { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 2px solid var(--border-strong); z-index: 1; color: var(--text-2); }
+.timeline .model .dot { border-color: var(--accent); color: var(--accent-ink); }
+.timeline .tool .dot { border-color: var(--good); color: var(--good-ink); }
+.timeline .blocked .dot { border-color: var(--bad); background: var(--bad); color: #fff; }
+.timeline .skills .dot, .timeline .stop .dot { border-color: var(--text-3); }
+.timeline .body { min-width: 0; padding-top: 4px; }
+.timeline .title { font-weight: 620; font-size: 14px; overflow-wrap: anywhere; }
+.timeline .turn { font-size: 11.5px; font-weight: 650; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; margin-right: 6px; }
+.timeline .detail { font-size: 13px; color: var(--text-2); margin-top: 2px; overflow-wrap: anywhere; }
+.timeline .reason { margin-top: 6px; font-size: 13px; color: var(--bad-ink); background: var(--bad-bg); padding: 6px 10px; border-radius: 8px; }
+.hooks { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.hook { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; padding: 2px 7px; border-radius: 6px; background: var(--surface-2);
+  border: 1px solid var(--border); color: var(--text-2); }
+.hook.no { background: var(--bad-bg); color: var(--bad-ink); border-color: color-mix(in srgb, var(--bad) 40%, transparent); font-weight: 650; }
+
+/* ---------- evals ---------- */
+.kinds .card h3 { display: flex; align-items: center; gap: 8px; }
+.breakdown { display: grid; gap: 2px; margin: 12px 0 10px; }
+.bd-row { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; padding: 5px 0; border-bottom: 1px solid var(--border); color: var(--text-2); }
+.bd-row b { color: var(--text); font-weight: 650; }
+.bd-row.bad b, .bd-row.bad span { color: var(--bad-ink); }
+.kinds .placeholder { border-style: dashed; background: var(--surface-2); box-shadow: none; }
+.kinds ul { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--text-2); }
+.kinds p { font-size: 14px; color: var(--text-2); margin-top: 8px; }
+.grader-group { margin-top: 8px; }
+.grader-group h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-3); margin: 18px 0 8px; }
+.grader { display: grid; grid-template-columns: 24px minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; padding: 10px 2px; border-top: 1px solid var(--border); align-items: start; }
+.grader .ic { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 800; margin-top: 1px; }
+.grader.ok .ic { background: var(--good); } .grader.bad .ic { background: var(--bad); }
+.grader .lbl { font-weight: 600; font-size: 14px; }
+.grader .fn { font-size: 12px; color: var(--text-3); overflow-wrap: anywhere; margin-top: 2px; }
+.grader .det { font-size: 13px; color: var(--text-2); overflow-wrap: anywhere; }
+.grader.bad .det { color: var(--bad-ink); }
+@media (max-width: 720px) { .grader { grid-template-columns: 24px minmax(0, 1fr); } .grader .det { grid-column: 2; } }
+
+footer { margin-top: 48px; padding: 28px 0 40px; border-top: 1px solid var(--border); color: var(--text-2); font-size: 13px; }
+footer .wrap { display: grid; gap: 8px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><path d="M6.5 13.2 13 7.6l6.5 5.6V19a.8.8 0 0 1-.8.8h-3.4v-4.2h-4.6v4.2H7.3a.8.8 0 0 1-.8-.8z" fill="#fff"/></svg>
+      <span>GodZillow</span><span class="tag" title="GodZillow and Reggie are invented for this course">fictional</span>
+      <span class="crumb">/ Monday market dashboard</span>
+    </div>
+    <div class="seg" role="group" aria-label="Color theme" id="theme">
+      <button type="button" data-theme-choice="auto">Auto</button>
+      <button type="button" data-theme-choice="light">Light</button>
+      <button type="button" data-theme-choice="dark">Dark</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow" id="eyebrow">Ames, Iowa home sales</p>
+    <h1 id="headline">Monday market dashboard</h1>
+    <p class="lede" id="lede"></p>
+    <div class="banner" role="note" id="banner" hidden>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2 18.6 17H1.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 8v4.2M10 14.4v.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <div><strong>Illustrative recording.</strong> <span id="banner-text"></span></div>
+    </div>
+  </div>
+
+  <nav class="sections" aria-label="Sections">
+    <div class="wrap">
+      <a href="#summary">Summary</a>
+      <a href="#explore">Explore</a>
+      <a href="#verify">Verify claims <span class="count" id="nav-claims"></span></a>
+      <a href="#made">How it was made</a>
+      <a href="#evals">Evals <span class="count" id="nav-evals"></span></a>
+    </div>
+  </nav>
+
+  <!-- ===================== SUMMARY ===================== -->
+  <section class="block wrap" id="summary" aria-labelledby="summary-h">
+    <div class="section-head">
+      <div><h2 id="summary-h">Summary</h2><p>The agent's own words. Each checkable claim is underlined: green if your browser could confirm it from the raw sales, red if the data say otherwise. Select a claim to see the check.</p></div>
+    </div>
+    <div class="grid">
+      <article class="card span-7" aria-labelledby="narr-h">
+        <div class="card-head"><div><h3 id="narr-h">Reggie's summary</h3><p class="sub" id="narr-sub"></p></div></div>
+        <div class="narrative" id="narrative"></div>
+        <div class="key"><span><i style="background:var(--good)"></i>verified against the data</span><span><i style="background:var(--bad)"></i>contradicted by the data</span></div>
+      </article>
+      <aside class="card span-5 top-align" aria-labelledby="verdict-h">
+        <h3 id="verdict-h" class="sr-only">Verdict</h3>
+        <div id="verdict"></div>
+        <div class="tiles" id="verdict-tiles"></div>
+        <div class="actions"><a class="btn primary" href="#verify">Check the claims</a><a class="btn" href="#evals">See every grader</a></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== EXPLORE ===================== -->
+  <section class="block wrap" id="explore" aria-labelledby="explore-h">
+    <div class="section-head">
+      <div><h2 id="explore-h">Explore the market</h2><p>Every chart below is linked. Drag a box on the scatter plot to select sales, or pick a neighborhood: the numbers, the sales by year and the comparison all follow.</p></div>
+    </div>
+    <div class="filters" role="group" aria-label="Filters">
+      <div class="group"><span class="lab" id="basis-lab">Sales counted</span>
+        <div class="seg" role="group" aria-labelledby="basis-lab" id="basis">
+          <button type="button" data-basis="normal">Arm's-length</button><button type="button" data-basis="all">All sales</button>
+        </div></div>
+      <div class="group"><label class="lab" for="focus">Neighborhood</label><select class="select" id="focus"></select></div>
+      <div class="group" id="brush-chip-slot"></div>
+      <span class="spacer"></span>
+      <button type="button" class="btn" id="reset">Reset view</button>
+    </div>
+    <p class="scope" id="scope"></p>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <article class="card span-8" id="scatter-card" aria-labelledby="scatter-h">
+        <div class="card-head">
+          <div><h3 id="scatter-h">Price against living area</h3><p class="sub">Each dot is one sale. Drag across the chart to select a box of sales.</p></div>
+          <div class="range"><label for="quality">Model line for quality</label><input type="range" id="quality" min="1" max="10" step="1"><output id="quality-out" for="quality"></output></div>
+        </div>
+        <div class="chart" id="scatter" role="img" aria-label="Scatter plot of sale price against living area"></div>
+        <div class="legend" id="scatter-legend"></div>
+        <div class="strip" id="model-strip"></div>
+        <form class="area-form" id="area-form">
+          <label for="area-min">Select by living area:</label>
+          <input id="area-min" type="number" inputmode="numeric" min="0" step="50" placeholder="from"><span>to</span>
+          <input id="area-max" type="number" inputmode="numeric" min="0" step="50" placeholder="to"><span>sq ft</span>
+          <button class="btn" type="submit">Apply</button>
+        </form>
+        <p class="note-line" id="scatter-note"></p>
+        <details class="help"><summary>How to read this chart</summary><div class="body">
+          <p><b>The line</b> is the price model: price = a + b &times; living area + c &times; quality, fit by ordinary least squares on every sale. Move the quality slider to see the line for homes of that quality.</p>
+          <p><b>The shaded band</b> is the 95% prediction interval: about 95 of 100 homes of that size and quality sold inside it. It is wide because one home varies a lot. The "Inside the band" tile checks that promise live: move the slider, and where the share falls well below 95%, the straight-line model fits those homes worse.</p>
+          <p><b>R-squared</b> is the share of the spread in prices that size and quality explain, from 0 to 1. <b>Typical error</b> is the usual size of a miss, in dollars.</p>
+          <p><b>Hollow dots</b> are sales that were not arm's-length (family sales, foreclosures, homes sold before they were finished). Arm's-length medians leave them out.</p>
+        </div></details>
+      </article>
+      <article class="card span-4" id="years-card" aria-labelledby="years-h">
+        <div class="card-head"><div><h3 id="years-h">Sales by year</h3><p class="sub" id="years-sub"></p></div></div>
+        <div class="chart" id="years" role="img" aria-label="Bar chart of sales by year"></div>
+        <p class="note-line" id="years-note"></p>
+        <div class="table-scroll" id="years-lfl"></div>
+        <details class="help"><summary>Why 2010 looks low</summary><div class="body">
+          <p>The sales file stops in July 2010, so the 2010 bar covers about half a year. Comparing it with a full year would invent a collapse that never happened. Compare January to June of each year instead.</p>
+        </div></details>
+      </article>
+      <article class="card span-12" id="compare-card" aria-labelledby="compare-h">
+        <div class="card-head">
+          <div><h3 id="compare-h">Neighborhoods compared</h3><p class="sub" id="compare-sub"></p></div>
+          <div class="controls" style="margin:0">
+            <div class="seg" role="group" aria-label="Measure" id="metric">
+              <button type="button" data-metric="median_price">Median price</button><button type="button" data-metric="median_price_per_sqft">Per sq ft</button><button type="button" data-metric="n_sales">Sales</button>
+            </div>
+            <button type="button" class="btn" id="table-toggle" aria-expanded="false" aria-controls="compare-table">Show table</button>
+          </div>
+        </div>
+        <div class="chart" id="compare" role="group" aria-label="Neighborhood comparison"></div>
+        <div class="table-scroll" id="compare-table" hidden></div>
+        <details class="help"><summary>What the bars around each dot mean</summary><div class="body">
+          <p><b>The dot</b> is the median: half the homes sold for less, half for more.</p>
+          <p><b>The bar</b> is a 95% interval for that median. Our sales are one sample of what could have sold; the interval is the range of medians that fit it. If we could repeat the sampling, about 95 of 100 such intervals would contain the true median. Fewer sales make a wider bar.</p>
+          <p>It is built from order statistics (the j-th smallest to the j-th largest price, with j from the binomial distribution), so it assumes nothing about the shape of prices. When two bars do not overlap, the medians clearly differ.</p>
+        </div></details>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== VERIFY ===================== -->
+  <section class="block wrap" id="verify" aria-labelledby="verify-h">
+    <div class="section-head">
+      <div><h2 id="verify-h">Check the agent's claims</h2><p id="verify-lede"></p></div>
+      <div class="seg" role="group" aria-label="Show claims" id="claim-filter">
+        <button type="button" data-filter="all">All claims</button><button type="button" data-filter="problems">Problems only</button>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="claims-top" id="claims-top"></div>
+      <details class="help" style="margin-top:4px"><summary>Why check an agent at all?</summary><div class="body">
+        <p>The agent's job was to copy numbers from the scripts, not to compute them. A small model still slips: it can copy the wrong field, round the wrong way, or attach a true number to the wrong label. Every claim it makes is a hypothesis about the data.</p>
+        <p>Here your browser re-computes each claim from the 2,930 raw sales in JavaScript, a second implementation that shares no code with the Python script. When both agree, you can trust the sentence. When they do not, the sentence does not go to the sales team. The interval treats claims as a sample, which is rough: claims from one run are not independent trials.</p>
+      </div></details>
+    </div>
+    <div class="claim-list" id="claim-list"></div>
+  </section>
+
+  <!-- ===================== HOW IT WAS MADE ===================== -->
+  <section class="block wrap" id="made" aria-labelledby="made-h">
+    <div class="section-head">
+      <div><h2 id="made-h">How this was made</h2><p>One plain-English request went in. The agent loop, the hooks, the skill and its scripts did the rest. Each stage below is a lesson in this course.</p></div>
+    </div>
+    <div class="flow" id="flow"></div>
+    <div class="grid">
+      <article class="card span-7" aria-labelledby="req-h">
+        <div class="card-head"><div><h3 id="req-h">The request</h3><p class="sub">From <code>end_to_end/prompt.txt</code>. Edit it and run with <code>--live</code> to try your own.</p></div></div>
+        <blockquote class="prompt" id="prompt"></blockquote>
+        <details class="help"><summary>The system prompt the agent saw</summary><div class="body"><p>Reggie's standing instructions, then the skill list. Only each skill's name and description is here; the agent loads the rest when it needs it (progressive disclosure).</p><pre class="sys" id="system"></pre></div></details>
+      </article>
+      <article class="card span-5" aria-labelledby="count-h">
+        <div class="card-head"><div><h3 id="count-h">The run in numbers</h3><p class="sub" id="count-sub"></p></div></div>
+        <div class="counters" id="counters"></div>
+        <div id="selftest" style="margin-top:14px"></div>
+      </article>
+      <article class="card span-7" aria-labelledby="tl-h">
+        <div class="card-head"><div><h3 id="tl-h">Step by step</h3><p class="sub">Every model call, tool call and hook firing, in order. Hooks are code the loop runs automatically: a guard can block, an observer only records.</p></div></div>
+        <ol class="timeline" id="timeline"></ol>
+      </article>
+      <article class="card span-5" aria-labelledby="hooks-h">
+        <div class="card-head"><div><h3 id="hooks-h">Hooks: requests versus guarantees</h3><p class="sub">The prompt asks the agent to behave. A hook makes sure, on every call.</p></div></div>
+        <div class="table-scroll" style="margin-top:0"><table class="data compact hooks-table" id="hook-table"></table></div>
+        <p class="note-line">A guard fails closed: if it crashes, the call is blocked. An observer fails open: if it crashes, the run goes on.</p>
+        <h3 class="list-head" style="margin-top:18px">What held in this run</h3>
+        <div class="rvg" id="rvg"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== EVALS ===================== -->
+  <section class="block wrap" id="evals" aria-labelledby="evals-h">
+    <div class="section-head">
+      <div><h2 id="evals-h">Should we trust this run?</h2><p>The course teaches three kinds of eval. This run used the first kind in full. The other two need people or a second model, so they are shown as placeholders with what they would add.</p></div>
+    </div>
+    <div class="grid kinds" id="kinds"></div>
+    <div class="grid" style="margin-top:16px">
+      <article class="card span-6" aria-labelledby="ci1-h"><h3 id="ci1-h">Claims verified</h3><div id="ci-claims" style="margin-top:10px"></div></article>
+      <article class="card span-6" aria-labelledby="ci2-h"><h3 id="ci2-h">Scripts repeat themselves</h3><div id="ci-repeat" style="margin-top:10px"></div></article>
+      <article class="card span-12" aria-labelledby="gr-h">
+        <div class="card-head"><div><h3 id="gr-h">Every deterministic grader</h3><p class="sub">Code that grades the same way every time. Each row names the function, so you can open it in <code>build_eval/</code>.</p></div></div>
+        <div id="graders"></div>
+        <details class="help"><summary>What is a Wilson interval?</summary><div class="body">
+          <p>A pass count like 6 of 6 sounds perfect, but six trials cannot prove a 100% rate. The Wilson 95% interval is the range of true pass rates that fit the count. At 6 of 6 its low end is about 0.61: the true rate could plausibly be as low as 61%.</p>
+          <p>More trials shrink the interval. That is why the course records 6 to 12 trials per prompt, and why one run, like this one, is a demo, not a measurement.</p>
+        </div></details>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" id="footer"></div>
+</footer>
+
+<script id="dashboard-data" type="application/json">__DASHBOARD_DATA__</script>
+<script>
+"use strict";
+(function () {
+  /* ================================================================ data */
+  var DATA = JSON.parse(document.getElementById("dashboard-data").textContent);
+  var B = DATA.bundle, R = DATA.run, E = DATA.evals;
+  var S = B.summary, M = B.model, ROWS = B.rows, N = ROWS.price.length;
+  var CODES = B.codes, NAMES = B.names;
+  var HOODS = S.neighborhoods.map(function (h) { return h.code; });
+  var HOOD_IDX = HOODS.map(function (c) { return CODES.indexOf(c); });
+  var NAME = {}; CODES.forEach(function (c, i) { NAME[c] = NAMES[i]; });
+  var IN_REQ = new Uint8Array(N);
+  for (var i = 0; i < N; i++) IN_REQ[i] = HOOD_IDX.indexOf(ROWS.hood[i]) >= 0 ? 1 : 0;
+  var HOME = (S.price_model && S.price_model.home) || null;
+
+  var state = { basis: "normal", focus: null, brush: null, quality: HOME ? HOME.quality : 7, metric: "median_price", claimFilter: "all", table: false };
+
+  /* ================================================================ helpers */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k === "html") el.innerHTML = v;
+      else if (k.indexOf("on") === 0) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? "" : v);
+    });
+    for (var j = 2; j < arguments.length; j++) append(el, arguments[j]);
+    return el;
+  }
+  function append(el, kid) {
+    if (kid === null || kid === undefined || kid === false) return;
+    if (Array.isArray(kid)) { kid.forEach(function (k) { append(el, k); }); return; }
+    el.appendChild(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function s(tag, attrs) {
+    var el = document.createElementNS(SVGNS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === "text") el.textContent = v;
+      else if (k.indexOf("on") === 0) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v);
+    });
+    for (var j = 2; j < arguments.length; j++) append(el, arguments[j]);
+    return el;
+  }
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function money(v) { return v === null || v === undefined || isNaN(v) ? "n/a" : "$" + Math.round(v).toLocaleString("en-US"); }
+  function money2(v) { return "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function int(v) { return Math.round(v).toLocaleString("en-US"); }
+  function kmoney(v) { return v >= 1e6 ? "$" + (v / 1e6).toFixed(1) + "M" : "$" + Math.round(v / 1000) + "k"; }
+  function hoodName(code) { return NAME[code] || code; }
+  function niceStep(span, count) {
+    var raw = span / Math.max(1, count), mag = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / mag;
+    return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * mag;
+  }
+  function ticks(lo, hi, count) {
+    var step = niceStep(hi - lo, count), out = [];
+    for (var v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(+v.toFixed(10));
+    return out;
+  }
+  function quantile(sorted, q) { if (!sorted.length) return NaN; var p = (sorted.length - 1) * q, lo = Math.floor(p); return sorted[lo] + (sorted[Math.min(lo + 1, sorted.length - 1)] - sorted[lo]) * (p - lo); }
+  function sortNum(a) { return a.slice().sort(function (x, y) { return x - y; }); }
+  function median(sorted) { var n = sorted.length; if (!n) return null; var m = n >> 1; return n % 2 ? sorted[m] : (sorted[m - 1] + sorted[m]) / 2; }
+  /* 95% interval for a median from order statistics. Independent of the Python script: log-space binomial here. */
+  function medianCI(sorted) {
+    var n = sorted.length; if (n < 6) return null;
+    var logp = -n * Math.LN2, logc = 0, cum = 0, j = 0;
+    while (j < (n >> 1)) {
+      var term = Math.exp(logc + logp);
+      if (cum + term > 0.025 + 1e-12) break;
+      cum += term; j += 1; logc += Math.log((n - j + 1) / j);
+    }
+    if (j === 0) return null;
+    return { lo: sorted[j - 1], hi: sorted[n - j], coverage: 1 - 2 * cum };
+  }
+  function tQuantile(df) {
+    var z = 1.959963984540054;
+    return z + (Math.pow(z, 3) + z) / 4 / df + (5 * Math.pow(z, 5) + 16 * Math.pow(z, 3) + 3 * z) / 96 / (df * df)
+      + (3 * Math.pow(z, 7) + 19 * Math.pow(z, 5) + 17 * Math.pow(z, 3) - 15 * z) / 384 / (df * df * df);
+  }
+  /* The price model, re-fit in the browser from the raw rows (an independent check of the script's fit). */
+  function fitOLS() {
+    var n = N, xb = 0, qb = 0, yb = 0, i;
+    for (i = 0; i < n; i++) { xb += ROWS.area[i]; qb += ROWS.quality[i]; yb += ROWS.price[i]; }
+    xb /= n; qb /= n; yb /= n;
+    var sxx = 0, sxq = 0, sqq = 0, sxy = 0, sqy = 0, syy = 0;
+    for (i = 0; i < n; i++) {
+      var dx = ROWS.area[i] - xb, dq = ROWS.quality[i] - qb, dy = ROWS.price[i] - yb;
+      sxx += dx * dx; sxq += dx * dq; sqq += dq * dq; sxy += dx * dy; sqy += dq * dy; syy += dy * dy;
+    }
+    var det = sxx * sqq - sxq * sxq, inv = [[sqq / det, -sxq / det], [-sxq / det, sxx / det]];
+    var b1 = inv[0][0] * sxy + inv[0][1] * sqy, b2 = inv[1][0] * sxy + inv[1][1] * sqy, b0 = yb - b1 * xb - b2 * qb, sse = 0;
+    for (i = 0; i < n; i++) { var r = ROWS.price[i] - (b0 + b1 * ROWS.area[i] + b2 * ROWS.quality[i]); sse += r * r; }
+    var df = n - 3, sres = Math.sqrt(sse / df);
+    return { n: n, b0: b0, b1: b1, b2: b2, s: sres, t: tQuantile(df), r2: 1 - sse / syy, xbar: xb, qbar: qb, inv: inv };
+  }
+  var FIT = fitOLS();
+  function predict(fit, area, q) {
+    var d0 = area - fit.xbar, d1 = q - fit.qbar, inv = fit.inv;
+    var quad = d0 * (inv[0][0] * d0 + inv[0][1] * d1) + d1 * (inv[1][0] * d0 + inv[1][1] * d1);
+    return { est: fit.b0 + fit.b1 * area + fit.b2 * q, half: fit.t * fit.s * Math.sqrt(1 + 1 / fit.n + quad) };
+  }
+  /* The script's own fit, for drawing (the browser fit above is used to verify it). */
+  var SFIT = { n: M.n, b0: M.b0, b1: M.b_area, b2: M.b_qual, s: M.s, t: M.t, xbar: M.xbar, qbar: M.qbar, inv: M.s_inv };
+
+  /* ================================================================ selections */
+  function rowOk(i, opts) {
+    if (opts.basis === "normal" && !ROWS.normal[i]) return false;
+    if (opts.hoodIdx !== undefined && opts.hoodIdx !== null) { if (ROWS.hood[i] !== opts.hoodIdx) return false; }
+    else if (opts.requested && !IN_REQ[i]) return false;
+    var b = opts.brush;
+    if (b && (ROWS.area[i] < b.a0 || ROWS.area[i] > b.a1 || ROWS.price[i] < b.p0 || ROWS.price[i] > b.p1)) return false;
+    return true;
+  }
+  function pick(opts) { var out = []; for (var i = 0; i < N; i++) if (rowOk(i, opts)) out.push(i); return out; }
+  function current() {
+    return pick({ basis: state.basis, requested: true, hoodIdx: state.focus ? CODES.indexOf(state.focus) : null, brush: state.brush });
+  }
+  function col(idx, name) { return idx.map(function (i) { return ROWS[name][i]; }); }
+  function ppsf(idx) { return idx.map(function (i) { return ROWS.price[i] / ROWS.area[i]; }); }
+  function basisWord(b) { return b === "normal" ? "arm's-length sales" : "all sales"; }
+  function brushText(b) {
+    if (!b) return "";
+    var parts = [int(b.a0) + " to " + int(b.a1) + " sq ft"];
+    if (b.p0 > 0 || b.p1 < 1e8) parts.push(kmoney(b.p0) + " to " + kmoney(b.p1));
+    return parts.join(", ");
+  }
+
+  /* ================================================================ claims, re-checked in the browser */
+  var TOL = { n_sales: 0, median_price: 500, median_price_ci: 500, median_price_per_sqft: 0.5, r_squared: 0.005, typical_error: 500,
+    per_100_sqft: 50, per_quality_point: 50, estimate: 500, prediction_interval: 500, last_month: 0 };
+  function hoodRows(code, basis) { return pick({ basis: basis || "normal", hoodIdx: CODES.indexOf(code) }); }
+  function metricOf(metric, code, basis) {
+    var idx = hoodRows(code, basis);
+    if (metric === "n_sales") return idx.length;
+    if (metric === "median_price") return median(sortNum(col(idx, "price")));
+    if (metric === "median_price_per_sqft") return median(sortNum(ppsf(idx)));
+    return null;
+  }
+  function checkClaim(c) {
+    var basis = c.basis || "normal", actual = null, ok = false, shown = "", said = "", how = "";
+    var m = c.metric;
+    if (m === "n_sales" || m === "median_price" || m === "median_price_per_sqft") {
+      if (HOODS.indexOf(c.hood) < 0) return { verdict: "unknown", detail: "not a requested neighborhood" };
+      actual = metricOf(m, c.hood, basis);
+      ok = Math.abs(c.value - actual) <= TOL[m];
+      var n = hoodRows(c.hood, basis).length;
+      shown = m === "n_sales" ? int(actual) + " sales" : (m === "median_price" ? money(actual) : money2(actual));
+      said = m === "n_sales" ? int(c.value) + " sales" : (m === "median_price" ? money(c.value) : money2(c.value));
+      how = (m === "n_sales" ? "count of " : "median of " + (m === "median_price" ? "price" : "price per sq ft") + " over ") + int(n) + " " + basisWord(basis) + " in " + hoodName(c.hood);
+    } else if (m === "median_price_ci") {
+      var ci = medianCI(sortNum(col(hoodRows(c.hood, "normal"), "price")));
+      actual = ci ? [ci.lo, ci.hi] : null;
+      ok = !!ci && Math.abs(c.value[0] - ci.lo) <= TOL[m] && Math.abs(c.value[1] - ci.hi) <= TOL[m];
+      shown = ci ? money(ci.lo) + " to " + money(ci.hi) : "too few sales";
+      said = money(c.value[0]) + " to " + money(c.value[1]);
+      how = "order-statistic interval, coverage " + (ci ? (ci.coverage * 100).toFixed(1) + "%" : "n/a");
+    } else if (m === "highest" || m === "lowest") {
+      var of = c.of === "n_sales" ? "n_sales" : c.of;
+      var vals = HOODS.map(function (code) { return { code: code, v: metricOf(of, code, basis) }; });
+      vals.sort(function (a, b) { return a.v - b.v; });
+      var win = m === "highest" ? vals[vals.length - 1] : vals[0];
+      actual = win.code; ok = win.code === c.hood;
+      var word = of === "n_sales" ? "sales" : of === "median_price" ? "median price" : "median price per sq ft";
+      shown = hoodName(win.code) + " (" + (of === "n_sales" ? int(win.v) : of === "median_price" ? money(win.v) : money2(win.v)) + ")";
+      said = hoodName(c.hood);
+      how = m + " " + word + ", " + basisWord(basis) + ", among the " + HOODS.length + " requested";
+    } else if (m === "r_squared") {
+      actual = FIT.r2; ok = Math.abs(c.value - actual) <= TOL[m]; shown = actual.toFixed(3); said = String(c.value); how = "re-fit of price ~ area + quality on " + int(N) + " sales";
+    } else if (m === "typical_error") {
+      actual = FIT.s; ok = Math.abs(c.value - actual) <= TOL[m]; shown = money(actual); said = money(c.value); how = "residual standard error of the re-fit";
+    } else if (m === "per_100_sqft") {
+      actual = 100 * FIT.b1; ok = Math.abs(c.value - actual) <= TOL[m]; shown = money(actual); said = money(c.value); how = "100 times the area slope of the re-fit";
+    } else if (m === "per_quality_point") {
+      actual = FIT.b2; ok = Math.abs(c.value - actual) <= TOL[m]; shown = money(actual); said = money(c.value); how = "quality slope of the re-fit";
+    } else if (m === "estimate" || m === "prediction_interval") {
+      var p = predict(FIT, c.area, c.quality);
+      if (m === "estimate") { actual = p.est; ok = Math.abs(c.value - actual) <= TOL[m]; shown = money(actual); said = money(c.value); }
+      else { actual = [p.est - p.half, p.est + p.half]; ok = Math.abs(c.value[0] - actual[0]) <= TOL[m] && Math.abs(c.value[1] - actual[1]) <= TOL[m];
+        shown = money(actual[0]) + " to " + money(actual[1]); said = money(c.value[0]) + " to " + money(c.value[1]); }
+      how = "re-fit model at " + int(c.area) + " sq ft, quality " + c.quality;
+    } else if (m === "last_month") {
+      var last = 0; for (var i = 0; i < N; i++) if (ROWS.year[i] === c.year && ROWS.month[i] > last) last = ROWS.month[i];
+      actual = last; ok = last === c.value;
+      var MONTHS = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      shown = "last sale in " + MONTHS[last] + " " + c.year; said = MONTHS[c.value] || String(c.value); how = "latest month with a sale in " + c.year;
+    } else {
+      return { verdict: "unknown", detail: "unknown metric " + m };
+    }
+    return { verdict: ok ? "verified" : "contradicted", actual: actual, shown: shown, said: said, how: how };
+  }
+  var CLAIMS = (R.reply.claims || []).map(function (c) {
+    var py = (R.claims || []).filter(function (r) { return r.id === c.id; })[0] || {};
+    var js = checkClaim(c);
+    if (py.verdict === "unanchored") js.verdict = "unanchored";
+    return { c: c, js: js, py: py };
+  });
+  var BAD = CLAIMS.filter(function (x) { return x.js.verdict !== "verified"; });
+
+  /* ================================================================ static parts */
+  function renderHeader() {
+    var hoods = S.neighborhoods;
+    $("#eyebrow").textContent = "Ames, Iowa · home sales " + S.source.years + " · built by an AI agent";
+    var WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+    $("#headline").textContent = "What homes sold for in " + (WORDS[hoods.length] || hoods.length) + " Ames neighborhoods";
+    $("#lede").textContent = "Reggie, GodZillow's analyst agent, built this from one plain-English request. Scripts computed every number from the "
+      + int(S.source.rows) + "-sale file. Your browser has just re-checked each of the agent's claims.";
+    if (R.meta.illustrative) {
+      $("#banner").hidden = false;
+      $("#banner-text").textContent = "Model turns replayed from an illustrative recording, not a measured run. The tool and script calls ran for real, so every number here is computed from the data.";
+    }
+    $("#nav-claims").textContent = (CLAIMS.length - BAD.length) + "/" + CLAIMS.length;
+    if (BAD.length) $("#nav-claims").classList.add("bad");
+    var gc = E.grader_counts; $("#nav-evals").textContent = gc.passed + "/" + gc.total;
+    if (gc.passed < gc.total) $("#nav-evals").classList.add("bad");
+  }
+
+  function renderNarrative() {
+    var root = $("#narrative");
+    $("#narr-sub").textContent = CLAIMS.length + " checkable claims, " + BAD.length + " " + (BAD.length === 1 ? "problem" : "problems");
+    var paras = (R.reply.narrative || "").split(/\n\s*\n/);
+    paras.forEach(function (text) {
+      var p = h("p"), cursor = 0, spans = [];
+      CLAIMS.forEach(function (x) {
+        var at = text.indexOf(x.c.text);
+        if (at >= 0) spans.push({ at: at, end: at + x.c.text.length, x: x });
+      });
+      spans.sort(function (a, b) { return a.at - b.at; });
+      spans.forEach(function (sp) {
+        if (sp.at < cursor) return;
+        append(p, text.slice(cursor, sp.at));
+        var v = sp.x.js.verdict, cls = v === "verified" ? "ok" : v === "contradicted" ? "bad" : "unk";
+        var label = v === "verified" ? "verified" : v === "contradicted" ? "contradicted by the data" : "could not be checked";
+        var words = sp.x.c.text, cut = words.lastIndexOf(" ") + 1, head = words.slice(0, cut), tail = words.slice(cut);  // keep the mark with the last word
+        append(p, h("a", { href: "#claim-" + sp.x.c.id, class: "claim " + cls, "aria-label": sp.x.c.text + " (claim " + sp.x.c.id + ", " + label + ")",
+          onclick: function (ev) { ev.preventDefault(); gotoClaim(sp.x.c.id); } },
+          head, h("span", { style: "white-space:nowrap" }, tail, h("span", { class: "mark", "aria-hidden": "true" }, cls === "ok" ? "✓" : cls === "bad" ? "✗" : "?"))));
+        cursor = sp.end;
+      });
+      append(p, text.slice(cursor));
+      root.appendChild(p);
+    });
+    if (R.reply.problems && R.reply.problems.length) root.appendChild(h("p", { class: "small muted" }, "Contract problems: " + R.reply.problems.join("; ")));
+  }
+
+  function renderVerdict() {
+    var ready = E.passed;
+    var box = h("div", { class: "verdict " + (ready ? "ready" : "hold") },
+      h("div", { class: "icon", "aria-hidden": "true" }, ready ? "✓" : "!"),
+      h("div", null, h("h3", null, ready ? "Ready to share" : "Hold: fix before sharing"),
+        h("p", { class: "small", style: "margin-top:4px" }, ready ? "Every grader passed and every claim checks out." : "Do not forward this summary until these are fixed:"),
+        ready ? null : h("ul", null, E.reasons.map(function (r) { return h("li", null, r); }))));
+    $("#verdict").appendChild(box);
+    var c = R.timeline.counters;
+    var tiles = [
+      ["Claims verified", (CLAIMS.length - BAD.length), "of " + CLAIMS.length, "re-checked in your browser"],
+      ["Graders passed", E.grader_counts.passed, "of " + E.grader_counts.total, "deterministic, code only"],
+      ["Blocked by a hook", c.blocked_calls, c.blocked_calls === 1 ? "call" : "calls", c.blocked_calls ? "the agent recovered" : "nothing to block"],
+      ["Model calls", c.model_calls, "", int(c.input_tokens + c.output_tokens) + " tokens" + (R.meta.illustrative ? " (estimated)" : "")]
+    ];
+    tiles.forEach(function (t) {
+      $("#verdict-tiles").appendChild(h("div", { class: "tile" }, h("div", { class: "label" }, t[0]),
+        h("div", { class: "value" }, String(t[1]), t[2] ? h("small", null, " " + t[2]) : null), h("div", { class: "note" }, t[3])));
+    });
+  }
+
+  /* ================================================================ explore: filters and KPIs */
+  function renderFilters() {
+    var sel = $("#focus");
+    sel.appendChild(h("option", { value: "" }, "All requested (" + HOODS.length + ")"));
+    HOODS.forEach(function (c) { sel.appendChild(h("option", { value: c }, hoodName(c) + " (" + c + ")")); });
+    sel.addEventListener("change", function () { state.focus = sel.value || null; update(); });
+    Array.prototype.forEach.call(document.querySelectorAll("#basis button"), function (b) {
+      b.addEventListener("click", function () { state.basis = b.getAttribute("data-basis"); update(); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#metric button"), function (b) {
+      b.addEventListener("click", function () { state.metric = b.getAttribute("data-metric"); update(); });
+    });
+    $("#reset").addEventListener("click", function () { state.focus = null; state.brush = null; state.basis = "normal"; state.metric = "median_price"; state.quality = HOME ? HOME.quality : 7; update(); });
+    var q = $("#quality");
+    q.addEventListener("input", function () { state.quality = +q.value; drawScatter(); renderModelStrip(); });
+    $("#area-form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var a = parseFloat($("#area-min").value), b = parseFloat($("#area-max").value);
+      if (isNaN(a) && isNaN(b)) { state.brush = null; }
+      else { a = isNaN(a) ? 0 : a; b = isNaN(b) ? 1e6 : b; if (a > b) { var t = a; a = b; b = t; } state.brush = { a0: a, a1: b, p0: 0, p1: 1e9 }; }
+      update();
+    });
+    $("#table-toggle").addEventListener("click", function () { state.table = !state.table; renderCompareTable(); });
+  }
+  function syncControls() {
+    Array.prototype.forEach.call(document.querySelectorAll("#basis button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-basis") === state.basis)); });
+    Array.prototype.forEach.call(document.querySelectorAll("#metric button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-metric") === state.metric)); });
+    $("#focus").value = state.focus || "";
+    $("#quality").value = state.quality; $("#quality-out").textContent = state.quality;
+    var slot = $("#brush-chip-slot"); slot.textContent = "";
+    if (state.brush) {
+      slot.appendChild(h("span", { class: "chip" }, "Selected: " + brushText(state.brush),
+        h("button", { type: "button", "aria-label": "Clear the selection", onclick: function () { state.brush = null; update(); } }, "✕")));
+      $("#area-min").value = state.brush.a0 > 0 ? Math.round(state.brush.a0) : ""; $("#area-max").value = state.brush.a1 < 1e6 ? Math.round(state.brush.a1) : "";
+    } else { $("#area-min").value = ""; $("#area-max").value = ""; }
+    var who = state.focus ? hoodName(state.focus) : "All " + HOODS.length + " requested neighborhoods";
+    $("#scope").textContent = "Showing: " + who + ", " + basisWord(state.basis) + (state.brush ? ", " + brushText(state.brush) : "") + ".";
+  }
+  function renderKPIs() {
+    var idx = current(), prices = sortNum(col(idx, "price")), ci = medianCI(prices);
+    var root = $("#kpis"); root.textContent = "";
+    var tiles = [
+      ["Sales", int(idx.length), basisWord(state.basis)],
+      ["Median price", prices.length ? money(median(prices)) : "n/a", ci ? "95% interval " + kmoney(ci.lo) + " to " + kmoney(ci.hi) : "too few sales for an interval"],
+      ["Median price per sq ft", idx.length ? money2(median(sortNum(ppsf(idx)))) : "n/a", "price divided by living area"],
+      ["Median living area", idx.length ? int(median(sortNum(col(idx, "area")))) + " sq ft" : "n/a", "above-ground finished area"]
+    ];
+    tiles.forEach(function (t) { root.appendChild(h("div", { class: "tile" }, h("div", { class: "label" }, t[0]), h("div", { class: "value" }, t[1]), h("div", { class: "note" }, t[2]))); });
+  }
+
+  /* ================================================================ scatter */
+  var SC = { w: 0, h: 0, m: { l: 66, r: 14, t: 26, b: 42 }, x0: 0, x1: 4000, y0: 0, y1: 600000, drag: null, pts: null };
+  (function domains() {
+    var a = sortNum(ROWS.area), p = sortNum(ROWS.price);
+    SC.x1 = Math.ceil(quantile(a, 0.998) / 500) * 500;
+    SC.y1 = Math.ceil(quantile(p, 0.998) / 50000) * 50000;
+    var off = 0; for (var i = 0; i < N; i++) if (ROWS.area[i] > SC.x1 || ROWS.price[i] > SC.y1) off++;
+    SC.off = off;
+  })();
+  function sx(v) { return SC.m.l + (v - SC.x0) / (SC.x1 - SC.x0) * (SC.w - SC.m.l - SC.m.r); }
+  function sy(v) { return SC.m.t + (1 - (v - SC.y0) / (SC.y1 - SC.y0)) * (SC.h - SC.m.t - SC.m.b); }
+  function ix(px) { return SC.x0 + (px - SC.m.l) / (SC.w - SC.m.l - SC.m.r) * (SC.x1 - SC.x0); }
+  function iy(py) { return SC.y0 + (1 - (py - SC.m.t) / (SC.h - SC.m.t - SC.m.b)) * (SC.y1 - SC.y0); }
+
+  function setupScatter() {
+    var root = $("#scatter");
+    var canvas = h("canvas", { "aria-hidden": "true" });
+    var svg = s("svg", { class: "overlay", "aria-hidden": "true" });
+    var tip = h("div", { class: "tooltip", role: "status" });
+    root.appendChild(canvas); root.appendChild(svg); root.appendChild(tip);
+    SC.canvas = canvas; SC.svg = svg; SC.tip = tip;
+    svg.style.touchAction = "pan-y";
+    svg.addEventListener("pointerdown", function (ev) {
+      if (ev.pointerType === "touch") return;
+      var r = svg.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+      if (x < SC.m.l || x > SC.w - SC.m.r || y < SC.m.t || y > SC.h - SC.m.b) return;
+      SC.drag = { x: x, y: y, x2: x, y2: y }; svg.setPointerCapture(ev.pointerId); hideTip();
+    });
+    svg.addEventListener("pointermove", function (ev) {
+      var r = svg.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+      if (SC.drag) {
+        SC.drag.x2 = Math.max(SC.m.l, Math.min(SC.w - SC.m.r, x)); SC.drag.y2 = Math.max(SC.m.t, Math.min(SC.h - SC.m.b, y));
+        drawBrush(); return;
+      }
+      hover(x, y);
+    });
+    svg.addEventListener("pointerup", function (ev) {
+      if (!SC.drag) { if (ev.pointerType === "touch") { var r = svg.getBoundingClientRect(); hover(ev.clientX - r.left, ev.clientY - r.top); } return; }
+      var d = SC.drag; SC.drag = null;
+      if (Math.abs(d.x2 - d.x) < 5 && Math.abs(d.y2 - d.y) < 5) { if (state.brush) { state.brush = null; update(); } else drawBrush(); return; }
+      var a0 = ix(Math.min(d.x, d.x2)), a1 = ix(Math.max(d.x, d.x2)), p0 = iy(Math.max(d.y, d.y2)), p1 = iy(Math.min(d.y, d.y2));
+      state.brush = { a0: Math.max(0, Math.round(a0)), a1: Math.round(a1), p0: Math.max(0, Math.round(p0 / 1000) * 1000), p1: Math.round(p1 / 1000) * 1000 };
+      update();
+    });
+    svg.addEventListener("pointerleave", function () { if (!SC.drag) hideTip(); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && state.brush) { state.brush = null; update(); } });
+  }
+  function hideTip() { SC.tip.classList.remove("show"); if (SC.hoverDot) { SC.hoverDot.remove(); SC.hoverDot = null; } }
+  function hover(x, y) {
+    var best = -1, bd = 12 * 12;
+    for (var i = 0; i < N; i++) {
+      var dx = sx(ROWS.area[i]) - x, dy = sy(ROWS.price[i]) - y, d = dx * dx + dy * dy;
+      var bonus = IN_REQ[i] ? 0.6 : 1;
+      if (d * bonus < bd) { bd = d * bonus; best = i; }
+    }
+    if (best < 0) { hideTip(); return; }
+    var code = CODES[ROWS.hood[best]];
+    SC.tip.textContent = "";
+    append(SC.tip, [h("b", null, hoodName(code)), h("span", { class: "t2" }, " " + code), h("br"),
+      h("b", null, money(ROWS.price[best])), " · " + int(ROWS.area[best]) + " sq ft · quality " + ROWS.quality[best], h("br"),
+      h("span", { class: "t2" }, "sold " + ROWS.year[best] + "-" + (ROWS.month[best] < 10 ? "0" : "") + ROWS.month[best] + " · " + (ROWS.normal[best] ? "arm's-length" : "not arm's-length"))]);
+    var px = sx(ROWS.area[best]), py = sy(ROWS.price[best]);
+    var tw = 210, left = px + 14 + tw > SC.w ? px - tw - 14 : px + 14;
+    SC.tip.style.left = Math.max(0, left) + "px"; SC.tip.style.top = Math.max(0, py - 30) + "px";
+    SC.tip.classList.add("show");
+    if (SC.hoverDot) SC.hoverDot.remove();
+    SC.hoverDot = s("circle", { cx: px, cy: py, r: 5.5, fill: "none", stroke: css("--text"), "stroke-width": 1.5 });
+    SC.svg.appendChild(SC.hoverDot);
+  }
+  function drawBrush() {
+    var old = SC.svg.querySelector(".brush"); if (old) old.remove();
+    var r = null;
+    if (SC.drag) r = { x: Math.min(SC.drag.x, SC.drag.x2), y: Math.min(SC.drag.y, SC.drag.y2), w: Math.abs(SC.drag.x2 - SC.drag.x), h: Math.abs(SC.drag.y2 - SC.drag.y) };
+    else if (state.brush) {
+      var b = state.brush, x0 = Math.max(SC.m.l, sx(b.a0)), x1 = Math.min(SC.w - SC.m.r, sx(b.a1)), y0 = Math.max(SC.m.t, sy(Math.min(b.p1, SC.y1))), y1 = Math.min(SC.h - SC.m.b, sy(b.p0));
+      r = { x: x0, y: y0, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0) };
+    }
+    if (!r) return;
+    SC.svg.appendChild(s("rect", { class: "brush", x: r.x, y: r.y, width: r.w, height: r.h, rx: 4, fill: css("--accent"), "fill-opacity": 0.08, stroke: css("--accent"), "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
+  }
+  function drawScatter() {
+    var root = $("#scatter");
+    SC.w = root.clientWidth; SC.h = SC.w < 560 ? 300 : 410; root.style.height = SC.h + "px";
+    var dpr = window.devicePixelRatio || 1, cv = SC.canvas;
+    cv.width = Math.round(SC.w * dpr); cv.height = Math.round(SC.h * dpr); cv.style.width = SC.w + "px"; cv.style.height = SC.h + "px";
+    var ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, SC.w, SC.h);
+    var cPoint = css("--point"), cAcc = css("--accent"), cFoc = css("--focus-series"), cSurf = css("--surface");
+    var focusIdx = state.focus ? CODES.indexOf(state.focus) : -1, b = state.brush;
+    var r = SC.w < 560 ? 2.2 : 2.6;
+    function inBrush(i) { return !b || (ROWS.area[i] >= b.a0 && ROWS.area[i] <= b.a1 && ROWS.price[i] >= b.p0 && ROWS.price[i] <= b.p1); }
+    ctx.save(); ctx.beginPath(); ctx.rect(SC.m.l, SC.m.t, SC.w - SC.m.l - SC.m.r, SC.h - SC.m.t - SC.m.b); ctx.clip();
+    var layers = [[], [], []];
+    for (var i = 0; i < N; i++) {
+      var layer = !IN_REQ[i] ? 0 : (ROWS.hood[i] === focusIdx ? 2 : 1);
+      layers[layer].push(i);
+    }
+    if (focusIdx >= 0) { layers[0] = layers[0].concat(layers[1]); layers[1] = []; }
+    layers.forEach(function (list, li) {
+      list.forEach(function (i) {
+        var x = sx(ROWS.area[i]), y = sy(ROWS.price[i]), on = inBrush(i);
+        var isReq = IN_REQ[i] && (li > 0);
+        var color = li === 2 ? cFoc : (isReq ? cAcc : cPoint);
+        var hollow = isReq && state.basis === "normal" && !ROWS.normal[i];
+        ctx.globalAlpha = on ? (li === 0 ? 0.55 : 0.85) : 0.16;
+        ctx.beginPath(); ctx.arc(x, y, li === 0 ? r * 0.9 : r + 0.4, 0, Math.PI * 2);
+        if (hollow) { ctx.lineWidth = 1.2; ctx.strokeStyle = color; ctx.stroke(); }
+        else { ctx.fillStyle = color; ctx.fill(); if (li > 0) { ctx.lineWidth = 0.6; ctx.strokeStyle = cSurf; ctx.stroke(); } }
+      });
+    });
+    ctx.restore(); ctx.globalAlpha = 1;
+
+    var svg = SC.svg; svg.textContent = ""; svg.setAttribute("width", SC.w); svg.setAttribute("height", SC.h);
+    var left = SC.m.l, right = SC.w - SC.m.r, top = SC.m.t, bottom = SC.h - SC.m.b;
+    ticks(SC.y0, SC.y1, SC.h < 340 ? 4 : 6).forEach(function (v) {
+      svg.appendChild(s("line", { x1: left, x2: right, y1: sy(v), y2: sy(v), stroke: css("--grid"), "stroke-width": 1 }));
+      svg.appendChild(s("text", { x: left - 8, y: sy(v) + 4, "text-anchor": "end", text: kmoney(v) }));
+    });
+    ticks(SC.x0, SC.x1, SC.w < 560 ? 4 : 8).forEach(function (v) {
+      svg.appendChild(s("text", { x: sx(v), y: bottom + 16, "text-anchor": "middle", text: int(v) }));
+    });
+    svg.appendChild(s("line", { x1: left, x2: right, y1: bottom, y2: bottom, stroke: css("--axis"), "stroke-width": 1 }));
+    svg.appendChild(s("text", { class: "axis-title", x: (left + right) / 2, y: SC.h - 4, "text-anchor": "middle", text: "Living area (sq ft)" }));
+    svg.appendChild(s("text", { class: "axis-title", x: 13, y: (top + bottom) / 2, "text-anchor": "middle", transform: "rotate(-90 13 " + (top + bottom) / 2 + ")", text: "Sale price" }));
+
+    // the model line and its 95% prediction band at the chosen quality
+    var q = state.quality, up = [], dn = [], line = [];
+    for (var k = 0; k <= 60; k++) {
+      var a = SC.x0 + (SC.x1 - SC.x0) * k / 60, p = predict(SFIT, a, q);
+      line.push([sx(a), sy(p.est)]); up.push([sx(a), sy(p.est + p.half)]); dn.push([sx(a), sy(p.est - p.half)]);
+    }
+    var clip = s("clipPath", { id: "plot-clip" }, s("rect", { x: left, y: top, width: right - left, height: bottom - top }));
+    svg.appendChild(s("defs", null, clip));
+    var g = s("g", { "clip-path": "url(#plot-clip)" });
+    var bandD = "M" + up.map(function (pt) { return pt[0].toFixed(1) + "," + pt[1].toFixed(1); }).join("L") + "L" + dn.reverse().map(function (pt) { return pt[0].toFixed(1) + "," + pt[1].toFixed(1); }).join("L") + "Z";
+    g.appendChild(s("path", { d: bandD, fill: css("--band"), stroke: "none" }));
+    g.appendChild(s("path", { d: "M" + up.map(function (pt) { return pt[0].toFixed(1) + "," + pt[1].toFixed(1); }).join("L"), fill: "none", stroke: css("--band-edge"), "stroke-width": 1, "stroke-dasharray": "3 3" }));
+    g.appendChild(s("path", { d: "M" + dn.slice().reverse().map(function (pt) { return pt[0].toFixed(1) + "," + pt[1].toFixed(1); }).join("L"), fill: "none", stroke: css("--band-edge"), "stroke-width": 1, "stroke-dasharray": "3 3" }));
+    g.appendChild(s("path", { d: "M" + line.map(function (pt) { return pt[0].toFixed(1) + "," + pt[1].toFixed(1); }).join("L"), fill: "none", stroke: css("--text"), "stroke-width": 2, "stroke-linecap": "round" }));
+    svg.appendChild(g);
+    if (HOME && q === HOME.quality) {
+      var hp = predict(SFIT, HOME.area, HOME.quality), hx = sx(HOME.area);
+      var mk = s("g", { class: "home-marker" });
+      mk.appendChild(s("line", { x1: hx, x2: hx, y1: sy(hp.est + hp.half), y2: sy(hp.est - hp.half), stroke: css("--text"), "stroke-width": 1.5 }));
+      [hp.est + hp.half, hp.est - hp.half].forEach(function (v) { mk.appendChild(s("line", { x1: hx - 5, x2: hx + 5, y1: sy(v), y2: sy(v), stroke: css("--text"), "stroke-width": 1.5 })); });
+      mk.appendChild(s("circle", { cx: hx, cy: sy(hp.est), r: 5, fill: css("--surface"), stroke: css("--text"), "stroke-width": 2 }));
+            mk.appendChild(s("text", { x: hx, y: sy(hp.est + hp.half) - 9, "text-anchor": "middle", class: "halo",
+        text: (SC.w < 560 ? "" : int(HOME.area) + " sq ft, quality " + HOME.quality + ": ") + money(HOME.estimate) }));
+      svg.appendChild(mk);
+    }
+    drawBrush();
+    var idx = current();
+    $("#scatter").setAttribute("aria-label", "Scatter plot of sale price against living area for " + int(N) + " Ames sales; " + int(idx.length)
+      + " in the current selection. The model line is for quality " + q + ".");
+    $("#scatter-note").textContent = SC.off + " of " + int(N) + " sales lie beyond " + int(SC.x1) + " sq ft or " + kmoney(SC.y1) + " and are off the chart. The model still uses them.";
+  }
+  function renderScatterLegend() {
+    var L = $("#scatter-legend"); L.textContent = "";
+    var items = [
+      [h("i", { class: "sw", style: "background:var(--accent)" }), "Requested neighborhoods"],
+      [h("i", { class: "sw", style: "background:var(--focus-series)" }), "Selected neighborhood"],
+      [h("i", { class: "sw ring" }), "Not arm's-length (left out)"],
+      [h("i", { class: "sw", style: "background:var(--point)" }), "Other Ames sales"],
+      [h("i", { class: "sw line", style: "background:var(--text)" }), "Model line"],
+      [h("i", { class: "sw box", style: "background:var(--band);border:1px dashed var(--band-edge)" }), "95% prediction band"]
+    ];
+    items.forEach(function (it) { L.appendChild(h("span", null, it[0], it[1])); });
+  }
+  function renderModelStrip() {
+    var st = $("#model-strip"); st.textContent = "";
+    var pm = S.price_model, q = state.quality, inside = 0, total = 0;
+    for (var i = 0; i < N; i++) if (ROWS.quality[i] === q) { total++; var p = predict(SFIT, ROWS.area[i], q); if (Math.abs(ROWS.price[i] - p.est) <= p.half) inside++; }
+    var items = [
+      ["r_squared", "R-squared", pm.r_squared.toFixed(3), "browser re-fit " + FIT.r2.toFixed(3)],
+      ["typical_error", "Typical error", money(pm.typical_error), "browser " + money(FIT.s)],
+      ["per_100_sqft", "Per 100 sq ft", "+" + money(pm.per_100_sqft), "95%: " + money(pm.per_100_sqft_ci95[0]) + " to " + money(pm.per_100_sqft_ci95[1])],
+      ["per_quality_point", "Per quality point", "+" + money(pm.per_quality_point), "95%: " + money(pm.per_quality_point_ci95[0]) + " to " + money(pm.per_quality_point_ci95[1])],
+      ["band", "Inside the band", total ? (100 * inside / total).toFixed(1) + "%" : "n/a", int(inside) + " of " + int(total) + " quality-" + q + " sales"]
+    ];
+    items.forEach(function (it) { st.appendChild(h("div", { class: "stat", "data-metric": it[0] }, h("div", { class: "k" }, it[1]), h("div", { class: "v" }, it[2]), h("div", { class: "k" }, it[3]))); });
+  }
+
+  /* ================================================================ years */
+  function drawYears() {
+    var root = $("#years"); root.textContent = "";
+    var W = root.clientWidth, H = 250; root.style.height = H + "px";
+    var idx = current(), years = [], counts = {};
+    for (var y = +S.source.years.slice(0, 4); y <= +S.source.years.slice(5); y++) { years.push(y); counts[y] = 0; }
+    idx.forEach(function (i) { counts[ROWS.year[i]]++; });
+    var last = S.source.last_sale.split("-"), lastYear = +last[0];
+    var m = { l: 8, r: 8, t: 22, b: 30 }, max = Math.max.apply(null, years.map(function (y) { return counts[y]; }).concat([1]));
+    var bw = (W - m.l - m.r) / years.length, gap = Math.min(14, bw * 0.28);
+    var svg = s("svg", { width: W, height: H, class: "overlay" });
+    var pat = s("pattern", { id: "hatch", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" },
+      s("rect", { width: 6, height: 6, fill: css("--accent"), "fill-opacity": 0.28 }), s("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: css("--accent"), "stroke-width": 2.2 }));
+    svg.appendChild(s("defs", null, pat));
+    svg.appendChild(s("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: css("--axis") }));
+    years.forEach(function (y, k) {
+      var v = counts[y], bh = (H - m.t - m.b) * v / max, x = m.l + k * bw + gap / 2, top = H - m.b - bh, partial = y === lastYear;
+      var path = bh > 0 ? "M" + x + "," + (H - m.b) + "V" + (top + Math.min(4, bh)) + "Q" + x + "," + top + " " + (x + 4) + "," + top + "H" + (x + bw - gap - 4) + "Q" + (x + bw - gap) + "," + top + " " + (x + bw - gap) + "," + (top + Math.min(4, bh)) + "V" + (H - m.b) + "Z" : "";
+      if (path) svg.appendChild(s("path", { d: path, fill: partial ? "url(#hatch)" : css("--accent"), stroke: partial ? css("--accent") : "none", "stroke-width": partial ? 1.2 : 0 }));
+      svg.appendChild(s("text", { x: x + (bw - gap) / 2, y: top - 6, "text-anchor": "middle", class: "val", text: int(v) }));
+      svg.appendChild(s("text", { x: x + (bw - gap) / 2, y: H - m.b + 17, "text-anchor": "middle", text: partial ? y + "*" : String(y) }));
+    });
+    root.appendChild(svg);
+    var monthNames = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    $("#years-sub").textContent = (state.focus ? hoodName(state.focus) : "Requested neighborhoods") + ", " + basisWord(state.basis);
+    $("#years-note").textContent = "* " + lastYear + " covers January to " + monthNames[+last[1]] + " only: a partial year, not a slump.";
+    var half = {}; years.forEach(function (y) { half[y] = 0; });
+    idx.forEach(function (i) { if (ROWS.month[i] <= 6) half[ROWS.year[i]]++; });
+    var lfl = $("#years-lfl"); lfl.textContent = "";
+    lfl.appendChild(h("table", { class: "data compact" }, h("caption", { class: "cap-left" }, "Like for like: January to June of each year"),
+      h("thead", null, h("tr", null, h("th", { scope: "col" }, "Year"), h("th", { scope: "col" }, "Jan to Jun"), h("th", { scope: "col" }, "Whole year"))),
+      h("tbody", null, years.map(function (y) { return h("tr", null, h("td", null, String(y)), h("td", null, int(half[y])), h("td", null, int(counts[y]) + (y === lastYear ? "*" : ""))); }))));
+    root.setAttribute("aria-label", "Sales by year: " + years.map(function (y) { return y + " " + counts[y]; }).join(", ") + ". " + lastYear + " is a partial year.");
+  }
+
+  /* ================================================================ compare */
+  function compareRows() {
+    var brush = state.brush;
+    return HOODS.map(function (code) {
+      var idx = pick({ basis: state.basis, hoodIdx: CODES.indexOf(code), brush: brush });
+      var prices = sortNum(col(idx, "price")), per = sortNum(ppsf(idx));
+      return { code: code, n: idx.length, price: median(prices), priceCI: medianCI(prices), per: median(per), perCI: medianCI(per) };
+    });
+  }
+  function drawCompare() {
+    var root = $("#compare"); root.textContent = "";
+    var rows = compareRows(), metric = state.metric;
+    var val = function (r) { return metric === "n_sales" ? r.n : metric === "median_price" ? r.price : r.per; };
+    var ci = function (r) { return metric === "median_price" ? r.priceCI : metric === "median_price_per_sqft" ? r.perCI : null; };
+    var fmt = function (v) { return metric === "n_sales" ? int(v) : metric === "median_price" ? money(v) : money2(v); };
+    var axisFmt = function (v) { return metric === "n_sales" ? int(v) : metric === "median_price" ? kmoney(v) : "$" + Math.round(v); };
+    rows.sort(function (a, b) { return (val(b) || 0) - (val(a) || 0); });
+    // all-Ames reference: every sale on this basis (and inside the brush)
+    var all = pick({ basis: state.basis, brush: state.brush });
+    var ref = metric === "n_sales" ? null : metric === "median_price" ? median(sortNum(col(all, "price"))) : median(sortNum(ppsf(all)));
+    var W = root.clientWidth, narrow = W < 600, labelW = narrow ? 118 : 190, rowH = narrow ? 50 : 46, m = { t: 26, b: 28, r: narrow ? 14 : 96 };
+    var H = m.t + rows.length * rowH + m.b; root.style.height = H + "px";
+    var lo = Infinity, hi = -Infinity;
+    rows.forEach(function (r) { var v = val(r), c = ci(r); if (v === null) return; lo = Math.min(lo, c ? c.lo : v); hi = Math.max(hi, c ? c.hi : v); });
+    if (ref !== null) { lo = Math.min(lo, ref); hi = Math.max(hi, ref); }
+    if (!isFinite(lo)) { lo = 0; hi = 1; }
+    if (metric === "n_sales") lo = 0; else { var pad = (hi - lo) * 0.08 || hi * 0.1; lo = Math.max(0, lo - pad); hi = hi + pad; }
+    var tk = ticks(lo, hi, narrow ? 3 : 6); lo = Math.min(lo, tk[0]); hi = Math.max(hi, tk[tk.length - 1]);
+    var X = function (v) { return labelW + (v - lo) / (hi - lo) * (W - labelW - m.r); };
+    var svg = s("svg", { width: W, height: H, class: "overlay" });
+    tk.forEach(function (v) {
+      svg.appendChild(s("line", { x1: X(v), x2: X(v), y1: m.t - 6, y2: H - m.b, stroke: css("--grid") }));
+      svg.appendChild(s("text", { x: X(v), y: H - m.b + 17, "text-anchor": "middle", text: axisFmt(v) }));
+    });
+    if (ref !== null) {
+      svg.appendChild(s("line", { x1: X(ref), x2: X(ref), y1: m.t - 10, y2: H - m.b, stroke: css("--text-3"), "stroke-width": 1.2, "stroke-dasharray": "4 3" }));
+      svg.appendChild(s("text", { x: X(ref), y: m.t - 13, "text-anchor": "middle", style: "font-size:11.5px;font-weight:600", text: "All Ames " + fmt(ref) }));
+    }
+    rows.forEach(function (r, k) {
+      var y0 = m.t + k * rowH, cy = y0 + rowH / 2, v = val(r), c = ci(r), focused = state.focus === r.code;
+      var g = s("g", { class: "cmp-row" + (focused ? " focused" : ""), tabindex: 0, role: "button", "data-code": r.code,
+        "aria-pressed": String(focused), "aria-label": hoodName(r.code) + ": " + (v === null ? "no sales" : fmt(v)) + (c ? ", 95% interval " + fmt(c.lo) + " to " + fmt(c.hi) : "") + ", " + int(r.n) + " sales. Select to focus." });
+      g.appendChild(s("rect", { class: "row-bg", x: 2, y: y0 + 2, width: W - 4, height: rowH - 4, rx: 8 }));
+      g.appendChild(s("text", { class: "name", x: 12, y: cy - (narrow ? 3 : 2) }, hoodName(r.code)));
+      g.appendChild(s("text", { x: 12, y: cy + 13, style: "font-size:11.5px" }, r.code + " · n = " + int(r.n)));
+      var color = focused ? css("--focus-series") : css("--accent");
+      if (v !== null) {
+        if (metric === "n_sales") {
+          var x0 = X(0), x1 = X(v);
+          g.appendChild(s("rect", { x: x0, y: cy - 8, width: Math.max(2, x1 - x0), height: 16, rx: 4, fill: color }));
+          g.appendChild(s("text", { class: "val", x: x1 + 6, y: cy + 4 }, int(v)));
+        } else {
+          if (c) {
+            g.appendChild(s("line", { x1: X(c.lo), x2: X(c.hi), y1: cy, y2: cy, stroke: color, "stroke-width": 3, "stroke-linecap": "round", "stroke-opacity": 0.45 }));
+            [c.lo, c.hi].forEach(function (e) { g.appendChild(s("line", { x1: X(e), x2: X(e), y1: cy - 6, y2: cy + 6, stroke: color, "stroke-width": 2, "stroke-linecap": "round" })); });
+          }
+          g.appendChild(s("circle", { cx: X(v), cy: cy, r: 6.5, fill: color, stroke: css("--surface"), "stroke-width": 2 }));
+          if (!narrow) g.appendChild(s("text", { class: "val", x: W - 8, y: cy + 4, "text-anchor": "end" }, fmt(v)));
+          if (!c) g.appendChild(s("text", { x: X(v) + 12, y: cy + 4, style: "font-size:11px" }, "too few for an interval"));
+        }
+      } else {
+        g.appendChild(s("text", { x: labelW + 6, y: cy + 4, style: "font-size:12px" }, "no sales in this selection"));
+      }
+      g.addEventListener("click", function () { state.focus = state.focus === r.code ? null : r.code; update(); });
+      g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); state.focus = state.focus === r.code ? null : r.code; update(); var again = $('#compare [data-code="' + r.code + '"]'); if (again) again.focus(); } });
+      svg.appendChild(g);
+    });
+    root.appendChild(svg);
+    var word = metric === "n_sales" ? "Number of sales" : metric === "median_price" ? "Median price with its 95% interval" : "Median price per square foot with its 95% interval";
+    $("#compare-sub").textContent = word + ", " + basisWord(state.basis) + (state.brush ? ", inside your selection (" + brushText(state.brush) + ")" : "") + ". Select a row to focus on it.";
+    renderCompareTable(rows);
+  }
+  function renderCompareTable(rowsIn) {
+    var box = $("#compare-table"), btn = $("#table-toggle");
+    btn.setAttribute("aria-expanded", String(state.table)); btn.textContent = state.table ? "Hide table" : "Show table";
+    box.hidden = !state.table; if (!state.table) return;
+    var rows = rowsIn || compareRows();
+    box.textContent = "";
+    var t = h("table", { class: "data" }, h("caption", { class: "sr-only" }, "Neighborhood comparison, " + basisWord(state.basis)),
+      h("thead", null, h("tr", null, ["Neighborhood", "Sales", "Median price", "95% interval", "Median per sq ft", "95% interval"].map(function (x) { return h("th", { scope: "col" }, x); }))),
+      h("tbody", null, rows.map(function (r) {
+        return h("tr", null, h("td", null, hoodName(r.code) + " (" + r.code + ")"), h("td", null, int(r.n)), h("td", null, money(r.price)),
+          h("td", null, r.priceCI ? money(r.priceCI.lo) + " to " + money(r.priceCI.hi) : "n/a"), h("td", null, r.per === null ? "n/a" : money2(r.per)),
+          h("td", null, r.perCI ? money2(r.perCI.lo) + " to " + money2(r.perCI.hi) : "n/a"));
+      })));
+    box.appendChild(t);
+  }
+
+  /* ================================================================ verify */
+  function renderClaims() {
+    var ok = CLAIMS.length - BAD.length;
+    $("#verify-lede").textContent = "The agent wrote " + CLAIMS.length + " checkable claims. Your browser just recomputed each one from the " + int(N)
+      + " raw sales, in JavaScript, independently of the Python script that produced the numbers. Green means the data back the claim. Red means they do not.";
+    var top = $("#claims-top"); top.textContent = "";
+    top.appendChild(h("div", null, h("div", { class: "big" }, ok + " ", h("small", null, "of " + CLAIMS.length + " claims verified")),
+      h("div", { class: "small muted" }, BAD.length ? BAD.length + " " + (BAD.length === 1 ? "claim is" : "claims are") + " not supported by the data" : "every claim is supported by the data")));
+    top.appendChild(ciWidget(E.claims, "claim accuracy for this run"));
+    var list = $("#claim-list"); list.textContent = "";
+    var problems = CLAIMS.filter(function (x) { return x.js.verdict !== "verified"; });
+    var fine = CLAIMS.filter(function (x) { return x.js.verdict === "verified"; });
+    if (problems.length) list.appendChild(h("h3", { class: "list-head" }, "Needs fixing (" + problems.length + ")"));
+    problems.forEach(function (x) { list.appendChild(fullRow(x)); });
+    if (!problems.length && state.claimFilter === "problems") list.appendChild(h("p", { class: "muted" }, "No problems: every claim is supported by the data."));
+    if (state.claimFilter !== "problems" && fine.length) {
+      list.appendChild(h("h3", { class: "list-head" }, "Verified (" + fine.length + ")"));
+      var grid = h("div", { class: "ok-grid" });
+      fine.forEach(function (x) {
+        var c = x.c, agree = x.py.verdict === x.js.verdict;
+        grid.appendChild(h("article", { class: "claim-mini", id: "claim-" + c.id, "aria-label": "Claim " + c.id + ": verified" },
+          h("span", { class: "status ok" }, h("span", { class: "ic", role: "img", "aria-label": "verified" }, "✓")),
+          h("div", { style: "min-width:0" }, h("div", { class: "quote" }, c.text),
+            h("div", { class: "facts" }, h("span", null, "Data say ", h("b", null, x.js.shown)),
+              h("span", { title: "The Python check at build time, against the script's output" }, "Python check " + (agree ? "agrees" : "disagrees: " + x.py.verdict)))),
+          h("button", { type: "button", class: "btn sm", onclick: function () { showMe(c); }, "aria-label": "Show me the evidence for: " + c.text }, "Show me")));
+      });
+      list.appendChild(grid);
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("#claim-filter button"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === state.claimFilter));
+    });
+  }
+  function fullRow(x) {
+    {
+      var v = x.js.verdict, cls = v === "verified" ? "ok" : v === "contradicted" ? "bad" : "unk";
+      var label = v === "verified" ? "Verified" : v === "contradicted" ? "Contradicted" : v === "unanchored" ? "Not in the text" : "Not checkable";
+      var c = x.c, pills = [];
+      if (c.hood) pills.push(hoodName(c.hood) + " (" + c.hood + ")");
+      if (c.basis) pills.push(c.basis === "normal" ? "arm's-length" : "all sales");
+      pills.push(c.metric.replace(/_/g, " ") + (c.of ? " of " + c.of.replace(/_/g, " ") : ""));
+      var pyAgrees = x.py.verdict === x.js.verdict;
+      var row = h("article", { class: "claim-row " + cls, id: "claim-" + c.id, "aria-label": "Claim " + c.id + ": " + label },
+        h("div", { class: "status " + cls }, h("span", { class: "ic", "aria-hidden": "true" }, cls === "ok" ? "✓" : cls === "bad" ? "✗" : "?"), label),
+        h("div", null,
+          h("div", { class: "quote" }, c.text),
+          h("div", { class: "facts" },
+            h("span", null, "Agent said ", h("b", { class: cls === "bad" ? "wrong" : null }, x.js.said || String(c.value))),
+            h("span", null, "Data say ", h("b", null, x.js.shown || "n/a")),
+            h("span", null, x.js.how || "")),
+          cls === "bad" ? h("div", { class: "explain" }, explainFailure(x)) : null,
+          h("div", { class: "pills" }, pills.map(function (p) { return h("span", { class: "pill" }, p); }),
+            h("span", { class: "pill", title: "The Python check at build time, against the script's output" }, "Python check: " + (x.py.verdict || "n/a") + (pyAgrees ? "" : " (disagrees)")))),
+        h("div", null, h("button", { type: "button", class: "btn", onclick: function () { showMe(c); } }, "Show me")));
+      return row;
+    }
+  }
+  function explainFailure(x) {
+    var c = x.c;
+    if (c.metric === "median_price" && c.basis === "normal") {
+      var hood = S.neighborhoods.filter(function (x) { return x.code === c.hood; })[0];
+      if (hood && Math.abs(hood.median_price_all - c.value) <= 500)
+        return "The agent copied the all-sales median (" + money(hood.median_price_all) + ") and labeled it arm's-length. The arm's-length median is "
+          + money(hood.median_price_normal) + ". Partial sales of new homes push the all-sales figure up. This is the classic snapshot mistake from lesson 05.";
+    }
+    return "The stated value does not match what the data give. Fix the sentence before sharing.";
+  }
+  function gotoClaim(id) {
+    if (state.claimFilter === "problems" && CLAIMS.some(function (x) { return x.c.id === id && x.js.verdict === "verified"; })) { state.claimFilter = "all"; renderClaims(); }
+    var el = document.getElementById("claim-" + id); if (!el) return;
+    el.scrollIntoView({ block: "center" }); flash(el); var b = el.querySelector("button"); if (b) b.focus({ preventScroll: true });
+  }
+  function flash(el) { el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse"); setTimeout(function () { el.classList.remove("pulse"); }, 1700); }
+  function showMe(c) {
+    var panel = (R.claims.filter(function (r) { return r.id === c.id; })[0] || {}).panel || "compare";
+    state.brush = null;
+    if (c.basis) state.basis = c.basis === "all" ? "all" : "normal";
+    if (panel === "compare") {
+      state.focus = c.hood || null;
+      var of = c.of || c.metric;
+      state.metric = of === "n_sales" ? "n_sales" : of === "median_price_per_sqft" ? "median_price_per_sqft" : "median_price";
+      update();
+      var card = $("#compare-card"); card.scrollIntoView({ block: "center" }); flash(card);
+      var row = c.hood && $('#compare [data-code="' + c.hood + '"]');
+      if (row) { row.classList.add("flash"); setTimeout(function () { row.classList.remove("flash"); }, 1800); row.focus({ preventScroll: true }); }
+    } else if (panel === "years") {
+      state.focus = c.hood || null; update();
+      var yc = $("#years-card"); yc.scrollIntoView({ block: "center" }); flash(yc);
+    } else {
+      state.focus = null; if (c.quality) state.quality = c.quality; update();
+      var sc = $("#scatter-card"); sc.scrollIntoView({ block: "center" }); flash(sc);
+      var stat = $('#model-strip [data-metric="' + c.metric + '"]'); if (stat) flash(stat);
+    }
+  }
+
+  /* ================================================================ how it was made */
+  function renderMade() {
+    var c = R.timeline.counters, gc = E.grader_counts;
+    var stages = [
+      ["Prompt", "A colleague's request in plain English, in prompt.txt.", "Lesson 01"],
+      ["Agent loop", "The course's own loop: ask the model, run the tools it asks for, repeat. " + R.hooks.length + " hooks run around every call.", "Lessons 03 and 07"],
+      ["Skill", "The agent sees one line per skill, loads the instructions, then reads one reference: progressive disclosure.", "Lesson 05"],
+      ["Scripts", "resolve.py and analyze.py read the CSV and compute every number. The model does no arithmetic.", "Lesson 05"],
+      ["Evals", gc.total + " deterministic graders, plus " + CLAIMS.length + " claims checked against the data.", "Lessons 02, 04, 06, 08"],
+      ["Dashboard", "build_dashboard.py writes this one file. Your browser re-checks the claims.", "This page"]
+    ];
+    var flow = $("#flow");
+    stages.forEach(function (st) { flow.appendChild(h("div", { class: "stage" }, h("span", { class: "n", "aria-hidden": "true" }), h("h3", null, st[0]), h("p", null, st[1]), h("div", { class: "lesson" }, st[2]))); });
+    $("#prompt").textContent = R.prompt;
+    $("#system").textContent = R.system_prompt;
+    $("#count-sub").textContent = (R.meta.illustrative ? "Replayed run. Token counts are estimates from the illustrative recording." : "Live run on " + R.meta.model + ".");
+    var counters = [["Model calls", c.model_calls], ["Tool calls run", c.tool_calls], ["Blocked by a hook", c.blocked_calls],
+      ["Tokens in", int(c.input_tokens)], ["Tokens out", int(c.output_tokens)], ["Hook firings", c.hook_firings]];
+    counters.forEach(function (x) { $("#counters").appendChild(h("div", { class: "tile" }, h("div", { class: "label" }, x[0]), h("div", { class: "value" }, String(x[1])))); });
+    var st = R.privacy_self_test;
+    $("#selftest").appendChild(h("div", { class: "verdict " + (st.blocked ? "ready" : "hold"), style: "padding:12px" },
+      h("div", { class: "icon", "aria-hidden": "true", style: "width:28px;height:28px;font-size:13px" }, st.blocked ? "✓" : "!"),
+      h("div", null, h("h3", { style: "font-size:14.5px" }, "Privacy guard self-test: " + (st.blocked ? "blocked" : "did not block")),
+        h("p", { class: "small", style: "margin-top:3px" }, "Before the run, the guard was handed " + st.input + ". " + (st.blocked ? "It refused, with: “" + st.reason + ".”" : "")))));
+
+    var ICON = {
+      skills: '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14.5 5 8 8.5 1.5 5zM1.5 8 8 11.5 14.5 8M1.5 11 8 14.5 14.5 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+      model: '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3.5 3v-3h-1.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+      tool: '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5 2 7l2.5 2.5M11.5 4.5 14 7l-2.5 2.5M9.3 2.5 6.7 11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1)"/></svg>',
+      blocked: '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.2 11.8 11.8 4.2" stroke="currentColor" stroke-width="1.8"/></svg>',
+      stop: '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14.5V2M3.5 2.5h8l-1.8 3 1.8 3h-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+    };
+    var tl = $("#timeline");
+    R.timeline.steps.forEach(function (stp) {
+      var hooks = (stp.hooks || []).map(function (hk) {
+        return h("span", { class: "hook" + (hk.blocked ? " no" : ""), title: hk.reason || "" }, hk.hook + (hk.blocked ? ": blocked" : ": ok"));
+      });
+      tl.appendChild(h("li", { class: stp.kind },
+        h("span", { class: "dot", html: ICON[stp.kind] || "" }),
+        h("div", { class: "body" },
+          h("div", { class: "title" }, stp.turn !== null && stp.turn !== undefined && stp.kind !== "skills" ? h("span", { class: "turn" }, "Turn " + (stp.turn + 1)) : null, stp.title),
+          stp.detail ? h("div", { class: "detail" }, stp.detail) : null,
+          stp.reason ? h("div", { class: "reason" }, "Refused before it ran: " + stp.reason + ". The agent read this error and fixed its call.") : null,
+          hooks.length ? h("div", { class: "hooks" }, hooks) : null)));
+    });
+    var counts = {}; R.timeline.hooks.forEach(function (x) { counts[x.hook] = x; });
+    var table = $("#hook-table");
+    table.appendChild(h("caption", { class: "sr-only" }, "Hooks registered for this run"));
+    table.appendChild(h("thead", null, h("tr", null, ["Hook", "When", "Kind", "Fired", "Blocked"].map(function (x, i) { return h("th", { scope: "col", class: i > 2 ? "num" : i === 2 ? "kind-col" : null }, x); }))));
+    table.appendChild(h("tbody", null, R.hooks.map(function (x) {
+      var k = counts[x.hook] || { fired: 0, blocked: 0 };
+      var name = h("code"); x.hook.split("_").forEach(function (part, i) { if (i) { append(name, "_"); name.appendChild(document.createElement("wbr")); } append(name, part); });
+      return h("tr", null, h("td", null, name), h("td", null, x.point.replace(/_/g, " ")), h("td", { class: "kind-col" }, x.posture),
+        h("td", { class: "num" }, String(k.fired)), h("td", { class: "num", style: k.blocked ? "color:var(--bad-ink);font-weight:700" : null }, String(k.blocked)));
+    })));
+    // A request (prompt) against a guarantee (hook), from this run's own evidence.
+    var fired = function (name) { return counts[name] || { fired: 0, blocked: 0 }; };
+    var mixed = E.graders.filter(function (g) { return /no_mixed_conditions/.test(g.grader); })[0];
+    var items = [
+      { kind: "Request, in the prompt", rule: "Copy every number from a script; never label a figure wrongly.", ok: !BAD.length,
+        what: BAD.length ? "Broken: " + BAD.length + " claim" + (BAD.length === 1 ? "" : "s") + " did not match the data" + (mixed && !mixed.passed ? " (" + mixed.detail + ")" : "") + ". Only the checks after the run caught it." : "Kept in this run, but nothing forced it: only the checks after the run can tell." },
+      { kind: "Guarantee, a hook", rule: "Scripts only, and no path outside the repository.", ok: true,
+        what: "skill_script_allowlist checked " + fired("skill_script_allowlist").fired + " tool calls and blocked " + fired("skill_script_allowlist").blocked + "." },
+      { kind: "Guarantee, a hook", rule: "Nothing private reaches a model.", ok: true,
+        what: "privacy_guard checked all " + fired("privacy_guard").fired + " model calls before they were sent." },
+      { kind: "Guarantee, a hook", rule: "The run stops within its budget.", ok: true,
+        what: "budget_guard checked all " + fired("budget_guard").fired + " model calls against the turn, tool and token caps." }
+    ];
+    items.forEach(function (it) {
+      $("#rvg").appendChild(h("div", { class: "rvg-item" + (it.ok ? "" : " bad") },
+        h("span", { class: "status " + (it.ok ? "ok" : "bad") }, h("span", { class: "ic", role: "img", "aria-label": it.ok ? "held" : "broken" }, it.ok ? "✓" : "✗")),
+        h("div", null, h("div", { class: "kind" }, it.kind), h("div", { class: "rule" }, it.rule), h("div", { class: "what" }, it.what))));
+    });
+  }
+
+  /* ================================================================ evals */
+  var SECTION = { contract: "Reply contract", text: "Text graders", snapshot: "Snapshot graders (lesson 05)", trace: "Trace graders (lesson 03)", hooks: "Hook checks (lesson 07)", repeat: "Repeat runs (lesson 02)" };
+  function sectionCounts() {
+    var order = [], by = {};
+    E.graders.forEach(function (g) { if (!by[g.section]) { by[g.section] = { passed: 0, total: 0 }; order.push(g.section); } by[g.section].total++; if (g.passed) by[g.section].passed++; });
+    return order.map(function (k) { return { name: (SECTION[k] || k).replace(/ \(lesson \d+\)/, ""), passed: by[k].passed, total: by[k].total }; });
+  }
+  function ciWidget(stat, caption) {
+    var lo = stat.wilson95[0], hi = stat.wilson95[1], rate = stat.rate || 0;
+    return h("div", { class: "ci" },
+      h("div", { class: "cap" }, "95% Wilson interval: " + (lo * 100).toFixed(0) + "% to " + (hi * 100).toFixed(0) + "% (" + caption + ")"),
+      h("div", { class: "track", role: "img", "aria-label": "Interval from " + (lo * 100).toFixed(0) + "% to " + (hi * 100).toFixed(0) + "%, observed " + (rate * 100).toFixed(0) + "%" },
+        h("span", { class: "fill", style: "left:" + lo * 100 + "%;width:" + (hi - lo) * 100 + "%" }), h("span", { class: "dot", style: "left:" + rate * 100 + "%" })),
+      h("div", { class: "ends" }, h("span", null, "0%"), h("span", null, "50%"), h("span", null, "100%")));
+  }
+  function renderEvals() {
+    var gc = E.grader_counts, kinds = $("#kinds");
+    kinds.appendChild(h("article", { class: "card span-4" },
+      h("h3", null, h("span", { class: "status " + (gc.passed === gc.total ? "ok" : "bad") }, h("span", { class: "ic", "aria-hidden": "true" }, gc.passed === gc.total ? "✓" : "✗")), "Deterministic"),
+      h("p", null, "Code checks the reply, the trace and the hooks: " + gc.passed + " of " + gc.total + " passed, plus " + (CLAIMS.length - BAD.length) + " of " + CLAIMS.length + " claims verified. Same answer every time, free to re-run."),
+      h("div", { class: "breakdown" }, sectionCounts().map(function (sc) {
+        return h("div", { class: "bd-row" + (sc.passed < sc.total ? " bad" : "") }, h("span", null, sc.name), h("b", null, sc.passed + " of " + sc.total));
+      })),
+      h("div", { class: "pills" }, h("span", { class: "pill" }, "ran in this run"), h("span", { class: "pill" }, "lessons 01 to 03, 05, 07"))));
+    [["hil", "Human labels", E.hil], ["judge", "LLM judge", E.judge]].forEach(function (k) {
+      var info = k[2];
+      kinds.appendChild(h("article", { class: "card span-4 placeholder" },
+        h("h3", null, h("span", { class: "tag" }, "Placeholder"), k[1]),
+        h("p", null, h("b", null, "Status: " + info.status + ". "), info.what_it_adds),
+        h("ul", null, (info.criteria || []).map(function (c) { return h("li", null, typeof c === "string" ? h("code", null, c) : [h("code", null, c.id), ": " + c.question]); })),
+        h("p", { class: "small" }, info.how)));
+    });
+    $("#ci-claims").appendChild(h("p", { class: "small muted", style: "margin-bottom:8px" }, E.claims.k + " of " + E.claims.n + " of the agent's claims matched the script's numbers at build time. Claims from one run are not independent trials, so read the interval as a rough guide."));
+    $("#ci-claims").appendChild(ciWidget(E.claims, E.claims.k + " of " + E.claims.n));
+    $("#ci-repeat").appendChild(h("p", { class: "small muted", style: "margin-bottom:8px" }, "Every script call was run again " + E.repeat.per_call + " times and compared byte for byte: " + E.repeat.k + " of " + E.repeat.n + " identical. Even a perfect count has a wide interval when n is small."));
+    $("#ci-repeat").appendChild(ciWidget(E.repeat, E.repeat.k + " of " + E.repeat.n));
+    var root = $("#graders"), groups = {};
+    E.graders.forEach(function (g) { (groups[g.section] = groups[g.section] || []).push(g); });
+    Object.keys(groups).forEach(function (sec) {
+      var box = h("div", { class: "grader-group" }, h("h3", null, (SECTION[sec] || sec) + " · " + groups[sec].filter(function (g) { return g.passed; }).length + " of " + groups[sec].length));
+      groups[sec].forEach(function (g) {
+        box.appendChild(h("div", { class: "grader " + (g.passed ? "ok" : "bad") },
+          h("span", { class: "ic", role: "img", "aria-label": g.passed ? "passed" : "failed" }, g.passed ? "✓" : "✗"),
+          h("div", null, h("div", { class: "lbl" }, g.label), h("div", { class: "fn mono" }, g.grader)),
+          h("div", { class: "det" }, g.detail)));
+      });
+      root.appendChild(box);
+    });
+  }
+
+  function renderFooter() {
+    var f = $("#footer");
+    f.appendChild(h("p", null, "Data: the Ames Housing data, compiled by Dean De Cock, ",
+      h("a", { href: "https://jse.amstat.org/v19n3/decock.pdf" }, "Journal of Statistics Education 19(3), 2011"),
+      ". Real sales from Ames, Iowa, " + S.source.years + "; the file ends in " + S.source.last_sale + ". Its redistribution license is an open question; see end_to_end/data/DATA_NOTICE.md."));
+    f.appendChild(h("p", null, R.meta.company + " " + R.meta.note + " Model: " + R.meta.model + " (model id " + R.meta.model_ids.join(", ") + "), recorded " + R.meta.recorded_at + "."));
+    f.appendChild(h("p", null, "Made by end_to_end/run.py in the AI_Build_and_Eval course. This file is self-contained: it needs no network to open."));
+  }
+
+  /* ================================================================ theme */
+  function setupTheme() {
+    var saved = document.documentElement.getAttribute("data-theme") || "auto";
+    function apply(choice) {
+      if (choice === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", choice);
+      try { if (choice === "auto") localStorage.removeItem("e2e-theme"); else localStorage.setItem("e2e-theme", choice); } catch (e) { /* storage blocked: fine */ }
+      Array.prototype.forEach.call(document.querySelectorAll("#theme button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-choice") === choice)); });
+      redraw();
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("#theme button"), function (b) { b.addEventListener("click", function () { apply(b.getAttribute("data-theme-choice")); }); });
+    Array.prototype.forEach.call(document.querySelectorAll("#theme button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-choice") === saved)); });
+    if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", redraw); }
+  }
+  function setupNav() {
+    var links = Array.prototype.slice.call(document.querySelectorAll(".sections a"));
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) links.forEach(function (a) { a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + en.target.id)); }); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ["summary", "explore", "verify", "made", "evals"].forEach(function (id) { io.observe(document.getElementById(id)); });
+  }
+
+  /* ================================================================ wiring */
+  function redraw() { drawScatter(); drawYears(); drawCompare(); }
+  function update() { syncControls(); renderKPIs(); redraw(); renderModelStrip(); }
+  renderHeader(); renderNarrative(); renderVerdict(); renderFilters(); setupScatter(); renderScatterLegend();
+  renderClaims(); renderMade(); renderEvals(); renderFooter(); setupTheme(); setupNav();
+  Array.prototype.forEach.call(document.querySelectorAll("#claim-filter button"), function (b) {
+    b.addEventListener("click", function () { state.claimFilter = b.getAttribute("data-filter"); renderClaims(); });
+  });
+  update();
+  var pending = 0, lastW = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === lastW) return; lastW = window.innerWidth;
+    cancelAnimationFrame(pending); pending = requestAnimationFrame(redraw);
+  });
+})();
+</script>
+</body>
+</html>

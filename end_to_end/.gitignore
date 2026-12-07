@@ -1,0 +1,5 @@
+# Scratch and personal runs. The committed sample is out/*.json, out/*.jsonl and out/dashboard.html.
+out/work/
+out/live/
+out/replay/
+__pycache__/
