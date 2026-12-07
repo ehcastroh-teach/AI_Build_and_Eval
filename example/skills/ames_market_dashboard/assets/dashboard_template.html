@@ -120,10 +120,17 @@ button, select, input { font: inherit; color: inherit; }
 /* ---------- section nav ---------- */
 .sections { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--border); margin-top: 24px; }
-.sections .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.sections .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; position: relative; }
 .sections .wrap::-webkit-scrollbar { display: none; }
+/* Phones: the tabs scroll sideways, so snap to a tab and fade the edge that still has tabs behind it. */
+.sections .wrap { scroll-snap-type: x proximity; scroll-padding: 0 28px; -webkit-overflow-scrolling: touch; }
+.sections a { scroll-snap-align: start; }
+.sections .wrap.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.sections .wrap.more-left { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
+.sections .wrap.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
 .sections a { display: inline-flex; align-items: center; gap: 6px; padding: 13px 12px 11px; color: var(--text-2); text-decoration: none; font-size: 14px;
   font-weight: 560; border-bottom: 2px solid transparent; white-space: nowrap; }
+@media (max-width: 480px) { .sections a { padding-left: 9px; padding-right: 9px; font-size: 13.5px; } }
 .sections a:hover { color: var(--text); }
 .sections a[aria-current="true"] { color: var(--text); border-bottom-color: var(--accent); }
 .count { font-size: 11.5px; font-weight: 650; padding: 1px 7px; border-radius: 999px; background: var(--surface-3); color: var(--text-2); }
@@ -246,6 +253,7 @@ details.help[open] summary::before { content: "\2212"; }
 details.help .body { margin-top: 10px; font-size: 14px; color: var(--text-2); display: grid; gap: 8px; max-width: 72ch; }
 details.help .body b { color: var(--text); }
 .area-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); margin-top: 10px; }
+.area-fields { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .area-form input { width: 74px; height: 32px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); padding: 0 8px; }
 .note-line { font-size: 12.5px; color: var(--text-3); margin-top: 8px; }
 
@@ -460,8 +468,8 @@ footer .wrap { display: grid; gap: 8px; }
         <div class="strip" id="model-strip"></div>
         <form class="area-form" id="area-form">
           <label for="area-min">Select by living area:</label>
-          <input id="area-min" type="number" inputmode="numeric" min="0" step="50" placeholder="from"><span>to</span>
-          <input id="area-max" type="number" inputmode="numeric" min="0" step="50" placeholder="to"><span>sq ft</span>
+          <span class="area-fields"><input id="area-min" type="number" inputmode="numeric" min="0" step="50" placeholder="from"><span>to</span>
+          <input id="area-max" type="number" inputmode="numeric" min="0" step="50" placeholder="to"><span>sq ft</span></span>
           <button class="btn" type="submit">Apply</button>
         </form>
         <p class="note-line" id="scatter-note"></p>
@@ -1135,15 +1143,20 @@ footer .wrap { display: grid; gap: 8px; }
     // all-Ames reference: every sale on this basis (and inside the brush)
     var all = pick({ basis: state.basis, brush: state.brush });
     var ref = metric === "n_sales" ? null : metric === "median_price" ? median(sortNum(col(all, "price"))) : median(sortNum(ppsf(all)));
-    var W = root.clientWidth, narrow = W < 600, labelW = narrow ? 118 : 190, rowH = narrow ? 50 : 46, m = { t: 26, b: 28, r: narrow ? 14 : 96 };
+    // On a phone the names sit on their own line above each row, so the plot gets the full width and the low medians are not squeezed against the labels.
+    var PLOT_GAP = 10;
+    var W = root.clientWidth, narrow = W < 600, labelW = narrow ? 16 : 190, rowH = narrow ? 64 : 46, m = { t: 26, b: 28, r: narrow ? 30 : 96 };
     var H = m.t + rows.length * rowH + m.b; root.style.height = H + "px";
     var lo = Infinity, hi = -Infinity;
     rows.forEach(function (r) { var v = val(r), c = ci(r); if (v === null) return; lo = Math.min(lo, c ? c.lo : v); hi = Math.max(hi, c ? c.hi : v); });
     if (ref !== null) { lo = Math.min(lo, ref); hi = Math.max(hi, ref); }
     if (!isFinite(lo)) { lo = 0; hi = 1; }
     if (metric === "n_sales") lo = 0; else { var pad = (hi - lo) * 0.08 || hi * 0.1; lo = Math.max(0, lo - pad); hi = hi + pad; }
-    var tk = ticks(lo, hi, narrow ? 3 : 6); lo = Math.min(lo, tk[0]); hi = Math.max(hi, tk[tk.length - 1]);
-    var X = function (v) { return labelW + (v - lo) / (hi - lo) * (W - labelW - m.r); };
+    var tk = ticks(lo, hi, narrow ? 4 : 6);
+    // Anchor the low end: when the lowest value sits left of the first tick, add the tick below it instead of leaving the dots unlabelled.
+    if (metric !== "n_sales" && tk.length > 1 && tk[0] - lo > 1e-9 && tk[0] - (tk[1] - tk[0]) >= 0) tk.unshift(+(tk[0] - (tk[1] - tk[0])).toFixed(10));
+    lo = Math.min(lo, tk[0]); hi = Math.max(hi, tk[tk.length - 1]);
+    var X = function (v) { return labelW + PLOT_GAP + (v - lo) / (hi - lo) * (W - labelW - PLOT_GAP - m.r); };
     var svg = s("svg", { width: W, height: H, class: "overlay" });
     tk.forEach(function (v) {
       svg.appendChild(s("line", { x1: X(v), x2: X(v), y1: m.t - 6, y2: H - m.b, stroke: css("--grid") }));
@@ -1154,12 +1167,17 @@ footer .wrap { display: grid; gap: 8px; }
       svg.appendChild(s("text", { x: X(ref), y: m.t - 13, "text-anchor": "middle", style: "font-size:11.5px;font-weight:600", text: "All Ames " + fmt(ref) }));
     }
     rows.forEach(function (r, k) {
-      var y0 = m.t + k * rowH, cy = y0 + rowH / 2, v = val(r), c = ci(r), focused = state.focus === r.code;
+      var y0 = m.t + k * rowH, cy = narrow ? y0 + rowH - 20 : y0 + rowH / 2, v = val(r), c = ci(r), focused = state.focus === r.code;
       var g = s("g", { class: "cmp-row" + (focused ? " focused" : ""), tabindex: 0, role: "button", "data-code": r.code,
         "aria-pressed": String(focused), "aria-label": hoodName(r.code) + ": " + (v === null ? "no sales" : fmt(v)) + (c ? ", 95% interval " + fmt(c.lo) + " to " + fmt(c.hi) : "") + ", " + int(r.n) + " sales. Select to focus." });
       g.appendChild(s("rect", { class: "row-bg", x: 2, y: y0 + 2, width: W - 4, height: rowH - 4, rx: 8 }));
-      g.appendChild(s("text", { class: "name", x: 12, y: cy - (narrow ? 3 : 2) }, hoodName(r.code)));
-      g.appendChild(s("text", { x: 12, y: cy + 13, style: "font-size:11.5px" }, r.code + " · n = " + int(r.n)));
+      if (narrow) {
+        g.appendChild(s("text", { class: "name", x: 12, y: y0 + 21 }, hoodName(r.code), s("tspan", { dx: 8, style: "font-size:11.5px;font-weight:400" }, "n = " + int(r.n))));
+        if (v !== null && metric !== "n_sales") g.appendChild(s("text", { class: "val", x: W - 12, y: y0 + 21, "text-anchor": "end" }, fmt(v)));
+      } else {
+        g.appendChild(s("text", { class: "name", x: 12, y: cy - 2 }, hoodName(r.code)));
+        g.appendChild(s("text", { x: 12, y: cy + 13, style: "font-size:11.5px" }, r.code + " · n = " + int(r.n)));
+      }
       var color = focused ? css("--focus-series") : css("--accent");
       if (v !== null) {
         if (metric === "n_sales") {
@@ -1173,10 +1191,10 @@ footer .wrap { display: grid; gap: 8px; }
           }
           g.appendChild(s("circle", { cx: X(v), cy: cy, r: 6.5, fill: color, stroke: css("--surface"), "stroke-width": 2 }));
           if (!narrow) g.appendChild(s("text", { class: "val", x: W - 8, y: cy + 4, "text-anchor": "end" }, fmt(v)));
-          if (!c) g.appendChild(s("text", { x: X(v) + 12, y: cy + 4, style: "font-size:11px" }, "too few for an interval"));
+          if (!c) { var flip = X(v) + 12 + 118 > W; g.appendChild(s("text", { x: flip ? X(v) - 12 : X(v) + 12, y: cy + 4, "text-anchor": flip ? "end" : "start", style: "font-size:11px" }, "too few for an interval")); }
         }
       } else {
-        g.appendChild(s("text", { x: labelW + 6, y: cy + 4, style: "font-size:12px" }, "no sales in this selection"));
+        g.appendChild(s("text", { x: labelW + PLOT_GAP + 6, y: cy + 4, style: "font-size:12px" }, "no sales in this selection"));
       }
       g.addEventListener("click", function () { state.focus = state.focus === r.code ? null : r.code; update(); });
       g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); state.focus = state.focus === r.code ? null : r.code; update(); var again = $('#compare [data-code="' + r.code + '"]'); if (again) again.focus(); } });
@@ -1447,9 +1465,31 @@ footer .wrap { display: grid; gap: 8px; }
   }
   function setupNav() {
     var links = Array.prototype.slice.call(document.querySelectorAll(".sections a"));
+    var bar = document.querySelector(".sections .wrap");
+    // On a phone the tabs do not all fit: fade the edge that has more tabs behind it.
+    function fades() {
+      var more = bar.scrollWidth - bar.clientWidth > 2;
+      bar.classList.toggle("more-left", more && bar.scrollLeft > 2);
+      bar.classList.toggle("more-right", more && bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 2);
+    }
+    bar.addEventListener("scroll", fades, { passive: true });
+    window.addEventListener("resize", fades);
+    fades();
     if (!("IntersectionObserver" in window)) return;
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) links.forEach(function (a) { a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + en.target.id)); }); });
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) {
+          var on = a.getAttribute("href") === "#" + en.target.id;
+          a.setAttribute("aria-current", String(on));
+          // Keep the current tab, and the one after it, in view (scrolls the tab bar only, never the page).
+          if (on && bar.scrollWidth > bar.clientWidth) {
+            var next = a.nextElementSibling || a, want = next.offsetLeft + next.offsetWidth - bar.clientWidth + 16;
+            if (a.offsetLeft < bar.scrollLeft) bar.scrollTo({ left: Math.max(0, a.offsetLeft - 16), behavior: "smooth" });
+            else if (want > bar.scrollLeft) bar.scrollTo({ left: want, behavior: "smooth" });
+          }
+        });
+      });
     }, { rootMargin: "-45% 0px -50% 0px" });
     ["summary", "explore", "verify", "made", "evals"].forEach(function (id) { io.observe(document.getElementById(id)); });
   }
