@@ -9,8 +9,8 @@
 # The pinned action versions were looked up on 2026-12-07:
 #   astral-sh/setup-uv   v10.4.2  (latest release tag that day)
 #   actions/checkout     v7.0.1   (latest release tag that day)
-# The builder could not run this workflow (Linux only). The owner must watch
-# the first run on every operating system leg.
+# The builder could not run this workflow (Linux only), and no passing run has
+# been confirmed yet. Watch the first run on every operating system leg.
 
 name: run_notebooks
 
@@ -58,6 +58,12 @@ jobs:
 
       - name: Check portability
         run: uv run python scripts/check_portability.py
+
+      - name: Check the hook guards against their fixtures
+        run: uv run python scripts/check_guards.py
+
+      - name: Check the recordings
+        run: uv run python scripts/check_recordings.py
 
       - name: Run every notebook offline
         run: uv run python scripts/run_all_notebooks.py
@@ -120,3 +126,20 @@ jobs:
       - name: Run every notebook offline in the copy
         working-directory: ${{ env.ZIP_ROOT }}
         run: uv run python scripts/run_all_notebooks.py
+
+      - name: Move the copy, then rebuild the environment the way the launchers do
+        run: |
+          cd "$(dirname "$ZIP_ROOT")"
+          mv "$ZIP_ROOT" "${ZIP_ROOT}_moved"
+          cd "${ZIP_ROOT}_moved"
+          if [ "$RUNNER_OS" != "Windows" ]; then
+            # The scripts inside .venv still name the old folder, so check_setup must report it.
+            if uv run python -m build_eval.check_setup; then
+              echo "check_setup passed on a moved folder with a stale .venv"
+              exit 1
+            fi
+          fi
+          rm -rf .venv
+          uv sync --frozen
+          uv run python -m build_eval.check_setup
+          uv run python -m jupyterlab --version

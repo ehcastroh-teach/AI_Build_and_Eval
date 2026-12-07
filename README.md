@@ -4,9 +4,15 @@
 
 > **The recorded model runs in this repo are ILLUSTRATIVE, not real results.** A script wrote them with a fixed random seed so every notebook can run offline today. They show the shape of the exercises, not how Gemini behaves. Every table built from them carries a red "ILLUSTRATIVE DATA" box, and each record is tagged `"provenance": "illustrative"`. The repo owner replaces them with real recordings later (see "Live mode" and `recordings/MANIFEST.json`).
 
+> **What has and has not been checked.** This course is designed to run on Windows, macOS (Apple Silicon and Intel) and Linux, with no key and no account. So far it has been run by hand only on Linux. A continuous-integration workflow for Windows, macOS (both chip types) and Linux is set up in `.github/workflows/run_notebooks.yml`, but a passing run has not been confirmed (look at the Actions tab of the GitHub repository for its current state), so treat Windows and macOS support as unconfirmed. **Not yet tested by anyone:** `start_windows.bat`, double-clicking `start_mac.command` in Finder, the uv installers on Windows and macOS, Intel-Mac installs, the "Open in Colab" badges, live mode and the Gemini adapter (never run against the real API), and every notebook with real students (the times below are estimates). If something fails on your computer, please open an issue and say which operating system you use.
+
 You already know how to estimate a proportion and question a regression. This repo turns those habits on AI systems. You build a prompt, a tool-using agent and a "skill" for Reggie, the assistant at GodZillow, a fictional home marketplace in Ames, Iowa. You add hooks, which are code the agent loop runs automatically. Then you check each piece three ways: code that grades exactly, your own labels, and a cheap Gemini judge that you calibrate against those labels. Every notebook runs offline from recorded model runs, so you need no account, key or money. One switch (`live` in `config/settings.toml`) lets you re-run things live on your own free Gemini key.
 
 Only the Ames sales table (De Cock, 2011) is real data. GodZillow, Reggie, the tickets, the agents and the Corkscrew wine shop are fiction. The Corkscrew and Greenhouse homework scenarios use two small datasets bundled with scikit-learn.
+
+## Where this fits
+
+This repository is the hands-on follow-up to the CSUMB colloquium session, whose public materials live in [CSUMB_Presentation_Materials](https://github.com/ehcastroh-teach/CSUMB_Presentation_Materials) (an Ames housing regression activity in R, plus starter agent skills and reference PDFs). The session shows the ideas; here you build a prompt, an agent, a skill and hooks for a fictional marketplace and measure each with evals you can run and re-run offline.
 
 ## Learning Objectives
 
@@ -23,20 +29,22 @@ Only the Ames sales table (De Cock, 2011) is real data. GodZillow, Reggie, the t
 
 Do one install, then double-click a launcher or type two commands. You need no Python install, no WSL and no compiler. `uv` downloads Python 3.12 and every package for you.
 
-1. **Get the files.** Clone the repo or download the ZIP and unzip it. On Windows, unzip to a short folder such as `C:\build_eval` (the `Downloads\X-main\X-main` double folder can make paths too long for some Windows setups). The launchers warn you when the path is long.
+1. **Get the files.** Clone the repo or download the ZIP and unzip it. On Windows, unzip to a short folder such as `C:\build_eval` (the `Downloads\X-main\X-main` double folder can make paths too long for some Windows setups, and a Downloads folder that OneDrive syncs is a poor place for the `.venv` folder). The launchers warn you when the path is long. Windows may show a "Windows protected your PC" or "Open File - Security Warning" box for a `.bat` file that came from a ZIP: choose More info and then Run anyway, or right-click the ZIP, open Properties and tick Unblock before you unzip.
 2. **Install uv once** ([uv install docs](https://docs.astral.sh/uv/getting-started/installation/), commands checked 2026-12-07).
    - Windows, in PowerShell: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"` then close and reopen PowerShell.
    - macOS (Apple Silicon and Intel alike), in Terminal: `curl -LsSf https://astral.sh/uv/install.sh | sh` then open a new Terminal.
    - Linux: the same `curl` line as macOS.
 3. **Start the course.**
    - Windows: double-click `start_windows.bat`.
-   - macOS: double-click `start_mac.command`. The first time, macOS may block it: right-click it, choose Open, then confirm. Or open Terminal in the folder and run `sh start_mac.command`, which needs no executable bit and also works on Linux and for unzipped copies.
+   - macOS: double-click `start_mac.command`. The file is committed with its executable bit, so a clone or a GitHub ZIP should keep it. Two different things can still stop a double-click. If macOS says the file is from an unidentified developer, right-click it, choose Open, then confirm (that only gets past Gatekeeper). If you see "you do not have appropriate access privileges", a copy tool dropped the executable bit and right-click and Open will not fix it. In both cases open Terminal in the folder and run `sh start_mac.command`: it needs no executable bit, and it also works on Linux and for unzipped copies. This launcher has not been tried on a real Mac yet.
    - Any system, by hand, from the repo folder:
 
      ```bash
      uv sync
-     uv run jupyter lab orientation.ipynb
+     uv run python -m jupyterlab orientation.ipynb
      ```
+
+   If you move the course folder after the first setup, delete the `.venv` folder inside it before you start again. The programs inside `.venv` remember the folder they were built in, so after a move `uv run jupyter lab` stops with "No such file or directory". The launchers notice a move and rebuild `.venv` for you, and `check_setup` reports it; when you start by hand, delete `.venv` yourself and run `uv sync`.
 
    The first `uv sync` downloads Python and the packages from the internet (this needs a connection once). After that, everything runs offline. Open `orientation.ipynb` first. It checks your setup and explains each line it prints.
 
@@ -50,19 +58,19 @@ If something fails, run `uv run python -m build_eval.check_setup`. It prints one
 
 ## The notebooks
 
-Each lesson has a paired homework named `<stem>_homework.ipynb` on a different dataset (Corkscrew wines, then Greenhouse irises).
+Each lesson has a paired homework named `<stem>_homework.ipynb` on a different dataset (Corkscrew wines, then Greenhouse irises). The times are estimates for a student new to LLMs, made from each notebook's length (the code itself runs in under a minute offline); they have not been measured with real students. A homework takes about 1 to 1.5 hours. Each Concept Check has a collapsed "Check your answer" box under it, so you can check yourself without a teacher.
 
-| Order | Notebook | Track | Eval kind it introduces | Colab |
-|---|---|---|---|---|
-| 0 | `orientation.ipynb` | Start here | first code grader on one replayed reply | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/orientation.ipynb) |
-| 1 | `01_prompting_with_gemini.ipynb` | Prompting | code graders, first appearance | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/01_prompting_with_gemini.ipynb) |
-| 2 | `02_code_graders_and_small_samples.ipynb` | Evals | counts, Wilson intervals, pass^k, controls | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/02_code_graders_and_small_samples.ipynb) |
-| 3 | `03_agents_tool_loop.ipynb` | Agents | code graders on traces | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/03_agents_tool_loop.ipynb) |
-| 4 | `04_human_labels_and_agreement.ipynb` | Evals | human labels (HIL), kappa | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/04_human_labels_and_agreement.ipynb) |
-| 5 | `05_skills_as_folders.ipynb` | Skills | paired ON/OFF and trigger tests | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/05_skills_as_folders.ipynb) |
-| 6 | `06_llm_judge_calibration.ipynb` | Evals | LLM judge, calibrated on your labels | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/06_llm_judge_calibration.ipynb) |
-| 7 | `07_hooks_and_guardrails.ipynb` | Agents and Evals | guards evaluated as classifiers | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/07_hooks_and_guardrails.ipynb) |
-| 8 | `08_eval_suite_capstone.ipynb` | Evals | all three kinds on all tracks: report card and decision | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/08_eval_suite_capstone.ipynb) |
+| Order | Notebook | Track | Eval kind it introduces | About how long | Colab |
+|---|---|---|---|---|---|
+| 0 | `orientation.ipynb` | Start here | first code grader on one replayed reply | 45 to 60 min | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/orientation.ipynb) |
+| 1 | `01_prompting_with_gemini.ipynb` | Prompting | code graders, first appearance | 1.5 h | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/01_prompting_with_gemini.ipynb) |
+| 2 | `02_code_graders_and_small_samples.ipynb` | Evals | counts, Wilson intervals, pass^k, controls | 1.5 h | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/02_code_graders_and_small_samples.ipynb) |
+| 3 | `03_agents_tool_loop.ipynb` | Agents | code graders on traces | 2 to 2.5 h | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/03_agents_tool_loop.ipynb) |
+| 4 | `04_human_labels_and_agreement.ipynb` | Evals | human labels (HIL), kappa | 2 h (1 h is labeling) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/04_human_labels_and_agreement.ipynb) |
+| 5 | `05_skills_as_folders.ipynb` | Skills | paired ON/OFF and trigger tests | 1.5 h | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/05_skills_as_folders.ipynb) |
+| 6 | `06_llm_judge_calibration.ipynb` | Evals | LLM judge, calibrated on your labels | 1.25 to 1.5 h | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/06_llm_judge_calibration.ipynb) |
+| 7 | `07_hooks_and_guardrails.ipynb` | Agents and Evals | guards evaluated as classifiers | 1.5 h | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/07_hooks_and_guardrails.ipynb) |
+| 8 | `08_eval_suite_capstone.ipynb` | Evals | all three kinds on all tracks: report card and decision | 2 h | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ehcastroh-teach/AI_Build_and_Eval/blob/main/08_eval_suite_capstone.ipynb) |
 
 Workflow, in one picture:
 
@@ -127,7 +135,7 @@ Nothing here is needed to complete the course. To re-run an exercise on your own
    - Colab: the Secrets panel, name `GEMINI_API_KEY`, notebook access on.
    - If both `GOOGLE_API_KEY` and `GEMINI_API_KEY` are set, `GOOGLE_API_KEY` wins.
 2. Set `live = true` in `config/settings.toml`.
-3. Re-run a cell. Live calls are throttled, cached under `cache/` so you never pay twice, and stop at a per-session cap. Use about 3 trials live, not the 6 to 12 in the recordings.
+3. Re-run a cell. Live calls are throttled, cached under `cache/` so you never pay twice, and stop at a per-session cap. In live mode the notebooks run at most 3 trials per task (the recordings hold 4 to 12), and the judge notebook asks each question once: notebook 06 replays 432 recorded calls but makes 144 live calls (about 3 sessions of the 60-call cap and about 36 minutes at 4 requests a minute). The notebooks 03, 05 and 06 each print a "Live cost" line in their opening cell. This is code that has only been tested with a fake backend, never against the real API.
 
 Free-tier limits and some Gemini SDK details are not confirmed in this build (search the code for `TODO: verify`). The owner settles them with `scripts/record_runs.py --spike` before recording real runs.
 
@@ -178,7 +186,7 @@ Free-tier limits and some Gemini SDK details are not confirmed in this build (se
 
 ## Credits and acknowledgements
 
-- Ames Housing data: Dean De Cock, "Ames, Iowa: Alternative to the Boston Housing Data as an End of Semester Regression Project", Journal of Statistics Education 19(3), 2011. See `data/DATA_NOTICE.md` for the terms and a takedown contact.
+- Ames Housing data: Dean De Cock, "Ames, Iowa: Alternative to the Boston Housing Data as an End of Semester Regression Project", Journal of Statistics Education 19(3), 2011. The copy here appears to be the OpenIntro distribution of that data (columns `area` and `price`). Its redistribution licence is not confirmed; see `data/DATA_NOTICE.md` for the details and a takedown contact.
 - The Corkscrew and Greenhouse homeworks use the wine and iris datasets bundled with scikit-learn (originally from the UCI Machine Learning Repository).
 - The GodZillow scenario, tool desk and skill are adapted from the author's own colloquium materials.
 - Gemini, Interactions API and Google Gen AI SDK are products of Google. This repo is not affiliated with or endorsed by Google.
