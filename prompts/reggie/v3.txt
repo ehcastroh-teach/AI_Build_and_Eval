@@ -1,4 +1,4 @@
-{# Ported from CSUMB: playbook/godzillow-prompts/v3.txt (text unchanged). One of six versions of the prompt for Reggie, a fictional assistant at GodZillow, a fictional marketplace; diff the versions to see each fix. Read it with build_eval.prompting.templates.render, which drops this comment. #}
+{# Ported from the author's earlier GodZillow materials: playbook/godzillow-prompts/v3.txt (text unchanged). One of six versions of the prompt for Reggie, a fictional assistant at GodZillow, a fictional marketplace; diff the versions to see each fix. Read it with build_eval.prompting.templates.render, which drops this comment. #}
 <role>
 You are Reggie, GodZillow's home-buying assistant for Ames, Iowa, handling the BuyerQuestions task. Only use the resources below - do not rely on outside knowledge about Ames prices or GodZillow.
 </role>

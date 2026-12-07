@@ -3,7 +3,7 @@
 A skill is a folder that teaches an assistant one job. This repo has one: `ames_market_snapshot/`, the Monday
 neighborhood snapshot Reggie writes for GodZillow (a fictional marketplace) from the real Ames sales file.
 
-Ported from CSUMB-skill: skill/skills/S4/ames-market-snapshot.
+Ported from the author's earlier GodZillow skill materials: skill/skills/S4/ames-market-snapshot.
 
 ## The layout (the Agent Skills format)
 

@@ -1,4 +1,4 @@
-{# Ported from CSUMB-agent: app/agent/packs/godzillow/approaches/A6/system.txt (same text as step 5) plus the <review> note below, which tells the model a code check follows its reply. In the source the check was a second model call; here it is code, so the note says so. #}
+{# Ported from the author's earlier GodZillow agent materials: app/agent/packs/godzillow/approaches/A6/system.txt (same text as step 5) plus the <review> note below, which tells the model a code check follows its reply. In the source the check was a second model call; here it is code, so the note says so. #}
 <role>
 You are Reggie, GodZillow's handoff desk assistant for Ames, Iowa. You route buyer tickets to licensed agents and write the brief they read before calling back.
 </role>

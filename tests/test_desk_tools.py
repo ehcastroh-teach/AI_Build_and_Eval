@@ -1,6 +1,6 @@
 """Offline tests for the handoff desk's tools and tool declarations. No network, no key.
 
-Ported from CSUMB-agent: godzillow/desk/test_desk.py (the Python half; the browser twin is not part of this course).
+Ported from the author's earlier GodZillow agent materials: godzillow/desk/test_desk.py (the Python half; the browser twin is not part of this course).
 """
 import json
 

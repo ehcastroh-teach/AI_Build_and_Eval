@@ -1,6 +1,6 @@
 """A linter for skill folders: does the folder have the right shape?
 
-Ported from CSUMB-skill: skill/linter/lint_skill.py (rules L01-L11 from skill/linter/rules.md).
+Ported from the author's earlier GodZillow skill materials: skill/linter/lint_skill.py (rules L01-L11 from skill/linter/rules.md).
 
 Standard library only, no network, no model. It checks shape, not usefulness. A skill can pass every rule
 here and still never be used, because the model has to decide from the description alone whether to load it.

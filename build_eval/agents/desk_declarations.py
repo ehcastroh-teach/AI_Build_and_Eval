@@ -1,6 +1,6 @@
 """Function declarations for the handoff desk, at three levels of care.
 
-Ported from CSUMB-agent: app/agent/packs/godzillow/approaches/A0 (terse), A3 (clear) and A4 (guardrails) tools.json.
+Ported from the author's earlier GodZillow agent materials: app/agent/packs/godzillow/approaches/A0 (terse), A3 (clear) and A4 (guardrails) tools.json.
 
 A model never sees your Python. It sees only a name, a description and a parameter schema for each tool,
 and it decides what to call from those words. So a declaration is a prompt. This module holds the same six

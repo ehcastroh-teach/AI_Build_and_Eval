@@ -1,6 +1,6 @@
 """The handoff desk's six tools. Deterministic, standard library only, no network.
 
-Ported from CSUMB-agent: godzillow/desk/tools.py.
+Ported from the author's earlier GodZillow agent materials: godzillow/desk/tools.py.
 
   get_ticket, get_listing, find_recent_sales, get_roster, assign_agent, escalate_to_broker
 

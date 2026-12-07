@@ -1,6 +1,6 @@
 # Data facts: Ames 2006-2010 sales file
 
-Ported from CSUMB-skill: skill/skills/S4/ames-market-snapshot/references/data-facts.md.
+Ported from the author's earlier GodZillow skill materials: skill/skills/S4/ames-market-snapshot/references/data-facts.md.
 
 These values come from `scripts/snapshot.py` and `scripts/check_codes.py` run on `data/ames.csv` (2,930 rows). They are
 a check on a fresh script run, not a substitute for one. If your run differs by more than the tolerance, report the

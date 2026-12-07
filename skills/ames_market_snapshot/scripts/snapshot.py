@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One neighborhood snapshot from the Ames sales file, printed as one JSON object. Standard library only.
 
-Ported from CSUMB-skill: skill/skills/S4/ames-market-snapshot/scripts/snapshot.py (paths and encodings made portable).
+Ported from the author's earlier GodZillow skill materials: skill/skills/S4/ames-market-snapshot/scripts/snapshot.py (paths and encodings made portable).
 
 Usage:
     python3 scripts/snapshot.py data/ames.csv --neighborhood NAmes [--years 2006-2010] [--conditions all|Normal] [--months 1-6]

@@ -9,7 +9,7 @@ This folder holds the data the course uses. Read this page before you reuse any 
 - Paper: [Ames, Iowa: Alternative to the Boston Housing Data as an End of Semester Regression Project](https://jse.amstat.org/v19n3/decock.pdf)
 - Variable documentation: [Ames Data Documentation](https://jse.amstat.org/v19n3/decock/DataDocumentation.txt)
 
-In this copy the two focal columns are named `price` and `area`. The file is a byte-for-byte copy of the one used in the CSUMB Ames regression activity. Its SHA-256 starts with `e4da1dc9` and ends with `5ab`. The full hash is in `build_eval/data/ames.py` and `build_eval.check_setup` checks it.
+In this copy the two focal columns are named `price` and `area`. The file is a byte-for-byte copy of the one used in an Ames regression class activity. Its SHA-256 starts with `e4da1dc9` and ends with `5ab`. The full hash is in `build_eval/data/ames.py` and `build_eval.check_setup` checks it.
 
 **License.** This repository states no license for this data. The data is included here only so the exercises run offline. The code and course text in this repository have their own licenses (see the files `LICENSE` and `LICENSE-CONTENT` at the repository root), and those licenses do not cover `ames.csv`. If you reuse the data, follow the terms of the original publication, and cite De Cock (2011).
 

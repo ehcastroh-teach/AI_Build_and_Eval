@@ -1,6 +1,6 @@
 # Sale conditions
 
-Ported from CSUMB-skill: skill/skills/S4/ames-market-snapshot/references/sale-conditions.md.
+Ported from the author's earlier GodZillow skill materials: skill/skills/S4/ames-market-snapshot/references/sale-conditions.md.
 
 | `Sale.Condition` | Meaning | Sales | Median price per sq ft |
 |---|---|---|---|

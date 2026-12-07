@@ -1,6 +1,6 @@
 # Neighborhood codes
 
-Ported from CSUMB-skill: skill/skills/S4/ames-market-snapshot/references/neighborhood-codes.md.
+Ported from the author's earlier GodZillow skill materials: skill/skills/S4/ames-market-snapshot/references/neighborhood-codes.md.
 
 The `Neighborhood` column holds 28 short codes. The full names are from De Cock's documentation of the file.
 The documentation spells North Ames "Names"; the file has `NAmes`. Use the code in scripts and the full name in prose.

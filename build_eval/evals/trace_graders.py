@@ -1,6 +1,6 @@
 """Grade an agent run from its trace: what it DID, not what it SAID.
 
-Ported from CSUMB-agent: app/agent/graders.js and app/core/graders.js (the JavaScript trace graders), rewritten
+Ported from the author's earlier GodZillow agent materials: app/agent/graders.js and app/core/graders.js (the JavaScript trace graders), rewritten
 in Python for this course. The model reviewer that source used is replaced by code.
 
 WHY this file exists. A final reply can sound right while the run did the wrong thing: it can say "assigned to

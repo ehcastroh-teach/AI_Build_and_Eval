@@ -1,6 +1,6 @@
 # Snapshot template
 
-Ported from CSUMB-skill: skill/skills/S4/ames-market-snapshot/references/snapshot-template.md.
+Ported from the author's earlier GodZillow skill materials: skill/skills/S4/ames-market-snapshot/references/snapshot-template.md.
 
 Fill every bracket from a `scripts/snapshot.py` run in this session. A bracket with no script field behind it stays
 out of the snapshot. Do not add figures the script did not print.

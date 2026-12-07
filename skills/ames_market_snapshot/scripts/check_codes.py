@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The neighborhood codes in the Ames sales file, and what the user typed. Prints one JSON object. Standard library only.
 
-Ported from CSUMB-skill: skill/skills/S4/ames-market-snapshot/scripts/check_codes.py (paths and encodings made portable).
+Ported from the author's earlier GodZillow skill materials: skill/skills/S4/ames-market-snapshot/scripts/check_codes.py (paths and encodings made portable).
 
 Usage:
     python3 scripts/check_codes.py data/ames.csv [name_or_code]

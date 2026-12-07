@@ -1,6 +1,6 @@
 """Code graders for the Monday snapshot tasks (tasks/snapshot.json). No model is called anywhere in this file.
 
-Ported from CSUMB-skill: skill/tasks/graders.py. The checks are the same; the process check now reads this
+Ported from the author's earlier GodZillow skill materials: skill/tasks/graders.py. The checks are the same; the process check now reads this
 course's tool-call records instead of Claude Code's trace.
 
 Each check takes the reply text (or the tool calls) and returns (passed, evidence). `grade_snapshot` runs every

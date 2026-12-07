@@ -1,6 +1,6 @@
 """Build the handoff desk's data files from the real Ames sales file.
 
-Ported from CSUMB-agent: godzillow/desk/build_fixtures.py (the browser stand-in output was dropped).
+Ported from the author's earlier GodZillow agent materials: godzillow/desk/build_fixtures.py (the browser stand-in output was dropped).
 
 What it does, in one line: reads data/ames.csv and writes data/desk/{listings,tickets,roster,neighborhoods}.json.
 

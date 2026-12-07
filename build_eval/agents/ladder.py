@@ -1,6 +1,6 @@
 """The desk ladder: four rungs, each one a stronger agent than the one below.
 
-Ported from CSUMB-agent: app/agent/packs/godzillow/approaches.json (settings) and approaches/A1, A3, A5, A6.
+Ported from the author's earlier GodZillow agent materials: app/agent/packs/godzillow/approaches.json (settings) and approaches/A1, A3, A5, A6.
 
 WHY a ladder: the question "how good is the agent?" has no answer until you say which agent. Each rung changes a
 few named things, so when the pass rate moves you know what moved it. `desk_config(step)` returns the whole
