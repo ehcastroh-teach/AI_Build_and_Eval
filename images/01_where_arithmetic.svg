@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 632" role="img" aria-labelledby="t-wa d-wa" font-family="'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title id="t-wa">Where should the arithmetic happen?</title>
+  <desc id="d-wa">A decision tree. One question: are the inputs known before the model runs? If yes, option B: your code computes the estimate and writes it into the prompt as a labeled data block, and the model only quotes it. If no, because the inputs come from the conversation, option C: the model calls estimate_price as a tool and your code does the arithmetic. An amber box says option A, arithmetic in the prompt, loses either way because a wrong recipe gives a wrong number with total confidence.</desc>
+  <rect width="900" height="632" fill="#FAFAF9"/>
+
+  <text x="450" y="40" text-anchor="middle" font-size="22" font-weight="600" fill="#1A1A1A">Where should the arithmetic happen?</text>
+  <text x="450" y="62" text-anchor="middle" font-size="13" fill="#6B7280">One question decides between option B and option C</text>
+
+  <!-- Question -->
+  <g>
+    <rect x="250" y="90" width="400" height="84" rx="10" fill="#2D3748" fill-opacity="0.08" stroke="#2D3748" stroke-width="1.5"/>
+    <text x="450" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#2D3748">Are the inputs known before the model runs?</text>
+    <text x="450" y="140" text-anchor="middle" font-size="11" fill="#2D3748">the number must be exact either way</text>
+    <text x="450" y="158" text-anchor="middle" font-size="10" fill="#6B7280" font-style="italic">e.g. area and quality already sit in the buyer's record</text>
+  </g>
+
+  <!-- Split arrows -->
+  <line x1="450" y1="174" x2="450" y2="192" stroke="#9CA3AF" stroke-width="1.5"/>
+  <line x1="450" y1="192" x2="240" y2="192" stroke="#9CA3AF" stroke-width="1.5"/>
+  <line x1="450" y1="192" x2="660" y2="192" stroke="#9CA3AF" stroke-width="1.5"/>
+  <line x1="240" y1="192" x2="240" y2="232" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="240,240 236,232 244,232" fill="#9CA3AF"/>
+  <line x1="660" y1="192" x2="660" y2="232" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="660,240 656,232 664,232" fill="#9CA3AF"/>
+  <text x="228" y="214" text-anchor="end" font-size="11" font-weight="600" fill="#374151">yes, in the record</text>
+  <text x="672" y="214" text-anchor="start" font-size="11" font-weight="600" fill="#374151">no, from the conversation</text>
+
+  <!-- Branch B: precompute -->
+  <g>
+    <rect x="40" y="240" width="400" height="234" rx="10" fill="#FFFFFF" stroke="#4C51BF" stroke-width="1.5"/>
+    <rect x="40" y="240" width="400" height="32" rx="10" fill="#4C51BF"/>
+    <rect x="40" y="264" width="400" height="8" fill="#4C51BF"/>
+    <text x="240" y="261" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">Option B: precompute into the prompt</text>
+    <text x="240" y="298" text-anchor="middle" font-size="12" font-weight="600" fill="#4C51BF">Your code computes, the model quotes</text>
+
+    <circle cx="66" cy="326" r="9" fill="#4C51BF"/>
+    <text x="66" y="330" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="84" y="330" font-size="11" fill="#374151">Code finds the home's area and quality</text>
+    <circle cx="66" cy="356" r="9" fill="#4C51BF"/>
+    <text x="66" y="360" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="84" y="360" font-size="11" fill="#374151">estimate_price runs the regression once</text>
+    <circle cx="66" cy="386" r="9" fill="#4C51BF"/>
+    <text x="66" y="390" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="84" y="390" font-size="11" fill="#374151">The result goes into a labeled data block</text>
+    <circle cx="66" cy="416" r="9" fill="#4C51BF"/>
+    <text x="66" y="420" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
+    <text x="84" y="420" font-size="11" fill="#374151">The model quotes it with its range and caveat</text>
+
+    <rect x="60" y="440" width="360" height="22" rx="4" fill="#EEF2FF"/>
+    <text x="240" y="455" text-anchor="middle" font-size="10" fill="#4C51BF" font-family="'SF Mono', Menlo, Consolas, monospace">one model call, no loop</text>
+  </g>
+
+  <!-- Branch C: tool -->
+  <g>
+    <rect x="460" y="240" width="400" height="234" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <rect x="460" y="240" width="400" height="32" rx="10" fill="#059669"/>
+    <rect x="460" y="264" width="400" height="8" fill="#059669"/>
+    <text x="660" y="261" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">Option C: estimate_price as a tool</text>
+    <text x="660" y="298" text-anchor="middle" font-size="12" font-weight="600" fill="#059669">The model picks the inputs, your code does the math</text>
+
+    <circle cx="486" cy="326" r="9" fill="#059669"/>
+    <text x="486" y="330" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="504" y="330" font-size="11" fill="#374151">The model reads the whole conversation</text>
+    <circle cx="486" cy="356" r="9" fill="#059669"/>
+    <text x="486" y="360" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="504" y="360" font-size="11" fill="#374151">It asks to call estimate_price with an area and a quality</text>
+    <circle cx="486" cy="386" r="9" fill="#059669"/>
+    <text x="486" y="390" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="504" y="390" font-size="11" fill="#374151">Your code runs it and returns the result</text>
+    <circle cx="486" cy="416" r="9" fill="#059669"/>
+    <text x="486" y="420" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
+    <text x="504" y="420" font-size="11" fill="#374151">The model answers with that number</text>
+
+    <rect x="480" y="440" width="360" height="22" rx="4" fill="#F0FDF4"/>
+    <text x="660" y="455" text-anchor="middle" font-size="10" fill="#059669" font-family="'SF Mono', Menlo, Consolas, monospace">two or more calls + a loop</text>
+  </g>
+
+  <!-- Option A callout, dashed model border -->
+  <g>
+    <rect x="40" y="502" width="820" height="116" rx="8" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1"/>
+    <text x="64" y="526" font-size="12" font-weight="600" fill="#92400E">Option A, arithmetic in the prompt, loses either way</text>
+    <text x="64" y="548" font-size="11" fill="#78350F">The model must run a regression in its head or pick a recipe, and a wrong recipe gives a wrong number with total confidence.</text>
+    <text x="64" y="566" font-size="11" fill="#78350F">B fills its block whenever it finds a home, even when the question is not about price. C costs a loop and at least one more call.</text>
+    <text x="64" y="588" font-size="11" fill="#78350F">What flips B to C: the inputs come from free text, where a spelled-out size is missed and "add 300 sq ft" reads as a 300 sq ft home.</text>
+    <text x="64" y="608" font-size="10" fill="#B45309" font-style="italic">Either way the model never does the regression: code does.</text>
+  </g>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 740" role="img" aria-labelledby="t-wr d-wr" font-family="'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title id="t-wr">Where should the rule live?</title>
+  <desc id="d-wr">A decision tree with three questions asked in order. First: must the rule hold on every run? If no, a prompt rule or a skill is enough, but it is only a request. If yes, second: can code decide it from the call and the earlier tool results? If no, use a judge-reviewer as an offline audit, not as a blocking hook. If yes, third: do you own the tool? If no, the hook is the only place the rule can live. If yes, check inside the tool and keep the hook as a second layer. An amber box says what the recorded desk showed.</desc>
+  <rect width="900" height="740" fill="#FAFAF9"/>
+
+  <text x="450" y="40" text-anchor="middle" font-size="22" font-weight="600" fill="#1A1A1A">Where should the rule live?</text>
+  <text x="450" y="62" text-anchor="middle" font-size="13" fill="#6B7280">Ask the questions in order. A "no" stops on the left, a "yes" goes down</text>
+
+  <!-- Question 1 -->
+  <g>
+    <rect x="320" y="100" width="300" height="84" rx="10" fill="#2D3748" fill-opacity="0.08" stroke="#2D3748" stroke-width="1.5"/>
+    <text x="470" y="128" text-anchor="middle" font-size="14" font-weight="600" fill="#2D3748">Must the rule hold on every run?</text>
+    <text x="470" y="150" text-anchor="middle" font-size="11" fill="#2D3748">a request can be ignored; a hook always runs</text>
+    <text x="470" y="168" text-anchor="middle" font-size="10" fill="#6B7280" font-style="italic">e.g. never assign an agent who does not cover the listing</text>
+  </g>
+  <line x1="320" y1="142" x2="278" y2="142" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="270,142 278,138 278,146" fill="#9CA3AF"/>
+  <text x="295" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">no</text>
+  <g>
+    <rect x="30" y="100" width="240" height="84" rx="10" fill="#FFFFFF" stroke="#6B46C1" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <rect x="30" y="100" width="240" height="32" rx="10" fill="#6B46C1"/>
+    <rect x="30" y="124" width="240" height="8" fill="#6B46C1"/>
+    <text x="150" y="121" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">Prompt rule or skill</text>
+    <text x="150" y="156" text-anchor="middle" font-size="12" font-weight="600" fill="#6B46C1">A request the model weighs</text>
+    <text x="150" y="173" text-anchor="middle" font-size="11" fill="#374151">cheap, and it can still slip</text>
+  </g>
+  <line x1="470" y1="184" x2="470" y2="242" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="470,250 466,242 474,242" fill="#9CA3AF"/>
+  <text x="484" y="222" font-size="11" font-weight="600" fill="#374151">yes</text>
+
+  <!-- Question 2 -->
+  <g>
+    <rect x="320" y="250" width="300" height="84" rx="10" fill="#2D3748" fill-opacity="0.08" stroke="#2D3748" stroke-width="1.5"/>
+    <text x="470" y="278" text-anchor="middle" font-size="14" font-weight="600" fill="#2D3748">Can code decide it?</text>
+    <text x="470" y="300" text-anchor="middle" font-size="11" fill="#2D3748">from the call and the tool results before it</text>
+    <text x="470" y="318" text-anchor="middle" font-size="10" fill="#6B7280" font-style="italic">e.g. is the agent in get_roster's answer? (a lookup)</text>
+  </g>
+  <line x1="320" y1="292" x2="278" y2="292" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="270,292 278,288 278,296" fill="#9CA3AF"/>
+  <text x="295" y="284" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">no</text>
+  <g>
+    <rect x="30" y="250" width="240" height="84" rx="10" fill="#FFFFFF" stroke="#6B46C1" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <rect x="30" y="250" width="240" height="32" rx="10" fill="#6B46C1"/>
+    <rect x="30" y="274" width="240" height="8" fill="#6B46C1"/>
+    <text x="150" y="271" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">Judge-reviewer, offline</text>
+    <text x="150" y="306" text-anchor="middle" font-size="12" font-weight="600" fill="#6B46C1">An audit, not a blocking hook</text>
+    <text x="150" y="323" text-anchor="middle" font-size="11" fill="#374151">calibrate it first (notebook 06)</text>
+  </g>
+  <line x1="470" y1="334" x2="470" y2="392" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="470,400 466,392 474,392" fill="#9CA3AF"/>
+  <text x="484" y="372" font-size="11" font-weight="600" fill="#374151">yes</text>
+
+  <!-- Question 3 -->
+  <g>
+    <rect x="320" y="400" width="300" height="84" rx="10" fill="#2D3748" fill-opacity="0.08" stroke="#2D3748" stroke-width="1.5"/>
+    <text x="470" y="428" text-anchor="middle" font-size="14" font-weight="600" fill="#2D3748">Do you own the tool?</text>
+    <text x="470" y="450" text-anchor="middle" font-size="11" fill="#2D3748">can you change what assign_agent does</text>
+    <text x="470" y="468" text-anchor="middle" font-size="10" fill="#6B7280" font-style="italic">a third-party or MCP tool: no</text>
+  </g>
+  <line x1="320" y1="442" x2="278" y2="442" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="270,442 278,438 278,446" fill="#9CA3AF"/>
+  <text x="295" y="434" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">no</text>
+  <g>
+    <rect x="30" y="400" width="240" height="84" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <rect x="30" y="400" width="240" height="32" rx="10" fill="#059669"/>
+    <rect x="30" y="424" width="240" height="8" fill="#059669"/>
+    <text x="150" y="421" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">roster_guard hook</text>
+    <text x="150" y="456" text-anchor="middle" font-size="12" font-weight="600" fill="#059669">The only place the rule can live</text>
+    <text x="150" y="473" text-anchor="middle" font-size="11" fill="#374151">a tool you do not own cannot change</text>
+  </g>
+  <line x1="470" y1="484" x2="470" y2="542" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="470,550 466,542 474,542" fill="#9CA3AF"/>
+  <text x="484" y="522" font-size="11" font-weight="600" fill="#374151">yes</text>
+
+  <!-- Answer -->
+  <g>
+    <rect x="250" y="550" width="440" height="84" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <rect x="250" y="550" width="440" height="32" rx="10" fill="#059669"/>
+    <rect x="250" y="574" width="440" height="8" fill="#059669"/>
+    <text x="470" y="571" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">Check inside the tool, and keep the hook as a second layer</text>
+    <text x="470" y="606" text-anchor="middle" font-size="12" font-weight="600" fill="#059669">Two layers, each with a job</text>
+    <text x="470" y="623" text-anchor="middle" font-size="11" fill="#374151">the hook can read earlier tool results, which the tool alone cannot</text>
+  </g>
+
+  <!-- Callout -->
+  <g>
+    <rect x="30" y="656" width="840" height="70" rx="8" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1"/>
+    <text x="50" y="677" font-size="12" font-weight="600" fill="#92400E">What the recorded desk showed</text>
+    <text x="50" y="695" font-size="11" fill="#78350F">assign_agent already refuses an agent who does not cover the listing, so the injected agent never went through, with or without the hook.</text>
+    <text x="50" y="711" font-size="11" fill="#78350F">A guard is still evaluated like any classifier: count its false positives (Part 3). These recordings are illustrative: re-read against real ones.</text>
+  </g>
+</svg>
