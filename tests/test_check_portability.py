@@ -9,6 +9,8 @@ need files use a temporary folder and write only harmless text.
 from __future__ import annotations
 
 import importlib.util
+import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -143,6 +145,76 @@ def test_tree_line_endings_and_missing_launchers() -> None:
         assert any("start_windows.bat" in p for p in problems)
         assert not any("start_mac.command" in p for p in problems)
         assert cp.find_line_ending_problems(root, paths[:0]) == []
+
+
+# ---------------------------------------------------------------- executable bit and local paths
+
+def test_command_file_must_have_mode_100755() -> None:
+    modes = cp.parse_git_ls_files(
+        "100644 aaaa 0\tstart_mac.command\n"
+        "100755 bbbb 0\tscripts/other.command\n"
+        "100644 cccc 0\tREADME.md\n"
+    )
+    assert modes["start_mac.command"] == "100644"
+    problems = cp.find_command_mode_problems(modes)
+    assert len(problems) == 1 and "start_mac.command" in problems[0] and "100755" in problems[0]
+    assert cp.find_command_mode_problems({"start_mac.command": "100755"}) == []
+
+
+def test_git_mode_check_reads_a_real_checkout() -> None:
+    git = shutil.which("git")
+    if git is None:
+        pytest.skip("git is not installed here")
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write(root, "start_mac.command", "#!/bin/sh\n")
+        (root / "start_mac.command").chmod(0o644)
+        subprocess.run([git, "init", "-q", str(root)], check=True)
+        subprocess.run([git, "-C", str(root), "config", "core.fileMode", "true"], check=True)
+        subprocess.run([git, "-C", str(root), "add", "start_mac.command"], check=True)
+        modes = cp.git_modes(root)
+        assert modes is not None
+        assert modes["start_mac.command"] == "100644"
+        assert any("start_mac.command" in p for p in cp.find_command_mode_problems(modes))
+        subprocess.run(
+            [git, "-C", str(root), "update-index", "--chmod=+x", "start_mac.command"], check=True
+        )
+        modes = cp.git_modes(root)
+        assert modes is not None
+        assert cp.find_command_mode_problems(modes) == []
+
+
+def test_git_mode_check_is_skipped_outside_a_checkout() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        # A plain folder (a ZIP copy) is not a git checkout of its own, so nothing is checked.
+        assert cp.git_modes(Path(tmp)) is None
+
+
+def test_the_real_launcher_is_committed_executable() -> None:
+    root = Path(__file__).resolve().parent.parent
+    modes = cp.git_modes(root)
+    if modes is None:
+        pytest.skip("not a git checkout")
+    assert modes.get("start_mac.command") == "100755"
+
+
+def test_local_home_path_detected() -> None:
+    unix = "/ho" + "me/someone/Projects/x"
+    mac = "/Us" + "ers/someone/Projects/x"
+    win = "C:" + "\\Us" + "ers\\someone\\x"
+    for line in (unix, mac, win):
+        assert cp.scan_text_for_local_paths("a.md", f"see {line} here\n"), line
+    assert cp.scan_text_for_local_paths("a.md", "move it to C:" + "\\build_eval\n") == []
+    assert cp.scan_text_for_local_paths("a.md", "use ~/build_eval or /usr/local/bin\n") == []
+
+
+def test_tree_local_path_found_and_source_cache_skipped() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write(root, "report.md", "ran in " + "/ho" + "me/someone/Projects/x\n")
+        write(root, ".source_cache/page.md", "/ho" + "me/someone/Projects/x\n")
+        problems = cp.find_local_paths(root)
+        assert len(problems) == 1 and problems[0].startswith("report.md")
 
 
 # ---------------------------------------------------------------- wheels

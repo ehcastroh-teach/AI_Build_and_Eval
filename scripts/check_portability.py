@@ -21,9 +21,14 @@ What it checks (the section names are printed in the report):
 6. Secrets: no Google API key literal and no GEMINI_API_KEY= or GOOGLE_API_KEY=
    assignment of a real-looking value in any file (the .venv, .git and
    .source_cache folders are not scanned).
-7. Executable bits: nothing may need chmod +x (ZIP files and Windows drop it).
-   This is a note, not a failure: the Mac launcher can always be run with
-   `sh start_mac.command`.
+7. Executable bits: a `.command` file must be committed with mode 100755 in
+   git. Without the bit a Mac student who double-clicks it gets "you do not
+   have appropriate access privileges", and a GitHub ZIP keeps the git mode.
+   (Outside a git checkout, for example an unzipped copy, this check is
+   skipped.) A `.sh` file without the bit is only a note: it is run as
+   `sh name.sh`. The `sh start_mac.command` fallback always works.
+9. Local paths: no home-directory path of the author's machine in any
+   committed text file.
 8. Wheel coverage in uv.lock: every package that ships binary wheels must have
    a macOS x86_64 (or universal2) wheel, a macOS arm64 (or universal2) wheel,
    a win_amd64 wheel and a manylinux x86_64 wheel, for the course Python.
@@ -40,6 +45,7 @@ import argparse
 import ast
 import os
 import re
+import subprocess
 import sys
 import tomllib
 import unicodedata
@@ -49,11 +55,16 @@ REPO_NAME = "AI_Build_and_Eval"
 MAX_REPO_PATH = 100
 
 # Folders that are never part of what a student receives or never hold source.
-SKIP_DIRS = {".git", ".venv", "__pycache__", ".ipynb_checkpoints", ".pytest_cache"}
+SKIP_DIRS = {
+    ".git", ".venv", "__pycache__", ".ipynb_checkpoints", ".pytest_cache", ".ruff_cache", ".mypy_cache",
+}
 # Extra folders skipped only at the top of the repo (gitignored run-time output).
 SKIP_TOP_DIRS = {"cache", "output"}
 # Folders whose text is not ours (cached web pages, environments): no secret scan.
-NO_SCAN_DIRS = {".git", ".venv", ".source_cache", "__pycache__", "cache", "output"}
+NO_SCAN_DIRS = {
+    ".git", ".venv", ".source_cache", "__pycache__", "cache", "output",
+    ".pytest_cache", ".ruff_cache", ".mypy_cache",
+}
 BINARY_SUFFIXES = {
     ".png", ".jpg", ".jpeg", ".gif", ".ico", ".webp", ".pdf", ".zip", ".whl", ".gz",
     ".parquet", ".pyc", ".woff", ".woff2", ".ttf", ".otf", ".mp4", ".mov",
@@ -76,6 +87,13 @@ KEY_ASSIGN = re.compile(
 PLACEHOLDER = re.compile(r"your|key|xxx|placeholder|example|redacted|\.\.\.|changeme|todo", re.I)
 KEY_VALUE = re.compile(r"[A-Za-z0-9_\-]{16,}")
 
+# A home-directory path in a committed file leaks the author's machine. The
+# pattern is built from pieces so this file does not match its own scan.
+LOCAL_PATH = re.compile(
+    "(?:" + "/ho" + "me/[A-Za-z0-9_.-]+/|" + "/Us" + "ers/[A-Za-z0-9_.-]+/|"
+    + r"[A-Za-z]:\\+" + "Us" + r"ers\\+)"
+)
+
 SECTIONS = (
     "File names Windows can create",
     "Case-insensitive collisions",
@@ -85,6 +103,7 @@ SECTIONS = (
     "Secrets",
     "Executable bits",
     "Wheel coverage in uv.lock",
+    "Local paths",
 )
 
 
@@ -249,6 +268,75 @@ def find_exec_notes(root: Path, paths: list[str]) -> list[str]:
                     f"{rel} has no executable bit (normal in a ZIP); run it as `sh {rel}`"
                 )
     return notes
+
+
+def parse_git_ls_files(output: str) -> dict[str, str]:
+    """Map path to git mode from `git ls-files -s` output (mode, object, stage, TAB, path)."""
+    modes: dict[str, str] = {}
+    for line in output.splitlines():
+        meta, _tab, path = line.partition("\t")
+        fields = meta.split()
+        if fields and path:
+            modes[path] = fields[0]
+    return modes
+
+
+def find_command_mode_problems(modes: dict[str, str]) -> list[str]:
+    """A tracked .command file must have git mode 100755 so a double-click works on a Mac."""
+    return [
+        f"{rel}: git mode is {mode}, it must be 100755 (run: git update-index --chmod=+x {rel})"
+        for rel, mode in sorted(modes.items())
+        if rel.endswith(".command") and mode != "100755"
+    ]
+
+
+def git_modes(root: Path) -> dict[str, str] | None:
+    """The git mode of every tracked file, or None when root is not a git checkout (a ZIP copy)."""
+    try:
+        top = subprocess.run(
+            ["git", "-C", str(root), "rev-parse", "--show-toplevel"],
+            capture_output=True, text=True, encoding="utf-8", check=False, timeout=60,
+        )
+        if top.returncode != 0 or Path(top.stdout.strip()).resolve() != root.resolve():
+            return None  # root sits inside some other repo: not this repo's own checkout
+        done = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "-s"],
+            capture_output=True, text=True, encoding="utf-8", check=False, timeout=60,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if done.returncode != 0:
+        return None
+    return parse_git_ls_files(done.stdout)
+
+
+# ---------------------------------------------------------------- local paths
+
+def scan_text_for_local_paths(rel: str, text: str) -> list[str]:
+    """Find home-directory paths of the author's machine in one file's text."""
+    problems: list[str] = []
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        if LOCAL_PATH.search(line):
+            problems.append(f"{rel} line {lineno}: contains a local home-directory path")
+    return problems
+
+
+def find_local_paths(root: Path) -> list[str]:
+    problems: list[str] = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(d for d in dirnames if d not in NO_SCAN_DIRS)
+        for name in sorted(filenames):
+            path = Path(dirpath) / name
+            if path.suffix.lower() in BINARY_SUFFIXES or path.is_symlink():
+                continue
+            try:
+                if path.stat().st_size > MAX_SCAN_BYTES:
+                    continue
+                text = path.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            problems.extend(scan_text_for_local_paths(path.relative_to(root).as_posix(), text))
+    return problems
 
 
 # ---------------------------------------------------------------- uv.lock wheels
@@ -421,6 +509,11 @@ def run_checks(root: Path, require_launchers: bool = True, prefix: str = REPO_NA
         wheel_problems = ["uv.lock not found (the lock is how this gate sees the wheels)"]
     else:
         wheel_problems = find_wheel_problems(lock)
+    modes = git_modes(root)
+    exec_problems = find_command_mode_problems(modes) if modes is not None else []
+    exec_notes = find_exec_notes(root, paths)
+    if modes is None:
+        exec_notes.append("not a git checkout, so the git mode of start_mac.command was not checked")
     return {
         SECTIONS[0]: {"problems": find_windows_problems(paths), "notes": []},
         SECTIONS[1]: {"problems": find_case_collisions(paths), "notes": []},
@@ -435,8 +528,9 @@ def run_checks(root: Path, require_launchers: bool = True, prefix: str = REPO_NA
             "notes": [],
         },
         SECTIONS[5]: {"problems": find_secrets(root), "notes": []},
-        SECTIONS[6]: {"problems": [], "notes": find_exec_notes(root, paths)},
+        SECTIONS[6]: {"problems": exec_problems, "notes": exec_notes},
         SECTIONS[7]: {"problems": wheel_problems, "notes": []},
+        SECTIONS[8]: {"problems": find_local_paths(root), "notes": []},
     }
 
 
