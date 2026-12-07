@@ -28,7 +28,7 @@
 #   Open Terminal, type   sh   then a space, drag this file into the Terminal
 #   window, and press Return. Or cd to this folder and run:
 #       sh start_mac.command
-# This has not been tried on a real Mac yet (see the README).
+# CI ran this up to the setup check on 2026-12-07, but nobody has double-clicked it on a real Mac yet (see the README).
 #
 # The uv installer command below was checked against
 # https://docs.astral.sh/uv/getting-started/installation/ on 2026-12-07.

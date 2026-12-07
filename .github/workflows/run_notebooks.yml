@@ -10,8 +10,10 @@
 # The pinned action versions were looked up on 2026-12-07:
 #   astral-sh/setup-uv   v10.4.2  (latest release tag that day)
 #   actions/checkout     v7.0.1   (latest release tag that day)
-# The builder could not run this workflow (Linux only), and no passing run has
-# been confirmed yet. Watch the first run on every operating system leg.
+# Run history: on 2026-12-07 all eight jobs (checks and zip copy, on ubuntu-latest,
+# windows-latest, macos-latest and macos-15-intel) passed on main, so the Intel runner
+# label is confirmed. The launcher steps start each launcher only up to the setup check;
+# nobody has run a launcher by hand on Windows or macOS.
 
 name: run_notebooks
 
@@ -38,7 +40,7 @@ jobs:
       fail-fast: false
       matrix:
         # macos-latest is Apple Silicon (arm64). macos-15-intel is the Intel Mac leg.
-        os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]  # TODO: verify the Intel runner label
+        os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]
     defaults:
       run:
         shell: bash
@@ -90,7 +92,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]  # TODO: verify the Intel runner label
+        os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]
     defaults:
       run:
         shell: bash
