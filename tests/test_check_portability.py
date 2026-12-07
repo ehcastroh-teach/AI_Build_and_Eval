@@ -219,7 +219,7 @@ def test_tree_local_path_found_and_source_cache_skipped() -> None:
 
 # ---------------------------------------------------------------- batch file labels
 
-# The shape of the round 2 launcher: step 2 jumped to a label that did not exist, and :fail_check was defined twice.
+# The shape of an earlier launcher bug: step 2 jumped to a label that did not exist, and :fail_check was defined twice.
 BROKEN_BAT = (
     "@echo off\r\n"
     '"%UV%" run python -m build_eval.check_setup\r\n'

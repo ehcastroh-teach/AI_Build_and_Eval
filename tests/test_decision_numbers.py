@@ -1,8 +1,8 @@
 """The numbers written into the prose of notebook 07 Part 4.3 must be the numbers the recordings give.
 
-WHY: BUILD-REPORT deviation 9 says some Decision paragraphs are written in prose, and one of them once disagreed
-with its own evidence. The evidence tables print from code; this test computes the same figures and fails if the
-paragraph drifts (for example after the recordings are regenerated, or after the owner records real runs).
+WHY: some Decision paragraphs are written in prose, and one of them once disagreed with its own evidence. The
+evidence tables print from code; this test computes the same figures and fails if the paragraph drifts (for
+example after the recordings are regenerated, or after real runs are recorded).
 """
 
 from __future__ import annotations
