@@ -1,16 +1,12 @@
-NOTE: This is the builder's DEFAULT license choice for the code, made under
-owner decision 7 and pending the owner's confirmation. The owner may change it
-before the repository goes public.
-
 MIT License
 
 Copyright (c) 2026 Elias Castro Hernandez
 
 This license covers the code in this repository: the Python package build_eval/, the
-scripts in scripts/, the tests in tests/, the launchers (start_windows.bat and
+scripts in scripts/, the tests in tests/, the code of the end-to-end example in example/, the launchers (start_windows.bat and
 start_mac.command) and the CI workflow in .github/. The notebooks, READMEs and
 images are covered by LICENSE-CONTENT instead. The Ames data in data/ames.csv
-is not covered by this license (see data/DATA_NOTICE.md).
+and example/data/ames.csv is not covered by this license (see data/DATA_NOTICE.md).
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of the code in this repository named above and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 

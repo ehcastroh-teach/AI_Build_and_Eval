@@ -1,7 +1,3 @@
-NOTE: This is the builder's DEFAULT license choice for the teaching content,
-made under owner decision 7 and pending the owner's confirmation. The owner may
-change it before the repository goes public.
-
 Creative Commons Attribution 4.0 International (CC BY 4.0)
 
 Copyright (c) 2026 Elias Castro Hernandez
@@ -22,7 +18,8 @@ https://creativecommons.org/licenses/by/4.0/
 
 What is NOT covered by this license
 
-- data/ames.csv and its notice (data/DATA_NOTICE.md) are NOT covered. The Ames
+- data/ames.csv, its copy example/data/ames.csv and their notices (data/DATA_NOTICE.md,
+  example/data/DATA_NOTICE.md) are NOT covered. The Ames
   Housing data belongs to its original author (Dean De Cock, 2011). This
   repository states no license for it and includes it for teaching only. See
   data/DATA_NOTICE.md.
