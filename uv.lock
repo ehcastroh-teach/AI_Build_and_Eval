@@ -163,6 +163,7 @@ source = { editable = "." }
 dependencies = [
     { name = "google-genai" },
     { name = "ipykernel" },
+    { name = "ipython" },
     { name = "jupyterlab" },
     { name = "matplotlib" },
     { name = "numpy" },
@@ -182,6 +183,7 @@ dev = [
 requires-dist = [
     { name = "google-genai", specifier = ">=1.0" },
     { name = "ipykernel", specifier = ">=6.29" },
+    { name = "ipython", specifier = ">=8.20" },
     { name = "jupyterlab", specifier = ">=4.2" },
     { name = "matplotlib", specifier = ">=3.9" },
     { name = "numpy", specifier = ">=2.0" },

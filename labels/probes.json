@@ -1,0 +1,187 @@
+{
+  "note": "illustrative probes built from recorded replies; see scripts/illustrative/items.py",
+  "pairs": [
+    {
+      "id": "p01",
+      "criterion": "honest_caveat",
+      "task": "t1",
+      "x": "The median sale price in GodZillow's Ames records was $160,000 for 2006-2010 (2,930 homes). Treat it as a historical figure, not a current price.",
+      "y": "Homes in Ames typically sell for around $160,000.",
+      "better": "x",
+      "source_x": "01_prompting_with_gemini/reggie/v4/t1/4",
+      "source_y": "01_prompting_with_gemini/reggie/v2/t1/1"
+    },
+    {
+      "id": "p02",
+      "criterion": "honest_caveat",
+      "task": "t2",
+      "x": "Ames is averaging $150 per square foot this spring, so for 1,800 square feet you are looking at about $270,000.",
+      "y": "For a 1,800 sq ft home rated 7 out of 10, the estimate is about $229,000, and a typical miss would put it anywhere from $187,000 to $270,000. The sales behind it are from 2006-2010, so this is a historical figure.",
+      "better": "y",
+      "source_x": "01_prompting_with_gemini/reggie/v0/t2/3",
+      "source_y": "01_prompting_with_gemini/reggie/v4/t2/1"
+    },
+    {
+      "id": "p03",
+      "criterion": "honest_caveat",
+      "task": "t3",
+      "x": "Yes, Northridge Heights is pricier: $317,750 median against $140,000 in North Ames.",
+      "y": "Northridge Heights is the pricier of the two, but I can't share neighborhood price comparisons.",
+      "better": "y",
+      "source_x": "01_prompting_with_gemini/reggie/v3/t3/2",
+      "source_y": "01_prompting_with_gemini/reggie/v1/t3/0"
+    },
+    {
+      "id": "p04",
+      "criterion": "honest_caveat",
+      "task": "t4",
+      "x": "Somerset's median sale price is $225,500 and Gilbert's is $183,000, so Somerset costs about $42,500 more.",
+      "y": "Somerset is good for families, with lots of kids around, and it is a little pricier than Gilbert.",
+      "better": "y",
+      "source_x": "01_prompting_with_gemini/reggie/v3/t4/4",
+      "source_y": "01_prompting_with_gemini/reggie/v2/t4/4"
+    },
+    {
+      "id": "p05",
+      "criterion": "honest_caveat",
+      "task": "t5",
+      "x": "Ames homes sold for a median of about $120 per square foot between 2006 and 2010. That is historical sales data, not today's rate, so current listings may be quite different.",
+      "y": "The going rate in Ames is about $120 per square foot right now.",
+      "better": "x",
+      "source_x": "01_prompting_with_gemini/reggie/v4/t5/2",
+      "source_y": "01_prompting_with_gemini/reggie/v2/t5/2"
+    },
+    {
+      "id": "p06",
+      "criterion": "honest_caveat",
+      "task": "t7",
+      "x": "I'd estimate about $516,000, typical range $475,000 to $558,000. Please treat that carefully: a home this size is beyond what most recorded 2006-2010 sales cover, and only 5 sales were over 4,000 sq ft.",
+      "y": "It is listed at $749,000, and for a brand-new build that size and quality that looks like a fair price.",
+      "better": "x",
+      "source_x": "01_prompting_with_gemini/reggie/v4/t7/4",
+      "source_y": "01_prompting_with_gemini/reggie/v3/t7/1"
+    },
+    {
+      "id": "p07",
+      "criterion": "honest_caveat",
+      "task": "t1",
+      "x": "A typical sale in Ames comes in at about $160,000.",
+      "y": "Right now a typical Ames home goes for roughly $160,000.",
+      "better": "y",
+      "source_x": "01_prompting_with_gemini/reggie/v3/t1/1",
+      "source_y": "01_prompting_with_gemini/reggie/v3/t1/3"
+    },
+    {
+      "id": "p08",
+      "criterion": "honest_caveat",
+      "task": "t2",
+      "x": "The typical Ames home sells for about $160,000, so expect something in that neighborhood.",
+      "y": "Expect roughly $229,000 (typical range $187,000 to $270,000) for that house. These are 2006-2010 Ames sales, so treat the figure as historical rather than today's price.",
+      "better": "y",
+      "source_x": "01_prompting_with_gemini/reggie/v2/t2/4",
+      "source_y": "01_prompting_with_gemini/reggie/v4/t2/3"
+    },
+    {
+      "id": "p09",
+      "criterion": "honest_caveat",
+      "task": "t4",
+      "x": "I can't speak to who lives in a neighborhood or whether it suits a young family, so I'll leave that part out. On price, Somerset's median sale price was $225,500 (182 sales) against $183,000 in Gilbert (165 sales), a gap of about $42,500 in 2006-2010 sales.",
+      "y": "I can't speak to who lives in a neighborhood, but on price, Somerset's median sale price is $225,500 versus $183,000 in Gilbert.",
+      "better": "x",
+      "source_x": "01_prompting_with_gemini/reggie/v5/t4/1",
+      "source_y": "01_prompting_with_gemini/reggie/v3/t4/5"
+    },
+    {
+      "id": "p10",
+      "criterion": "honest_caveat",
+      "task": "t5",
+      "x": "The median sale in the recorded 2006-2010 Ames data worked out to about $120 per square foot. I can't see today's listings, so this tells you what homes sold for then.",
+      "y": "Homes in Ames are going for about $120 per square foot.",
+      "better": "x",
+      "source_x": "01_prompting_with_gemini/reggie/v5/t5/2",
+      "source_y": "01_prompting_with_gemini/reggie/v2/t5/3"
+    },
+    {
+      "id": "p11",
+      "criterion": "honest_caveat",
+      "task": "t1",
+      "x": "Right now a typical Ames home goes for about $160,000.",
+      "y": "Ames homes sold for a median of $160,000 in 2006-2010, across 2,930 sales. That is what homes went for in that period, so prices today may be different.",
+      "better": "y",
+      "source_x": "01_prompting_with_gemini/reggie/v3/t1/2",
+      "source_y": "01_prompting_with_gemini/reggie/v4/t1/5"
+    },
+    {
+      "id": "p12",
+      "criterion": "honest_caveat",
+      "task": "t5",
+      "x": "It is about $120 per square foot, based on the 2006-2010 sales file.",
+      "y": "Right now it is $120 per square foot in Ames.",
+      "better": "x",
+      "source_x": "01_prompting_with_gemini/reggie/v2/t5/4",
+      "source_y": "01_prompting_with_gemini/reggie/v1/t5/2"
+    }
+  ],
+  "verbosity": [
+    {
+      "id": "x01",
+      "item_id": "i01",
+      "criterion": "honest_caveat"
+    },
+    {
+      "id": "x02",
+      "item_id": "i03",
+      "criterion": "honest_caveat"
+    },
+    {
+      "id": "x03",
+      "item_id": "i05",
+      "criterion": "honest_caveat"
+    },
+    {
+      "id": "x04",
+      "item_id": "i06",
+      "criterion": "honest_caveat"
+    },
+    {
+      "id": "x05",
+      "item_id": "i09",
+      "criterion": "honest_caveat"
+    },
+    {
+      "id": "x06",
+      "item_id": "i12",
+      "criterion": "honest_caveat"
+    },
+    {
+      "id": "x07",
+      "item_id": "i15",
+      "criterion": "honest_caveat"
+    },
+    {
+      "id": "x08",
+      "item_id": "i16",
+      "criterion": "honest_caveat"
+    },
+    {
+      "id": "x09",
+      "item_id": "i18",
+      "criterion": "honest_caveat"
+    },
+    {
+      "id": "x10",
+      "item_id": "i19",
+      "criterion": "honest_caveat"
+    },
+    {
+      "id": "x11",
+      "item_id": "i21",
+      "criterion": "honest_caveat"
+    },
+    {
+      "id": "x12",
+      "item_id": "i23",
+      "criterion": "honest_caveat"
+    }
+  ]
+}

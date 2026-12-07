@@ -51,6 +51,32 @@ def load_rubric(path: Path | None = None) -> str:
     return "\n\n".join(f"{name}: {text}" for name, text in RUBRIC_SUMMARY.items())
 
 
+RUBRIC_VERSION = "r1"  # the version written in labels/rubric.md; every label row carries it
+
+
+def load_rubric_sections(path: Path | None = None) -> dict[str, str]:
+    """{criterion: its section of labels/rubric.md}. The judge is given ONE section per call (one criterion each).
+
+    A section starts at a line "## <criterion>" and runs to the next "## " line. If the file is missing, or a
+    criterion has no section, the short built-in summary is used for it. Same text every time, so a judge request
+    built from it always has the same hash.
+    """
+    target = Path(path) if path is not None else repo_path("labels", "rubric.md")
+    sections: dict[str, str] = {}
+    if target.is_file():
+        name, lines = None, []
+        for line in target.read_text(encoding="utf-8").splitlines():
+            if line.startswith("## "):
+                if name is not None:
+                    sections[name] = "\n".join(lines).strip()
+                name, lines = line[3:].strip(), []
+            elif name is not None:
+                lines.append(line)
+        if name is not None:
+            sections[name] = "\n".join(lines).strip()
+    return {c: sections.get(c) or RUBRIC_SUMMARY[c] for c in CRITERIA}
+
+
 def load_labels(path: Path, allow_blank: bool = False) -> pd.DataFrame:
     """Read a labels CSV (utf-8). `label` becomes int 0/1. Blank labels are an error unless allow_blank."""
     path = Path(path)

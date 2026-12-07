@@ -13,12 +13,17 @@ Each experiment has a builder function in scripts/illustrative/<track>.py, regis
 @register("<experiment id>"). To add an experiment: write its builder, then set status = "implemented"
 in recordings/plan.toml.
 
+It also writes the label files the judge track is made from (labels/items.csv, reference_labels.csv,
+my_labels_template.csv and probes.json): 24 recorded replies for students to label, and placeholder reference labels.
+The judge track is built last, because it reads those files.
+
 Usage:
-    uv run python scripts/make_illustrative_recordings.py [--only TEXT] [--out DIR] [--plan FILE] [--list]
+    uv run python scripts/make_illustrative_recordings.py [--only TEXT] [--out DIR] [--labels DIR] [--plan FILE] [--list]
 
 Options:
     --only TEXT   build only experiments whose id contains TEXT (the manifest still covers all files)
     --out DIR     write to DIR instead of recordings/ (used by the tests)
+    --labels DIR  where to write the label files (default: labels/, or <out>/_labels when --out is given)
     --plan FILE   read this plan instead of recordings/plan.toml
     --list        print the plan and which entries have a builder, then stop
 
@@ -47,6 +52,7 @@ for _folder in (_HERE.parent, _HERE):  # the repo root (for build_eval) and scri
 from build_eval.config import path as repo_path  # noqa: E402
 from build_eval.llm.replay import recording_file, validate_record  # noqa: E402
 from illustrative import PROVENANCE, RECORDED_AT, REGISTRY, load_builders, write_manifest  # noqa: E402
+from illustrative.context import set_labels_dir  # noqa: E402
 from recplan import PlanEntry, load_plan  # noqa: E402
 
 
@@ -101,6 +107,21 @@ def build_entry(entry: PlanEntry, out_dir: Path) -> tuple[int, list[str]]:
     return len(records), []
 
 
+def make_labels(out_dir: Path, labels_dir: Path) -> dict | None:
+    """Write items.csv, reference_labels.csv, my_labels_template.csv and probes.json from the recordings just built.
+
+    They need the prompting, desk and snapshot recordings in `out_dir`. When one is missing (for example with
+    --only), the label files that already exist are used as they are, and nothing is written.
+    """
+    from illustrative.items import DESK, PROMPTING, SNAPSHOT, write_label_files  # imported here: only this step needs them
+
+    if not all(recording_file(experiment, out_dir).is_file() for experiment in (PROMPTING, DESK, SNAPSHOT)):
+        if not (labels_dir / "items.csv").is_file():
+            set_labels_dir(repo_path("labels"))  # a partial run: read the labels that are already in the repo
+        return None
+    return write_label_files(out_dir, labels_dir)
+
+
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Make illustrative recordings (made-up replies, marked as such). Never calls a model.",
@@ -109,6 +130,8 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--only", default="", help="build only experiments whose id contains this text")
     parser.add_argument("--out", type=Path, default=None, help="recordings folder to write (default: recordings/)")
     parser.add_argument("--plan", type=Path, default=None, help="plan file (default: recordings/plan.toml)")
+    parser.add_argument("--labels", type=Path, default=None,
+                        help="folder for items.csv and the other label files (default: labels/, or <out>/_labels with --out)")
     parser.add_argument("--list", action="store_true", help="show the plan and which entries have a builder")
     return parser.parse_args(argv)
 
@@ -130,16 +153,30 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{entry.id}: {entry.status}, {entry.calls} calls, {has_builder}")
         return 0
 
+    labels_dir = args.labels if args.labels is not None else (repo_path("labels") if args.out is None else out_dir / "_labels")
+    set_labels_dir(labels_dir)
+    # The judge track is made from the items students label, and those come from the other tracks: build it last.
+    ordered = [e for e in plan if e.track != "judge"] + [e for e in plan if e.track == "judge"]
     problems: list[str] = []
     built = 0
     total_records = 0
-    for entry in plan:
+    labels_done = False
+    for entry in ordered:
         if args.only not in entry.id:
             continue
         if entry.status != "implemented":
             note = " (has a builder: set status = \"implemented\" in plan.toml)" if entry.id in REGISTRY else ""
             print(f"skip   {entry.id}: status {entry.status}{note}")
             continue
+        if entry.track == "judge" and not labels_done:
+            labels_done = True
+            try:
+                summary = make_labels(out_dir, labels_dir)
+            except (OSError, ValueError, RuntimeError) as exc:
+                print(f"Could not make the label files: {exc}", file=sys.stderr)
+                return 2
+            if summary:
+                print(f"labels written: {summary['items']} items; passes per criterion (k, n): {summary['positives']} (illustrative labels)")
         try:
             count, issues = build_entry(entry, out_dir)
         except OSError as exc:

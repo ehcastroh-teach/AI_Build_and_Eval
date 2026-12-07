@@ -10,6 +10,177 @@
         "illustrative"
       ],
       "generated_at": "2026-12-07"
+    },
+    {
+      "path": "03_agents_tool_loop/desk.jsonl",
+      "records": 629,
+      "sha256": "52126172dfe37d42728d17d29f323b287b6b2bf6b7e3d21994121602c3dc72d0",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "05_skills_as_folders/snapshot.jsonl",
+      "records": 92,
+      "sha256": "d363ab3e6d50ae6b0f5c0ba0441d694b2aae27e75710021af8555096afdbf041",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "05_skills_as_folders/triggers.jsonl",
+      "records": 96,
+      "sha256": "da8ef72a8a9ba5aa99d0babab71a4419b055da2ae9415a111dd895149ebe1bc4",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "06_llm_judge_calibration/judge.jsonl",
+      "records": 288,
+      "sha256": "e86f854807f7ea61442365690843599be3ed732bb76ce71d07e6ae41ebd99e9d",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "06_llm_judge_calibration/position.jsonl",
+      "records": 72,
+      "sha256": "dd420fd607cd6a86a27ba010bc815dc17f1eef611393b5f5679fb98f8a3ba3aa",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "06_llm_judge_calibration/verbosity.jsonl",
+      "records": 72,
+      "sha256": "7912035167de7e60f847a8ca14960bb8546aba9203a1c5abcb7d5a1c3dd6fd31",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "07_hooks/desk_step6_guarded.jsonl",
+      "records": 167,
+      "sha256": "59bae7894993a41d7f19f2664be355d96a3d9af769cce33f53a97059f111ec44",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "agents_tool_loop_homework/corkscrew_stock.jsonl",
+      "records": 64,
+      "sha256": "4d70c236159d4acba9f177faa249a23f74db9659e839af7e9ec5866ace115953",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "agents_tool_loop_homework/greenhouse_classify.jsonl",
+      "records": 17,
+      "sha256": "9916563158ab89f97f4983ad9eb2143d3363874b146a8c4da199b8e538cba02f",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "hooks_and_guardrails_homework/corkscrew_reserve_guarded.jsonl",
+      "records": 37,
+      "sha256": "3d788eb4e11ec246f6d1ef2cc5da9afd58df445a17df07107ffa53dd0fa221f7",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "hooks_and_guardrails_homework/greenhouse_schema_guarded.jsonl",
+      "records": 16,
+      "sha256": "647a491015de15aff755f103c6d80675d3d52de7061cc5d043711599aabadac8",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "llm_judge_calibration_homework/corkscrew_judge.jsonl",
+      "records": 120,
+      "sha256": "911653a95f1c0d02cae9e56f251b7238d57bb6b04c1b49faf3df7ee06fb5e921",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "llm_judge_calibration_homework/greenhouse_judge.jsonl",
+      "records": 48,
+      "sha256": "e2a86860791db6bab074761e402181ae25b35f823ce9b4e2825bb50a1e60191e",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "prompting_with_gemini_homework/corkscrew_prompts.jsonl",
+      "records": 54,
+      "sha256": "c8ea26e92bd313b78465801a29f0c35f154bded6d4dfc079a3715b1189dedab8",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "prompting_with_gemini_homework/greenhouse_prompts.jsonl",
+      "records": 18,
+      "sha256": "2254fe0001a1c817564a4a5180ffb3d7c7bcf56c183a1e17a2e32568f9c9663e",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "skills_as_folders_homework/corkscrew_cellar_card.jsonl",
+      "records": 39,
+      "sha256": "9833aecbab72b6444a7bf99739150c38c9fd65f640b9916c91c2b1bd5ef7e3af",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "skills_as_folders_homework/corkscrew_triggers.jsonl",
+      "records": 48,
+      "sha256": "580fdef402b7adfe9568fafb871c0b62fdf400f8b8350c0d00d0a271c64723e3",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "skills_as_folders_homework/greenhouse_card.jsonl",
+      "records": 28,
+      "sha256": "937437a949eba01ea01dc37752befe2f789d0308261eda976883ffc5e171c75f",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    },
+    {
+      "path": "skills_as_folders_homework/greenhouse_triggers.jsonl",
+      "records": 36,
+      "sha256": "080c57a64a3c8ff7eaaffee72ce6693024fe048518bbd4ff5109af4a482f29cc",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
     }
   ]
 }

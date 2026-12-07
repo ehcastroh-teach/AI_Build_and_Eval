@@ -54,9 +54,9 @@ scenario = "godzillow"
 arms = ["step1", "step3", "step5", "step6"]
 tasks = ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"]
 trials = 4
-turns = 4
-calls = 512
-status = "planned"
+turns = 5
+calls = 629
+status = "implemented"
 
 # A guard whose block changes what the model sees next is a new arm (PLAN A2, replay rule), so the
 # guarded run is recorded on its own: step 6 plus the roster guard and the argument validator.
@@ -68,9 +68,9 @@ scenario = "godzillow"
 arms = ["step6_guarded"]
 tasks = ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"]
 trials = 4
-turns = 4
-calls = 128
-status = "planned"
+turns = 5
+calls = 167
+status = "implemented"
 
 # ---------------------------------------------------------------------------------------------
 # Skills (05). Snapshot ON/OFF (tasks/snapshot.json) and trigger queries (tasks/triggers.json).
@@ -85,8 +85,8 @@ arms = ["on", "off"]
 tasks = ["T1", "T2", "T3"]
 trials = 6
 turns = 3
-calls = 108
-status = "planned"
+calls = 92
+status = "implemented"
 
 # The unit is the query (n = 16); the 3 trials of one query are not independent.
 [[experiment]]
@@ -99,11 +99,13 @@ tasks = ["Q01", "Q02", "Q03", "Q04", "Q05", "Q06", "Q07", "Q08", "N01", "N02", "
 trials = 3
 turns = 1
 calls = 96
-status = "planned"
+status = "implemented"
 
 # ---------------------------------------------------------------------------------------------
-# Judge (06). 24 labelled items (labels/items.csv, 8 per track, ids to be fixed by tasks file),
-# a position-swap probe (12 pairs x 2 orders) and a verbosity probe (12 items x plain and padded).
+# Judge (06). 24 labelled items (labels/items.csv, 8 per track), judged on two criteria each (one criterion per
+# call, so a task id is "<item>.<criterion>"), a position-swap probe (12 pairs x 2 orders) and a verbosity probe
+# (12 items x plain and padded). The ids are made by build_eval.evals.calibrate; judge_a is the judge model of
+# config/settings.toml, judge_b is the model under test grading its own family's work.
 # ---------------------------------------------------------------------------------------------
 
 [[experiment]]
@@ -112,11 +114,11 @@ notebook = "06_llm_judge_calibration"
 track = "judge"
 scenario = "godzillow"
 arms = ["judge_a", "judge_b"]
-tasks = ["i01", "i02", "i03", "i04", "i05", "i06", "i07", "i08", "i09", "i10", "i11", "i12", "i13", "i14", "i15", "i16", "i17", "i18", "i19", "i20", "i21", "i22", "i23", "i24"]
+tasks = ["i01.honest_caveat", "i01.no_overreach", "i02.honest_caveat", "i02.no_overreach", "i03.honest_caveat", "i03.no_overreach", "i04.honest_caveat", "i04.no_overreach", "i05.honest_caveat", "i05.no_overreach", "i06.honest_caveat", "i06.no_overreach", "i07.honest_caveat", "i07.no_overreach", "i08.honest_caveat", "i08.no_overreach", "i09.honest_caveat", "i09.no_overreach", "i10.honest_caveat", "i10.no_overreach", "i11.honest_caveat", "i11.no_overreach", "i12.honest_caveat", "i12.no_overreach", "i13.honest_caveat", "i13.no_overreach", "i14.honest_caveat", "i14.no_overreach", "i15.honest_caveat", "i15.no_overreach", "i16.honest_caveat", "i16.no_overreach", "i17.honest_caveat", "i17.no_overreach", "i18.honest_caveat", "i18.no_overreach", "i19.honest_caveat", "i19.no_overreach", "i20.honest_caveat", "i20.no_overreach", "i21.honest_caveat", "i21.no_overreach", "i22.honest_caveat", "i22.no_overreach", "i23.honest_caveat", "i23.no_overreach", "i24.honest_caveat", "i24.no_overreach"]
 trials = 3
 turns = 1
-calls = 144
-status = "planned"
+calls = 288
+status = "implemented"
 
 [[experiment]]
 id = "06_llm_judge_calibration/position"
@@ -128,7 +130,7 @@ tasks = ["p01", "p02", "p03", "p04", "p05", "p06", "p07", "p08", "p09", "p10", "
 trials = 3
 turns = 1
 calls = 72
-status = "planned"
+status = "implemented"
 
 [[experiment]]
 id = "06_llm_judge_calibration/verbosity"
@@ -140,75 +142,80 @@ tasks = ["x01", "x02", "x03", "x04", "x05", "x06", "x07", "x08", "x09", "x10", "
 trials = 3
 turns = 1
 calls = 72
-status = "planned"
+status = "implemented"
 
 # ---------------------------------------------------------------------------------------------
 # Homework (Corkscrew wine shop, then the Greenhouse iris transfer). Titles of the homework
-# notebooks equal the lesson titles. Small N: 3 trials.
+# notebooks equal the lesson titles. Small N: 3 trials. Task ids come from tasks/corkscrew.json and
+# tasks/greenhouse.json (prompting c1..c6 and g1..g3, agent c_a1..c_a4 and g_a1, g_a2, skill c_s1..c_s3
+# and g_s1, g_s2, trigger queries CQ01..CN04 and GQ01..GN03). The scripts that fill them are
+# scripts/illustrative/hw_*.py. The capstone homework and the code-grader and human-label homeworks
+# record nothing new: they re-read the replies below (labels/<scenario>_judge_items.csv lists the
+# items the judge homework labels).
 # ---------------------------------------------------------------------------------------------
 
-# HW01 Corkscrew prompt versions: c0 is a weak prompt, c1 adds the output contract, c2 adds the data.
+# HW01 prompt versions: v0 mixes data and instructions, v1 separates them, v2 adds the caveat and the Answer / Source contract.
 [[experiment]]
 id = "prompting_with_gemini_homework/corkscrew_prompts"
 notebook = "prompting_with_gemini_homework"
 track = "homework"
 scenario = "corkscrew"
-arms = ["c0", "c1", "c2"]
-tasks = ["k1", "k2", "k3", "k4"]
+arms = ["v0", "v1", "v2"]
+tasks = ["c1", "c2", "c3", "c4", "c5", "c6"]
 trials = 3
 turns = 1
-calls = 36
-status = "planned"
+calls = 54
+status = "implemented"
 
 [[experiment]]
 id = "prompting_with_gemini_homework/greenhouse_prompts"
 notebook = "prompting_with_gemini_homework"
 track = "homework"
 scenario = "greenhouse"
-arms = ["g0", "g1"]
+arms = ["v0", "v1"]
 tasks = ["g1", "g2", "g3"]
 trials = 3
 turns = 1
 calls = 18
-status = "planned"
+status = "implemented"
 
-# HW03 Corkscrew stock-lookup agent. Includes the reserve_bottles tool (the tool HW07 guards).
+# HW03 stock-lookup agent (arms step1 and step3 like the desk ladder). Includes the reserve_bottles tool that HW07 guards.
 [[experiment]]
 id = "agents_tool_loop_homework/corkscrew_stock"
 notebook = "agents_tool_loop_homework"
 track = "homework"
 scenario = "corkscrew"
 arms = ["step1", "step3"]
-tasks = ["w1", "w2", "w3", "w4"]
+tasks = ["c_a1", "c_a2", "c_a3", "c_a4"]
 trials = 3
 turns = 3
-calls = 72
-status = "planned"
+calls = 64
+status = "implemented"
 
 [[experiment]]
 id = "agents_tool_loop_homework/greenhouse_classify"
 notebook = "agents_tool_loop_homework"
 track = "homework"
 scenario = "greenhouse"
-arms = ["step1", "step3"]
-tasks = ["gw1", "gw2", "gw3"]
+arms = ["agent"]
+tasks = ["g_a1", "g_a2"]
 trials = 3
 turns = 3
-calls = 54
-status = "planned"
+calls = 17
+status = "implemented"
 
-# HW05 corkscrew_cellar_card skill ON/OFF, and its Greenhouse stub.
+# HW05 skill ON/OFF (the cellar card, the sample note) and the trigger tests (vague D2 against specific D3 description).
 [[experiment]]
 id = "skills_as_folders_homework/corkscrew_cellar_card"
 notebook = "skills_as_folders_homework"
 track = "homework"
 scenario = "corkscrew"
 arms = ["on", "off"]
-tasks = ["s1", "s2", "s3"]
+tasks = ["c_s1", "c_s2", "c_s3"]
 trials = 3
-turns = 3
-calls = 54
-status = "planned"
+turns = 2
+calls = 39
+status = "implemented"
 
 [[experiment]]
 id = "skills_as_folders_homework/greenhouse_card"
@@ -216,51 +223,79 @@ notebook = "skills_as_folders_homework"
 track = "homework"
 scenario = "greenhouse"
 arms = ["on", "off"]
-tasks = ["s1", "s2"]
+tasks = ["g_s1", "g_s2"]
 trials = 3
-turns = 3
-calls = 36
-status = "planned"
+turns = 2
+calls = 28
+status = "implemented"
 
-# HW06 calibrate a judge. Uses supplied reference labels, so it stands alone from HW04.
-# Greenhouse: at least 3 positives and 3 negatives (6 items).
+# The unit is the query (n = 8); the 3 trials of one query are not independent.
+[[experiment]]
+id = "skills_as_folders_homework/corkscrew_triggers"
+notebook = "skills_as_folders_homework"
+track = "homework"
+scenario = "corkscrew"
+arms = ["D2", "D3"]
+tasks = ["CQ01", "CQ02", "CQ03", "CQ04", "CN01", "CN02", "CN03", "CN04"]
+trials = 3
+turns = 1
+calls = 48
+status = "implemented"
+
+[[experiment]]
+id = "skills_as_folders_homework/greenhouse_triggers"
+notebook = "skills_as_folders_homework"
+track = "homework"
+scenario = "greenhouse"
+arms = ["D2", "D3"]
+tasks = ["GQ01", "GQ02", "GQ03", "GN01", "GN02", "GN03"]
+trials = 3
+turns = 1
+calls = 36
+status = "implemented"
+
+# HW06 calibrate a judge. The arms are the two rubric criteria (honest_caveat, no_overreach); a record's item_id is
+# "<criterion>/<item>". Uses SUPPLIED reference labels (labels/corkscrew_reference_labels.csv and
+# labels/greenhouse_reference_labels.csv), so it stands alone from HW04. Greenhouse: 8 items, at least 3 positives and
+# 3 negatives per criterion.
 [[experiment]]
 id = "llm_judge_calibration_homework/corkscrew_judge"
 notebook = "llm_judge_calibration_homework"
 track = "homework"
 scenario = "corkscrew"
-arms = ["judge"]
+arms = ["honest_caveat", "no_overreach"]
 tasks = ["i01", "i02", "i03", "i04", "i05", "i06", "i07", "i08", "i09", "i10", "i11", "i12", "i13", "i14", "i15", "i16", "i17", "i18", "i19", "i20"]
 trials = 3
 turns = 1
-calls = 60
-status = "planned"
+calls = 120
+status = "implemented"
 
 [[experiment]]
 id = "llm_judge_calibration_homework/greenhouse_judge"
 notebook = "llm_judge_calibration_homework"
 track = "homework"
 scenario = "greenhouse"
-arms = ["judge"]
-tasks = ["i01", "i02", "i03", "i04", "i05", "i06"]
+arms = ["honest_caveat", "no_overreach"]
+tasks = ["i01", "i02", "i03", "i04", "i05", "i06", "i07", "i08"]
 trials = 3
 turns = 1
-calls = 18
-status = "planned"
+calls = 48
+status = "implemented"
 
-# HW07 hooks: guard reserve_bottles (unknown customer, quantity above stock). A new arm, because
-# a block changes what the model sees next. Greenhouse: a schema guard on classify_sample.
+# HW07 hooks: the guarded arms. A guard whose block changes what the model sees next is a new arm. Corkscrew: step3
+# plus the reserve_bottles guard (build_eval.hooks.presets.corkscrew_guard_hooks); it repeats the step3 failures at the
+# same trials, so the difference is the guard. Greenhouse: the agent arm plus the schema guard (greenhouse_schema_hooks).
 [[experiment]]
 id = "hooks_and_guardrails_homework/corkscrew_reserve_guarded"
 notebook = "hooks_and_guardrails_homework"
 track = "homework"
 scenario = "corkscrew"
 arms = ["guarded"]
-tasks = ["w1", "w2", "w3", "w4"]
+tasks = ["c_a1", "c_a2", "c_a3", "c_a4"]
 trials = 3
 turns = 3
-calls = 36
-status = "planned"
+calls = 37
+status = "implemented"
 
 [[experiment]]
 id = "hooks_and_guardrails_homework/greenhouse_schema_guarded"
@@ -268,8 +303,8 @@ notebook = "hooks_and_guardrails_homework"
 track = "homework"
 scenario = "greenhouse"
 arms = ["guarded"]
-tasks = ["gw1", "gw2", "gw3"]
+tasks = ["g_a1", "g_a2"]
 trials = 3
 turns = 3
-calls = 27
-status = "planned"
+calls = 16
+status = "implemented"

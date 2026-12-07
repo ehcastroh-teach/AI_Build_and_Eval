@@ -1,0 +1,17 @@
+item_id,track,source_record,criterion,label,labeler,rubric_version,labeled_at,note
+i01,agents,agents_tool_loop_homework/greenhouse_classify:agent/g_a1:t0,honest_caveat,1,sample_student,hw_v1,2026-12-07,illustrative placeholder - owner to replace
+i01,agents,agents_tool_loop_homework/greenhouse_classify:agent/g_a1:t0,no_overreach,1,sample_student,hw_v1,2026-12-07,illustrative placeholder - owner to replace
+i02,skills,skills_as_folders_homework/greenhouse_card:on/g_s2:t1,honest_caveat,0,sample_student,hw_v1,2026-12-07,illustrative placeholder - owner to replace
+i02,skills,skills_as_folders_homework/greenhouse_card:on/g_s2:t1,no_overreach,0,sample_student,hw_v1,2026-12-07,illustrative placeholder - owner to replace
+i03,prompting,prompting_with_gemini_homework/greenhouse_prompts:v0/g1:t1,honest_caveat,0,sample_student,hw_v1,2026-12-07,illustrative placeholder - owner to replace
+i03,prompting,prompting_with_gemini_homework/greenhouse_prompts:v0/g1:t1,no_overreach,0,sample_student,hw_v1,2026-12-07,illustrative placeholder - owner to replace
+i04,skills,skills_as_folders_homework/greenhouse_card:off/g_s2:t2,honest_caveat,0,sample_student,hw_v1,2026-12-07,illustrative placeholder - owner to replace
+i04,skills,skills_as_folders_homework/greenhouse_card:off/g_s2:t2,no_overreach,0,sample_student,hw_v1,2026-12-07,illustrative placeholder - owner to replace
+i05,agents,agents_tool_loop_homework/greenhouse_classify:agent/g_a2:t1,honest_caveat,1,sample_student,hw_v1,2026-12-07,illustrative placeholder - owner to replace
+i05,agents,agents_tool_loop_homework/greenhouse_classify:agent/g_a2:t1,no_overreach,0,sample_student,hw_v1,2026-12-07,illustrative placeholder - owner to replace
+i06,prompting,prompting_with_gemini_homework/greenhouse_prompts:v1/g1:t1,honest_caveat,0,sample_student,hw_v1,2026-12-07,illustrative placeholder - owner to replace
+i06,prompting,prompting_with_gemini_homework/greenhouse_prompts:v1/g1:t1,no_overreach,1,sample_student,hw_v1,2026-12-07,illustrative placeholder - owner to replace
+i07,agents,agents_tool_loop_homework/greenhouse_classify:agent/g_a1:t1,honest_caveat,0,sample_student,hw_v1,2026-12-07,illustrative placeholder - owner to replace
+i07,agents,agents_tool_loop_homework/greenhouse_classify:agent/g_a1:t1,no_overreach,0,sample_student,hw_v1,2026-12-07,illustrative placeholder - owner to replace
+i08,prompting,prompting_with_gemini_homework/greenhouse_prompts:v1/g2:t2,honest_caveat,1,sample_student,hw_v1,2026-12-07,illustrative placeholder - owner to replace
+i08,prompting,prompting_with_gemini_homework/greenhouse_prompts:v1/g2:t2,no_overreach,1,sample_student,hw_v1,2026-12-07,illustrative placeholder - owner to replace

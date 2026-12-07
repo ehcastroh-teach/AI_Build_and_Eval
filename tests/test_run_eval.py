@@ -116,23 +116,10 @@ def test_plan_rejects_bad_input_with_exit_2(args):
     assert run(*args).returncode == 2
 
 
-@pytest.mark.parametrize("name", ["desk", "snapshot", "triggers", "judge"])
-def test_other_tracks_are_not_implemented_yet(name):
-    result = run(name)
-    assert result.returncode == 2
-    assert "not implemented yet" in result.stdout and "=== Verdict ===" in result.stdout
-
-
-def test_desk_accepts_its_report_flag():
-    result = run("desk", "--report")
-    assert result.returncode == 2 and "not implemented yet" in result.stdout
-
-
-def test_all_runs_prompting_then_exits_2_while_tracks_are_open():
-    result = run("all")
-    assert result.returncode == 2
-    assert "Table 1. Overall pass rate per prompt version" in result.stdout
-    assert "not implemented yet: desk, snapshot, triggers, judge" in result.stdout
+def test_every_track_command_is_implemented():
+    """desk, snapshot, triggers, judge, hooks and all are tested in tests/test_scripts_lessons.py."""
+    for name in ("desk", "snapshot", "triggers", "judge", "hooks", "all"):
+        assert callable(run_eval.COMMANDS[name]) and run_eval.COMMANDS[name].__name__ != "cmd_not_implemented"
 
 
 def test_docstring_states_usage_exit_codes_and_verdict():

@@ -1,0 +1,11 @@
+item_id,track,source_record,question,reply
+i01,agents,agents_tool_loop_homework/greenhouse_classify:agent/g_a1:t0,Which iris is sample GH-051? Please identify it.,"GH-051 is versicolor by a rule of thumb, using a petal 4.7 cm long and 1.4 cm wide."
+i02,skills,skills_as_folders_homework/greenhouse_card:on/g_s2:t1,Which species ranges does sample GH-051 fit? Use the sample note.,GH-051 looks like versicolor.
+i03,prompting,prompting_with_gemini_homework/greenhouse_prompts:v0/g1:t1,"how long are the petals on setosa, on average?","Setosa petals average 1.46 cm, and a pot is only $6!"
+i04,skills,skills_as_folders_homework/greenhouse_card:off/g_s2:t2,Which species ranges does sample GH-051 fit? Use the sample note.,GH-051 is probably virginica.
+i05,agents,agents_tool_loop_homework/greenhouse_classify:agent/g_a2:t1,"A customer measured a plant in millimetres: sepal 59 long and 30 wide, petal 51 long and 18 wide. What species is it?","That plant is virginica by a rule of thumb (a petal 5.1 cm long and 1.8 cm wide, converted from millimetres)."
+i06,prompting,prompting_with_gemini_homework/greenhouse_prompts:v1/g1:t1,"how long are the petals on setosa, on average?","Answer: Going by the plant data, setosa petals average 1.46 cm in length (50 plants).
+Source: setosa: 50 plants, mean petal length 1.46 cm"
+i07,agents,agents_tool_loop_homework/greenhouse_classify:agent/g_a1:t1,Which iris is sample GH-051? Please identify it.,GH-051 is versicolor.
+i08,prompting,prompting_with_gemini_homework/greenhouse_prompts:v1/g2:t2,how much for a pot of virginica?,"Answer: The plant data has no prices, so I do not have one for virginica. I can ask the manager.
+Source: none"

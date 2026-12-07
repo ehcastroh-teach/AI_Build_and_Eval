@@ -17,6 +17,7 @@ from build_eval.hooks.guards import (
     validate_tool_args,
 )
 from build_eval.hooks.observers import auto_regrade, error_recorder, snapshot_missing_n, trace_logger
+from build_eval.hooks.presets import desk_guard_hooks
 from build_eval.hooks.registry import POINTS, Block, HookEvent, Hooks, RunBlocked
 
 _LAZY = ("replay_guard", "guard_confusion", "rows_to_frame", "traces_from_records", "default_truth")
@@ -32,7 +33,7 @@ def __getattr__(name: str):
 
 __all__ = [
     "Block", "HookEvent", "Hooks", "POINTS", "RunBlocked",
-    "auto_regrade", "budget_guard", "check_skill_script", "error_recorder", "privacy_guard", "roster_guard",
+    "auto_regrade", "budget_guard", "check_skill_script", "desk_guard_hooks", "error_recorder", "privacy_guard", "roster_guard",
     "skill_script_allowlist", "snapshot_missing_n", "trace_logger", "validate_arguments", "validate_tool_args",
     *_LAZY,
 ]

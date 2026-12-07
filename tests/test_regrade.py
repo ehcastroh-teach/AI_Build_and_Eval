@@ -44,7 +44,7 @@ def _read(path: Path) -> list[dict]:
 
 def test_header_and_row_count(rec_dir, tmp_path):
     out = tmp_path / "results.csv"
-    assert regrade.main(["--out", str(out), "--recordings", str(rec_dir)]) == 0
+    assert regrade.main(["--out", str(out), "--recordings", str(rec_dir), "--only", "01_prompting"]) == 0
     rows = _read(out)
     assert list(rows[0]) == regrade.FIELDS
     tasks = {t["id"]: t for t in load_tasks("prompting")}
@@ -80,7 +80,7 @@ def test_rows_are_sorted(rec_dir, tmp_path):
 
 def test_all_row_means_every_grader_passed(rec_dir, tmp_path):
     out = tmp_path / "r.csv"
-    regrade.main(["--out", str(out), "--recordings", str(rec_dir)])
+    regrade.main(["--out", str(out), "--recordings", str(rec_dir), "--only", "01_prompting"])
     runs: dict[tuple, dict[str, str]] = {}
     for row in _read(out):
         runs.setdefault((row["arm"], row["task"], row["trial"]), {})[row["check"]] = row["passed"]
@@ -91,7 +91,7 @@ def test_all_row_means_every_grader_passed(rec_dir, tmp_path):
 
 def test_repeated_grader_names_are_numbered(rec_dir, tmp_path):
     out = tmp_path / "r.csv"
-    regrade.main(["--out", str(out), "--recordings", str(rec_dir)])
+    regrade.main(["--out", str(out), "--recordings", str(rec_dir), "--only", "01_prompting"])
     t3_checks = {r["check"] for r in _read(out) if r["task"] == "t3"}
     assert {"number_within#1", "number_within#2", "no_steering_terms", "ALL", "contract"} == t3_checks
 
@@ -129,7 +129,8 @@ def test_missing_recording_exits_1_and_writes_nothing(tmp_path):
     assert not out.exists()
 
 
-def test_a_track_without_a_regrader_exits_1(tmp_path):
+def test_an_empty_agent_recording_exits_1(tmp_path):
+    """The agent track has a regrader now; a recording with no model calls in it cannot be replayed, which is a data problem."""
     plan = tmp_path / "plan.toml"
     plan.write_text(
         '[[experiment]]\nid = "03_x/desk"\nnotebook = "03"\ntrack = "agents"\nscenario = "godzillow"\n'
@@ -142,10 +143,14 @@ def test_a_track_without_a_regrader_exits_1(tmp_path):
 
 
 def test_planned_entries_are_skipped(tmp_path):
-    plan = [e for e in load_plan() if e.status == "planned"]
-    assert plan, "the plan should still list planned experiments"
+    plan = tmp_path / "plan.toml"
+    plan.write_text(
+        '[[experiment]]\nid = "03_x/desk"\nnotebook = "03"\ntrack = "agents"\nscenario = "godzillow"\n'
+        'arms = ["step1"]\ntasks = ["t1"]\ntrials = 1\nturns = 1\ncalls = 1\nstatus = "planned"\n',
+        encoding="utf-8",
+    )
     out = tmp_path / "r.csv"
-    assert regrade.main(["--out", str(out), "--recordings", str(tmp_path / "none"), "--only", "03_agents"]) == 0
+    assert regrade.main(["--plan", str(plan), "--recordings", str(tmp_path / "none"), "--out", str(out)]) == 0
     assert _read(out) == []
 
 

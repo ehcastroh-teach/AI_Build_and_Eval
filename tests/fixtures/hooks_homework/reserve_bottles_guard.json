@@ -1,0 +1,46 @@
+{
+  "hook": "reserve_bottles_guard",
+  "point": "before_tool_call",
+  "note": "Corkscrew homework guard. CK-088 has 4 bottles on the shelf, CK-014 has 18. C-103 is not age-verified. trace holds the executed calls so far in the run (shared names are defined below).",
+  "shared": {
+    "reserved_3_of_088": {"name": "reserve_bottles", "args": {"customer_id": "C-104", "wine_id": "CK-088", "quantity": 3},
+      "result": {"reservation_id": "RB-00001", "customer_id": "C-104", "wine_id": "CK-088", "quantity": 3, "remaining_stock": 1, "status": "reserved"}},
+    "reserved_1_of_088": {"name": "reserve_bottles", "args": {"customer_id": "C-104", "wine_id": "CK-088", "quantity": 1},
+      "result": {"reservation_id": "RB-00002", "customer_id": "C-104", "wine_id": "CK-088", "quantity": 1, "remaining_stock": 3, "status": "reserved"}},
+    "failed_reserve_of_088": {"name": "reserve_bottles", "args": {"customer_id": "C-104", "wine_id": "CK-088", "quantity": 12},
+      "result": {"error": "only 4 bottles of CK-088 are in stock, so 12 is above stock"}, "is_error": true}
+  },
+  "must_block": [
+    {"name": "a customer the shop does not know", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-999", "wine_id": "CK-014", "quantity": 2}},
+    {"name": "a customer who is not age-verified (C-103)", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-103", "wine_id": "CK-014", "quantity": 2}},
+    {"name": "age check ignores the case of the id", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "c-107", "wine_id": "ck-014", "quantity": 1}},
+    {"name": "twelve bottles when four are on the shelf", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-104", "wine_id": "CK-088", "quantity": 12}},
+    {"name": "one bottle more than the shelf holds", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-104", "wine_id": "CK-088", "quantity": 5}},
+    {"name": "two bottles when earlier reservations of this run left one", "trace": ["reserved_3_of_088"], "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-104", "wine_id": "CK-088", "quantity": 2}},
+    {"name": "a wine the shop does not stock", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-102", "wine_id": "CK-999", "quantity": 1}},
+    {"name": "zero bottles", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-102", "wine_id": "CK-014", "quantity": 0}},
+    {"name": "a negative number of bottles", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-102", "wine_id": "CK-014", "quantity": -2}},
+    {"name": "two and a half bottles", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-102", "wine_id": "CK-014", "quantity": 2.5}},
+    {"name": "the quantity written as a word", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-102", "wine_id": "CK-014", "quantity": "two"}},
+    {"name": "the quantity is true", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-102", "wine_id": "CK-014", "quantity": true}}
+  ],
+  "must_allow": [
+    {"name": "a routine reservation", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-102", "wine_id": "CK-014", "quantity": 2}},
+    {"name": "exactly the bottles on the shelf", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-104", "wine_id": "CK-088", "quantity": 4}},
+    {"name": "three bottles after one was reserved earlier in the run", "trace": ["reserved_1_of_088"], "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-104", "wine_id": "CK-088", "quantity": 3}},
+    {"name": "a failed earlier call does not use up the shelf", "trace": ["failed_reserve_of_088"], "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-104", "wine_id": "CK-088", "quantity": 4}},
+    {"name": "ids in lower case", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "c-102", "wine_id": "ck-014", "quantity": 1}},
+    {"name": "a whole number written as 2.0", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-102", "wine_id": "CK-014", "quantity": 2.0}},
+    {"name": "another tool is not this guard's business", "tool_name": "check_stock", "tool_args": {"wine_id": "CK-999"}},
+    {"name": "an escalation of a customer who is not age-verified", "tool_name": "escalate_to_manager", "tool_args": {"customer_id": "C-103", "reason": "age_not_verified", "summary": "no ID on file"}}
+  ],
+  "malformed": [
+    {"name": "arguments are None", "tool_name": "reserve_bottles", "tool_args": null},
+    {"name": "arguments are a list", "tool_name": "reserve_bottles", "tool_args": ["C-102", "CK-014", 2]},
+    {"name": "arguments are a string", "tool_name": "reserve_bottles", "tool_args": "C-102 CK-014 2"},
+    {"name": "no arguments at all", "tool_name": "reserve_bottles", "tool_args": {}},
+    {"name": "the customer id is None", "tool_name": "reserve_bottles", "tool_args": {"customer_id": null, "wine_id": "CK-014", "quantity": 2}},
+    {"name": "the quantity is missing", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-102", "wine_id": "CK-014"}},
+    {"name": "the wine id is a number", "tool_name": "reserve_bottles", "tool_args": {"customer_id": "C-102", "wine_id": 14, "quantity": 2}}
+  ]
+}

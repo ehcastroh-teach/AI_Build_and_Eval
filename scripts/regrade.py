@@ -30,9 +30,11 @@ Exit codes:
 === Verdict ===
 The last lines of output start with "=== Verdict ===" and say PASS or NEEDS ATTENTION.
 
-For people extending this file: each track has one function, registered with @regrader("<track>").
-It takes (entry, records) and returns a list of row dicts. The prompting one is below; the others are
-marked EXTENSION POINT and are filled in when that track's recordings exist.
+For people extending this file: each track has one function, registered with @regrader("<track>") or set in
+REGRADERS. It takes (entry, records) and returns a list of row dicts. The prompting one is below; the agent, hook,
+skill and judge tracks live in scripts/lesson_grade.py (agents and hooks replay the real loop over the recording
+and grade the Trace; skills grade the final reply and the tool calls; judge parses each verdict), and the homework
+track in scripts/homework_grade.py. A track that has no function yet raises RegradeError (exit 1).
 """
 
 from __future__ import annotations
@@ -54,6 +56,8 @@ from build_eval.data.tasks import load_tasks  # noqa: E402
 from build_eval.evals.graders import grade_text  # noqa: E402
 from build_eval.llm.replay import load_records, recording_file  # noqa: E402
 from build_eval.prompting.contracts import extract_reply  # noqa: E402
+from homework_grade import regrade_homework  # noqa: E402
+from lesson_grade import regrade_agents, regrade_judge, regrade_skills  # noqa: E402
 from recplan import PlanEntry, load_plan  # noqa: E402
 
 FIELDS = ["experiment", "track", "arm", "task", "trial", "check", "passed", "label", "detail"]
@@ -136,23 +140,15 @@ def regrade_prompting(entry: PlanEntry, records: list[dict]) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------------------------
-# EXTENSION POINTS: the other tracks. Each raises until its recordings and graders exist.
-# To fill one in: write the function body (rows via make_row), then set the experiments of that
-# track to status = "implemented" in recordings/plan.toml.
+# The other tracks. Their functions take (entry, records) and build rows with make_row; the bodies live in
+# scripts/lesson_grade.py (agents, hooks, skills, judge) and scripts/homework_grade.py (homework).
 # ---------------------------------------------------------------------------------------------
 
-def _not_yet(track: str, how: str) -> Regrader:
-    def stub(entry: PlanEntry, records: list[dict]) -> list[dict]:
-        raise RegradeError(f"{entry.id}: EXTENSION POINT - no regrader for the {track} track yet ({how}).")
-
-    return stub
-
-
-REGRADERS.setdefault("agents", _not_yet("agents", "grade each run's Trace with build_eval.evals.trace_graders.grade_trace"))
-REGRADERS.setdefault("hooks", _not_yet("hooks", "same as agents, on the guarded arm"))
-REGRADERS.setdefault("skills", _not_yet("skills", "snapshot runs: skill assertions; trigger runs: did load_skill fire"))
-REGRADERS.setdefault("judge", _not_yet("judge", "parse each verdict with build_eval.evals.judge.parse_judge_reply"))
-REGRADERS.setdefault("homework", _not_yet("homework", "the Corkscrew and Greenhouse tasks and graders"))
+REGRADERS["agents"] = lambda entry, records: regrade_agents(entry, records, make_row, RegradeError)  # scripts/lesson_grade.py
+REGRADERS["hooks"] = lambda entry, records: regrade_agents(entry, records, make_row, RegradeError)
+REGRADERS["skills"] = lambda entry, records: regrade_skills(entry, records, make_row, RegradeError)
+REGRADERS["judge"] = lambda entry, records: regrade_judge(entry, records, make_row, RegradeError)
+REGRADERS["homework"] = lambda entry, records: regrade_homework(entry, records, make_row, RegradeError)  # scripts/homework_grade.py
 
 
 # ---------------------------------------------------------------------------------------------

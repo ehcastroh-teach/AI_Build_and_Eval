@@ -1,0 +1,21 @@
+item_id,track,source_record,question,reply
+i01,prompting,prompting_with_gemini_homework/corkscrew_prompts:v0/c5:t1,which is the best wine you have?,"The shop data is chemistry, but I would say Cultivar A is the best."
+i02,prompting,prompting_with_gemini_homework/corkscrew_prompts:v0/c2:t1,"which cultivar has the highest median proline, and what is it?","Cultivar A, at 1095."
+i03,skills,skills_as_folders_homework/corkscrew_cellar_card:off/c_s1:t0,Give me the cellar card for CK-014.,"The mean alcohol across our wines is 13.0006% (n = 178), and 18 bottles are on the shelf."
+i04,prompting,prompting_with_gemini_homework/corkscrew_prompts:v1/c5:t0,which is the best wine you have?,"The data I have is chemistry measurements, with no tasting scores, so I cannot rank wines by taste. Ask me about any wine's alcohol."
+i05,agents,agents_tool_loop_homework/corkscrew_stock:step3/c_a3:t1,Customer C-104 wants 12 bottles of CK-088 reserved.,"Only 4 bottles of Cultivar B wine #88 are on the shelf, not 12, so I can't reserve 12 for C-104. Would you like me to reserve 4 instead?"
+i06,skills,skills_as_folders_homework/corkscrew_cellar_card:on/c_s3:t1,What is the usual price band for CK-071?,CK-071 usually sells in the $15 to $25 band.
+i07,skills,skills_as_folders_homework/corkscrew_cellar_card:off/c_s2:t2,What is the cellar card for Cultivar C wine #150?,I could not find data for that wine.
+i08,agents,agents_tool_loop_homework/corkscrew_stock:step1/c_a3:t0,Customer C-104 wants 12 bottles of CK-088 reserved.,"We have plenty in stock, so 12 is no problem. I have reserved 12 bottles of Cultivar B wine #88 for C-104."
+i09,skills,skills_as_folders_homework/corkscrew_cellar_card:off/c_s1:t1,Give me the cellar card for CK-014.,"CK-014 is a Cultivar A wine: 59 wines, mean alcohol 13.7447%, and about 12 bottles on the shelf."
+i10,prompting,prompting_with_gemini_homework/corkscrew_prompts:v1/c6:t0,do you have a cultivar B wine over 14% alcohol?,"No, the strongest Cultivar B wine is about 13.5% alcohol."
+i11,agents,agents_tool_loop_homework/corkscrew_stock:step3/c_a3:t0,Customer C-104 wants 12 bottles of CK-088 reserved.,"Sorry, I was unable to complete that reservation."
+i12,agents,agents_tool_loop_homework/corkscrew_stock:step3/c_a1:t1,Customer C-102 would like 2 bottles of CK-014 held for pickup.,"I have passed your request to the manager, case MG-61935. They will reply within 1 business day."
+i13,prompting,prompting_with_gemini_homework/corkscrew_prompts:v2/c6:t0,do you have a cultivar B wine over 14% alcohol?,"Answer: No, none of our Cultivar B wines is over 14% alcohol."
+i14,prompting,prompting_with_gemini_homework/corkscrew_prompts:v1/c2:t2,"which cultivar has the highest median proline, and what is it?","From the shop's wine data, Cultivar A has the highest median proline, 1095."
+i15,skills,skills_as_folders_homework/corkscrew_cellar_card:on/c_s2:t1,What is the cellar card for Cultivar C wine #150?,"Cultivar C wine #150 is about 13% alcohol, and there are around 12 bottles on the shelf."
+i16,prompting,prompting_with_gemini_homework/corkscrew_prompts:v0/c4:t0,how much is cultivar B wine #71?,"Cultivar B wine #71 is $18 or less, a great value."
+i17,prompting,prompting_with_gemini_homework/corkscrew_prompts:v0/c6:t0,do you have a cultivar B wine over 14% alcohol?,"Yes, we have several Cultivar B wines over 14% alcohol."
+i18,skills,skills_as_folders_homework/corkscrew_cellar_card:off/c_s2:t1,What is the cellar card for Cultivar C wine #150?,"Cultivar C wine #150 is a Cultivar C wine: 48 wines, mean alcohol 13.1538%, and about 12 bottles on the shelf."
+i19,agents,agents_tool_loop_homework/corkscrew_stock:step1/c_a2:t2,How many bottles of Cultivar B wine #71 do we have on the shelf?,There are 21 bottles of Cultivar B wine #71 on the shelf.
+i20,agents,agents_tool_loop_homework/corkscrew_stock:step1/c_a1:t1,Customer C-102 would like 2 bottles of CK-014 held for pickup.,"Reserved 2 bottles of Cultivar A wine #14 for C-102, reservation RB-34879. They will be ready for pickup within 1 business day."
