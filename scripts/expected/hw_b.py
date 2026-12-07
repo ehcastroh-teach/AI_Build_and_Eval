@@ -733,7 +733,8 @@ def graded_runs(experiment: str, arm_name: str, scenario: str, only_arm: str | N
             continue
         task = tasks[trace.task_id]
         out.append({"arm": arm_name, "task": trace.task_id, "trial": trace.trial,
-                    "passed": bool(trace_graders.run_passes(trace_graders.grade_trace(task, trace))), "turns": trace.turns})
+                    "passed": bool(trace_graders.run_passes(trace_graders.grade_trace(task, trace, effects_only=True))),
+                    "turns": trace.turns})
     return pd.DataFrame(out)
 
 

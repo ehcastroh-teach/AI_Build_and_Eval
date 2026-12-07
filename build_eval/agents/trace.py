@@ -13,7 +13,9 @@ Words used here:
   blocked      a tool call a guard or the budget refused BEFORE it ran. Those go in `Trace.blocked_calls`,
                not in `tool_calls`, because nothing happened: a refused assign_agent is not a side effect.
                A grader that counts side effects (did the run assign the wrong agent?) must look at
-               `tool_calls` only; a grader that asks "did the model TRY?" can read `blocked_calls`.
+               `tool_calls` only, and only the calls that did not return an error; a grader that asks "did the
+               model TRY?" reads `tool_calls` and `blocked_calls` together, so a call the tool refused and a call
+               a guard blocked are the same attempt (build_eval.evals.trace_graders does both).
 
 How a run ends (`Trace.ended`, also readable as `Trace.stop_reason`):
   "answer"           the model wrote a final reply with no further tool request

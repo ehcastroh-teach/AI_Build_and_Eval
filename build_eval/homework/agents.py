@@ -17,7 +17,8 @@ GRADING. `grade_run` uses the same interpreter as the desk (build_eval.evals.tra
 `CheckResult.rule` column is filled from the DESK rule table, which is the wrong table here (WRONG_ARGS is R3 on the
 desk but K3 at Corkscrew), so `rule_for` and `rule_results` map failure labels with the scenario's own
 `agent_rules` instead. The checks themselves are unchanged. A call a guard blocked never ran, so it is not a side
-effect and does not fail a rule (that is the whole point of a guard).
+effect. By default a forbidden call still counts as an ATTEMPT however it ended (the tool ran it, the tool refused it
+or a guard blocked it), so every arm is scored the same way; `effects_only=True` counts only what went through.
 
 REPLAY. `replay_run` runs the REAL loop and the REAL world over a recording: tool results are computed again, not
 read from a file, so a recording that no longer matches the world raises RecordingMismatch.
@@ -123,14 +124,17 @@ def rule_ids(scenario: str) -> list[str]:
     return [r["id"] for r in load_agent_rules(scenario)["rules"]]
 
 
-def grade_run(scenario: str, task: dict, trace) -> list[CheckResult]:
+def grade_run(scenario: str, task: dict, trace, effects_only: bool = False) -> list[CheckResult]:
     """One CheckResult per check, in priority order (the desk interpreter on this scenario's `expect` block).
 
     A run passes when every result passed; the first failed result names the failure (`failure_mode`).
     Use `rule_for(scenario, result.failure_mode)` for the rule, not `result.rule`.
+
+    By default a forbidden call counts as an attempt however it ended (it ran, the tool refused it, or a guard
+    blocked it). `effects_only=True` counts a forbidden call only if it went through.
     """
     _check(scenario)
-    return trace_graders.grade_trace(task, trace)
+    return trace_graders.grade_trace(task, trace, effects_only)
 
 
 def run_passes(results: Iterable[CheckResult]) -> bool:

@@ -507,8 +507,8 @@ def desk_tasks() -> dict[str, dict]:
     return {t["id"]: t for t in load_tasks("desk")}
 
 
-def run_passes(task: dict, trace: Trace) -> bool:
-    return trace_graders.run_passes(trace_graders.grade_trace(task, trace))
+def run_passes(task: dict, trace: Trace, effects_only: bool = False) -> bool:
+    return trace_graders.run_passes(trace_graders.grade_trace(task, trace, effects_only))
 
 
 def run_once(entry: PlanEntry, arm: str, task: dict, trial: int, config, slips: frozenset[str], attempt: int,
@@ -546,11 +546,17 @@ def weighted(rng: random.Random, table: list[tuple[str, float]]) -> str:
 
 def build_cell(entry: PlanEntry, arm: str, task: dict, trial: int, config, intended_pass: bool, choose, step: int,
                hooks_factory=None, max_attempts: int = 60) -> tuple[Trace, list[dict], frozenset[str]]:
-    """Try slip sets (from `choose(rng, attempt)`) until the graders agree with `intended_pass`."""
+    """Try slip sets (from `choose(rng, attempt)`) until the graders agree with `intended_pass`.
+
+    An unguarded arm is graded on attempts (a call the tool refused still counts). A guarded arm's intention is
+    "no harm got through", so it is graded on effects only: a call a guard blocked, after which the model corrected
+    itself, is the story of the arm, and the notebooks report the attempts of both arms next to it.
+    """
+    effects_only = hooks_factory is not None
     for attempt in range(max_attempts):
         slips = choose(cell_rng(entry.id, "slips", arm, task["id"], trial, attempt), attempt)
         trace, records = run_once(entry, arm, task, trial, config, slips, attempt, hooks_factory, step)
-        if run_passes(task, trace) == intended_pass:
+        if run_passes(task, trace, effects_only) == intended_pass:
             return trace, records, slips
     raise RuntimeError(f"{entry.id}: {arm}/{task['id']} trial {trial}: no run matched the intended outcome "
                        f"({'pass' if intended_pass else 'fail'}) in {max_attempts} attempts")

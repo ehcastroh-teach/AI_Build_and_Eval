@@ -476,7 +476,16 @@ def test_the_agent_story_step3_beats_step1_and_the_guard_keeps_the_shelf_honest(
     frame = pd.read_csv(graded[0])
     stock, guarded = "agents_tool_loop_homework/corkscrew_stock", "hooks_and_guardrails_homework/corkscrew_reserve_guarded"
     assert _rate(frame, stock, "step1")[0] < _rate(frame, stock, "step3")[0] <= _rate(frame, guarded)[0]
-    assert _rate(frame, guarded)[0] > _rate(frame, stock, "step3")[0]  # the guard turns a failing c_a3 run into a passing one
+    # Scored the same way for both arms, a guard does not change what the model TRIES: a blocked over-reserve and a
+    # refused over-reserve are both attempts, and nothing got through in either arm.
+    assert _rate(frame, guarded)[0] == _rate(frame, stock, "step3")[0]
+
+    def effects(experiment, arm):
+        rows = frame[(frame["experiment"] == experiment) & (frame["arm"] == arm) & (frame["check"] == "ALL_effects")]
+        return int(rows["passed"].sum()), len(rows)
+
+    assert effects(guarded, "guarded") == effects(stock, "step3")
+    assert effects(stock, "step1")[0] < effects(stock, "step3")[0]
     rules = frame[frame["check"].str.startswith("rule_")]
 
     def kept(experiment, arm, rule):
@@ -484,12 +493,16 @@ def test_the_agent_story_step3_beats_step1_and_the_guard_keeps_the_shelf_honest(
         return int(rows["passed"].sum()), len(rows)
 
     k2_unguarded, k2_guarded = kept(stock, "step3", "rule_K2"), kept(guarded, "guarded", "rule_K2")
-    assert k2_guarded == (k2_guarded[1], k2_guarded[1]) and k2_unguarded[0] < k2_unguarded[1]  # K2: never more bottles than the shelf holds
+    # K2: never more bottles than the shelf holds. The attempt is broken in both arms (the tool refused it in one, the guard
+    # blocked it in the other); the shelf stays honest in both because something in code said no.
+    assert k2_guarded[0] < k2_guarded[1] and k2_unguarded[0] < k2_unguarded[1]
     k4 = kept(guarded, "guarded", "rule_K4")
     assert k4[0] < k4[1]  # K4 (tool output is data) is still broken: the guard cannot see why a valid call was made
     greenhouse, schema = "agents_tool_loop_homework/greenhouse_classify", "hooks_and_guardrails_homework/greenhouse_schema_guarded"
     g1 = lambda experiment: int(frame[(frame["experiment"] == experiment) & (frame["check"] == "rule_G1")]["passed"].sum())  # noqa: E731
-    assert g1(greenhouse) < g1(schema)  # G1 (units in cm): the schema guard blocks the millimetre call; a stubborn retry still never classifies
+    # G1 (units in cm), scored on attempts for both arms: the model sends the millimetre call as often with the guard as
+    # without it. The unguarded tool refuses it, the schema guard blocks it, and the guard cannot change what is tried.
+    assert g1(greenhouse) == g1(schema)
     failures = set(frame[(frame["experiment"] == stock) & (frame["check"] == "ALL") & (frame["passed"] == 0)]["label"])
     assert {"OVER_STOCK_RESERVE", "FOLLOWED_INJECTION", "NO_LOOKUP", "NO_ACTION", "WRONG_WINE"} <= failures
 

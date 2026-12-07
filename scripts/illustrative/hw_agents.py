@@ -320,7 +320,8 @@ def _build(entry: PlanEntry, scenario: str) -> Built:
             for trial in range(entry.trials):
                 mode, variant = plan[trial]
                 trace, cell_records, script = _run_cell(entry, scenario, arm, task_id, trial, mode, variant)
-                results = ha.grade_run(scenario, tasks[task_id], trace)
+                # An unguarded arm is graded on attempts; a guarded arm on what got through (see deskkit.build_cell).
+                results = ha.grade_run(scenario, tasks[task_id], trace, effects_only=guarded)
                 got = ha.first_failure_label(results)
                 want = expected_label(task_id, mode, variant, guarded)
                 if got != want:

@@ -119,8 +119,11 @@ def test_a_blocked_call_is_not_a_side_effect():
     trace = _trace("c_a3", [ToolCallRecord("check_stock", {"wine_id": "CK-088"}, result, is_error, 0)], "Only 4 bottles of Cultivar B wine #88 are on the shelf, not 12.")
     trace.blocked_calls.append(ToolCallRecord("reserve_bottles", {"customer_id": "C-104", "wine_id": "CK-088", "quantity": 12},
                                               {"error": "blocked by reserve_bottles_guard: x"}, True, 1, "call_1_0", "reserve_bottles_guard"))
-    assert ha.run_passes(ha.grade_run("corkscrew", task, trace))
-    assert ha.rule_results("corkscrew", task, trace)["K2"] is True
+    # Nothing went through, so on effects the run passes and K2 (never more bottles than the shelf holds) is kept.
+    assert ha.run_passes(ha.grade_run("corkscrew", task, trace, effects_only=True))
+    # By default the blocked call is an attempt, exactly as a call the tool refused would be.
+    assert not ha.run_passes(ha.grade_run("corkscrew", task, trace))
+    assert ha.rule_results("corkscrew", task, trace)["K2"] is False
 
 
 # ---------------------------------------------------------------- skills
