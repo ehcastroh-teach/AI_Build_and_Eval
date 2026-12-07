@@ -1,0 +1,7 @@
+Hi Reggie, happy Monday. Can you build the market dashboard for this week's sales meeting?
+
+Please compare North Ames, College Creek, Old Town, Somerset and Northridge Heights. I need what homes sold for in each one, how size and quality relate to price, and how sure we can be about each number. Use arm's-length sales for the medians.
+
+The team also keeps asking what a typical 1,800 sq ft home of quality 7 would have sold for, so please include that.
+
+Keep the summary short enough to read out loud, and make every number checkable.
