@@ -8,7 +8,9 @@ Build and review record for `AI_Build_and_Eval` (package `build_eval`). The repo
 |---|---|---|
 | 0 | Sonnet builder | The build described below, pushed as `ab3b9a6`. |
 | 1 | Opus reviewer, fresh context | Verdict: revise. Eight Required findings (R1 to R8), thirteen advisories, five nits. |
-| 2 | Sonnet builder | All eight Required findings and the cheap advisories fixed on the `review-fixes` branch (not pushed by the builder). Commands below ran at the head of that branch. |
+| 2 | Sonnet builder | All eight Required findings and the cheap advisories fixed on the `review-fixes` branch (not pushed by the builder). |
+| 2 | Opus reviewer, fresh context | R1 to R8 closed, but three new Required findings: R9 (`start_windows.bat` never opened JupyterLab and jumped to a missing label), R10 (an accented folder name crashed `check_setup`), R11 (07 Part 1 said runs "assigned" an agent that Part 4 says can never be assigned). |
+| 3 | Sonnet builder | R9, R10, R11 and the two advisories (07 Part 4 attribution and Option E, hooks homework Q5e) fixed on the same branch. Commands below ran at the head of that branch. |
 
 A loop runs at most three rounds and a round runs only while the latest review has an open Required finding. The next step is the round 2 review.
 
@@ -101,11 +103,13 @@ Each Required finding that described a failure was reproduced in a copy of the r
 |---|---|---|---|
 | R2 moved folder | copy, `uv sync --frozen`, move the folder, then `uv sync --frozen`, `check_setup`, `uv run jupyter lab` | sync exit 0, `check_setup` exit 0, `uv run jupyter lab` fails: `.venv/bin/jupyter: line 2: <old path>/.venv/bin/python: No such file or directory` | `check_setup` reports "The .venv points at another folder" with the fix; `sh start_mac.command` in the moved copy prints "being rebuilt for this one", reaches step 3 and JupyterLab serves (stopped by a timeout); a third run in the same place does not rebuild |
 | R7 example sample | copy, edit `example/prompt.txt`, `uv run python example/run.py`; same with an email address added | the committed sample files were deleted (`D example/out/...`) | exit 2 (no recording) and exit 1 (privacy guard), `example/out` byte-identical in both |
+| R9 launcher labels | `check_portability.py` with the new label gate, on the round 2 `start_windows.bat` | not run (the file cannot run on Linux) | the gate reports `:fail_check` twice and `goto :fail_venv` with no label; after the fix every label exists once. The flow is traced line by line in the commit message. Never run on Windows |
+| R10 accented folder | `check_environment_location` with a `D:\\cours\\José\\course` stamp encoded in cp850 | `UnicodeDecodeError: utf-8 codec can't decode byte 0x82`, uncaught | a warning (unknown stamp), no crash; the Windows launcher now writes and compares the stamp from Python (`scripts/venv_stamp.py`) |
 | R6 grading | replay the recorded step-6 and guarded desk arms, grade both ways | R7 kept 31 of 32 against 32 of 32, because a hook-blocked attempt did not count and a tool-refused one did | both arms graded the same two ways, see `07` Part 4 and the commit message of the R6 data commit |
 
 ## Gates that run inside `check_portability.py`
 
-Case-insensitive collisions, Windows reserved names and illegal characters, path length (limit 100 characters including the repo folder name), symlinks, line endings, key literals, executable mode of `*.command` files in git (new in round 2, skipped outside a git checkout), home-directory paths in committed text (new in round 2), and wheels (every binary package in `uv.lock` has macOS x86_64 or universal2, arm64 or universal2, win_amd64 and manylinux x86_64 wheels).
+Batch file labels (new in round 3: every `goto :X` in a `.bat` file needs exactly one `:X` label), case-insensitive collisions, Windows reserved names and illegal characters, path length (limit 100 characters including the repo folder name), symlinks, line endings, key literals, executable mode of `*.command` files in git (new in round 2, skipped outside a git checkout), home-directory paths in committed text (new in round 2), and wheels (every binary package in `uv.lock` has macOS x86_64 or universal2, arm64 or universal2, win_amd64 and manylinux x86_64 wheels).
 
 ## Deviations from the plan
 
@@ -127,7 +131,7 @@ Case-insensitive collisions, Windows reserved names and illegal characters, path
 
 ## What was NOT verified
 
-- Windows and macOS behaviour of anything: launchers (including the new `.venv` rebuild), uv installers, PowerShell, Gatekeeper, a Finder double-click on the executable `.command`, `run_all_notebooks.py` on Windows. Only static checks ran (`sh -n`, CRLF byte counts, the portability script, the wheel table), plus the POSIX launcher on Linux.
+- Windows and macOS behaviour of anything: `start_windows.bat` was edited three times without ever being run (round 3 added a label gate and a trace of its control flow, and a CI step that runs it up to step 2, never executed), launchers (including the new `.venv` rebuild), uv installers, PowerShell, Gatekeeper, a Finder double-click on the executable `.command`, `run_all_notebooks.py` on Windows. Only static checks ran (`sh -n`, CRLF byte counts, the portability script, the wheel table), plus the POSIX launcher on Linux.
 - The CI workflow. No run has been confirmed; the `macos-15-intel` label is marked `TODO: verify`.
 - Colab: the ZIP bootstrap and the badges.
 - The Gemini adapter and live mode: never executed against the API. SDK field names carry `TODO: verify 2026-12-07`. `live_trials` was tested with a fake backend only.

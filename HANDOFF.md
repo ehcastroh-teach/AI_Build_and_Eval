@@ -40,10 +40,12 @@ All 2,193 records in `recordings/` (20 files) were written by `scripts/make_illu
 - R6: a hook-blocked attempt is scored like a tool-refused one (`effects_only` mode added); the guarded desk recording and three homework images were regenerated; 07 Part 4, the 08 hooks row and 08 Part 1b now follow from the corrected evidence. Result: no measured gain in harm from the hook on this desk, because `assign_agent` already refuses the injected agent.
 - R7: `example/run.py` builds in a staging folder and publishes only on success, so the committed sample cannot be deleted.
 - R8: kappa is 0, not undefined, when only one rater uses a single label.
+- Round 3 (after the second review): R9 the Windows launcher's step 2 and 3 flow was spliced wrongly in round 2 (JupyterLab never opened, a jump to a missing label) and is restored, `check_portability.py` now fails on any `goto` without exactly one label, and the CI checks job runs both launchers up to step 2 (`COURSE_SKIP_JUPYTER`; the Windows step has never run); R10 the `.venv` folder note is written and compared by Python (`scripts/venv_stamp.py`), so an accented folder name cannot crash `check_setup`; R11 07 Part 1 counts attempts, not assignments; 07 Part 4 names the unrelated failure behind its one-run gap and lists "check inside the tool" as Option E; the hooks homework Q5e says why its two arms tie.
 - Advisories: visible collapsed answers, time estimates, live-mode trial counts, `PostToolUse` wording, OpenIntro provenance, README "Where this fits".
 
 ## Owner checklist
 
+- [ ] Run `start_windows.bat` by hand on a real Windows machine before anything else: it was edited three times and has never been executed (the round 2 splice went unnoticed for that reason). Then look at the Actions tab, where the first Windows leg runs it up to step 2.
 - [ ] Look at the Actions tab and get all eight jobs green (`ubuntu-latest`, `windows-latest`, `macos-latest`, `macos-15-intel`, each for `checks` and `zip_copy`). The workflow has never produced a confirmed run, and the `macos-15-intel` label is marked `TODO: verify`.
 - [ ] Soften the GitHub repository description ("offline, runs on Windows and Mac") until CI is green. The builder did not run `gh repo edit`.
 - [ ] Test the launchers by hand on a real Windows machine and a real Mac (Apple Silicon and Intel): double-click, the Gatekeeper path, the missing-executable-bit fallback, the long-path warning, the moved-folder rebuild, the uv installer prompt.
