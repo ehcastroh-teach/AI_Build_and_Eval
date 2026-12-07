@@ -99,5 +99,7 @@ def test_private_data_in_the_prompt_is_blocked_before_any_model_call(tmp_path):
     done = run_pipeline("--prompt", str(risky), "--out", str(tmp_path / "out"))
     assert done.returncode == 1
     assert "privacy guard stopped the run before a model call" in done.stderr
-    trace = json.loads((tmp_path / "out" / "monday_dashboard.jsonl").read_text(encoding="utf-8"))
+    assert not (tmp_path / "out" / "monday_dashboard.jsonl").exists()  # a failed run publishes nothing to the output folder
+    # The trace of the blocked run is in the scratch (staging) folder, so a student can still read it.
+    trace = json.loads((E2E / "out" / "work" / "stage" / "monday_dashboard.jsonl").read_text(encoding="utf-8"))
     assert trace["ended"] == "blocked:privacy_guard" and trace["n_model_calls"] == 0

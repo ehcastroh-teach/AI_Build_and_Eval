@@ -25,7 +25,7 @@ Then open `example/out/dashboard.html` in any browser (double-click it). Add `--
 
 If you have already activated the course environment (the `.venv` that `uv sync` makes), `python example/run.py` does the same.
 
-Do not want to run anything yet? A finished dashboard is already in `example/out/dashboard.html`.
+Do not want to run anything yet? A finished dashboard is already in `example/out/dashboard.html`. That sample is safe: a run builds its files in a scratch folder (`example/out/work/stage/`) and copies them into `example/out/` only when the whole run succeeded, so an edited request, a privacy block or a crash cannot delete it. If you ever lose or overwrite it, `uv run python example/run.py` rebuilds it byte for byte (a test checks that).
 
 ## What you will see
 
@@ -33,7 +33,7 @@ The dashboard has five parts, linked to each other.
 
 - **Summary.** Reggie's summary, word for word. Every number it states is underlined: green if your browser could confirm it from the raw sales, red if the data say otherwise. A verdict says whether to share it.
 - **Explore.** Price against living area for every sale, with the model's line and its 95% prediction band; sales by year; and the neighborhoods side by side with 95% intervals. Drag a box on the scatter plot (or type an area range) and every panel follows. Pick a neighborhood and it lights up everywhere.
-- **Verify claims.** Each claim the agent made, re-computed in your browser from the 2,930 raw sales in JavaScript, independently of the Python script. "Show me" jumps to the chart that settles it.
+- **Verify claims.** Each claim the agent made, re-computed in your browser from the 2,930 raw sales in JavaScript, with arithmetic independent of the Python script. The rows themselves come from `analyze.py`'s read of the CSV, so a mistake in how the CSV was read would not be caught here. "Show me" jumps to the chart that settles it.
 - **How it was made.** The request, every model call, tool call and hook firing in order, and which hook blocked what.
 - **Evals.** Every deterministic grader with its function name, two Wilson intervals, and placeholders for the two eval kinds this run did not use: human labels and an LLM judge.
 
@@ -54,7 +54,7 @@ In replay mode (the default) the model's replies come from `recorded/monday_dash
 
 ## Two mistakes, left in on purpose
 
-The recording includes two realistic small-model mistakes, so you can watch the course's tools catch them.
+The recording includes two staged, plausible small-model mistakes (a script wrote them, not a model), so you can watch the course's tools catch them.
 
 1. **A path the guard refuses.** The agent passes `../data/ames.csv` to a script. The `skill_script_allowlist` hook blocks the call before it runs, the agent reads the error, and fixes the path. The prompt asked the agent to behave; the hook made sure. That is the difference between a request and a guarantee.
 2. **A number with the wrong label.** For the most expensive neighborhood, the agent quotes the all-sales median and calls it arm's-length. The number is real, so "every figure came from a tool" still passes. But the snapshot grader `no_mixed_conditions` fails, and the claims check turns the sentence red. The verdict is "hold: fix before sharing". Nothing forced the agent to label numbers correctly; only checking after the run caught it.
@@ -63,7 +63,7 @@ The recording includes two realistic small-model mistakes, so you can watch the 
 
 - **Median.** The middle price: half the homes sold for less, half for more. A few huge sales barely move it.
 - **Arm's-length sale.** A sale between strangers on the open market (`Sale.Condition` is Normal). Family sales, foreclosures and homes sold before they were finished are left out of arm's-length medians.
-- **95% interval for a median.** Our sales are one sample of what could have sold. The interval is the range of medians that fit this sample: if we could repeat the sampling, about 95 of 100 such intervals would contain the true median. Fewer sales make it wider. Here it comes from order statistics, so it assumes nothing about the shape of prices.
+- **95% interval for a median.** Our sales are one sample of what could have sold. The interval is the range of medians that fit this sample: if we could repeat the sampling, at least 95 of 100 such intervals would contain the true median (an order-statistic interval is a little conservative). Fewer sales make it wider. Here it comes from order statistics, so it assumes nothing about the shape of prices.
 - **Regression.** A straight-line rule, price = a + b × area + c × quality, fit by ordinary least squares on all 2,930 sales.
 - **R-squared.** The share of the spread in prices the rule explains, from 0 to 1.
 - **Typical error.** The usual size of the rule's miss, in dollars. Read any single estimate as plus or minus about that much.
@@ -84,9 +84,9 @@ The request is `example/prompt.txt`. This is the shipped text:
 >
 > Keep the summary short enough to read out loud, and make every number checkable.
 
-The recording answers exactly this request. If you change it and run in replay mode, the run stops with a plain message ("there is no recording for this request") instead of a wrong answer. To answer your own request, go live (next section). You can also keep the original untouched and point at your own file: `uv run python example/run.py --live --prompt my_request.txt`.
+The recording answers exactly this request. If you change it and run in replay mode, the run stops with a plain message ("there is no recording for this request") instead of a wrong answer, and nothing in `example/out/` changes. To answer your own request, go live (next section). You can also keep the original untouched and point at your own file: `uv run python example/run.py --live --prompt my_request.txt`.
 
-Try putting an email address in your request: the privacy guard stops the run before anything is sent.
+Try putting an email address in your request: the privacy guard stops the run before anything is sent, and the committed sample stays as it was.
 
 ## Go live (optional)
 

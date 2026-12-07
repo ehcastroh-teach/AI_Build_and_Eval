@@ -17,12 +17,18 @@ What happens:
 In replay mode the MODEL TURNS come from recorded/monday_dashboard.jsonl, an illustrative recording (written by
 a script, not by a model; see make_recording.py). The TOOL and SCRIPT calls run for real, every time.
 
+Nothing in out/ is touched unless the whole run succeeds. A run builds its files in out/work/stage/ (git-ignored) and
+copies them to the output folder only at the end, so an edited request, a blocked run or a crash can never delete the
+committed sample. A replay of the shipped recording and the shipped request writes the sample in out/ (byte for byte
+what is committed); any other replay writes to out/replay/ and a live run to out/live/.
+
 Exit codes: 0 the dashboard was written, 1 the run did not produce one (the message says why), 2 setup problem.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 import webbrowser
@@ -62,11 +68,25 @@ def fail(code: int, text: str) -> int:
     return code
 
 
-def clean(out_dir: Path) -> None:
-    """Start from a clean state: remove what an earlier run wrote (never anything else)."""
+STAGE_DIR = paths.WORK_DIR / "stage"
+
+
+def clean(stage: Path) -> None:
+    """Start the STAGING folder from a clean state. The output folder is never cleaned: a run that fails leaves it alone."""
+    stage.mkdir(parents=True, exist_ok=True)
     for name in OUTPUTS:
-        (out_dir / name).unlink(missing_ok=True)
+        (stage / name).unlink(missing_ok=True)
     (paths.WORK_DIR / paths.BUNDLE_NAME).unlink(missing_ok=True)
+
+
+def publish(stage: Path, out_dir: Path) -> None:
+    """Copy the finished files from the staging folder to the output folder, all or nothing, after a successful run."""
+    missing = [name for name in OUTPUTS if not (stage / name).is_file()]
+    if missing:
+        raise FileNotFoundError(f"the run did not write {', '.join(missing)}")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name in OUTPUTS:
+        shutil.copyfile(stage / name, out_dir / name)
 
 
 def bundle_path(trace) -> Path | None:
@@ -107,9 +127,10 @@ def main(argv: list[str] | None = None) -> int:
                         help="folder that holds monday_dashboard.jsonl (replay only)")
     args = parser.parse_args(argv)
 
-    shipped = args.recordings.resolve() == paths.RECORDED_DIR.resolve()
+    shipped = args.recordings.resolve() == paths.RECORDED_DIR.resolve() and args.prompt.resolve() == paths.PROMPT_FILE.resolve()
     default_out = paths.LIVE_OUT_DIR if args.live else (paths.OUT_DIR if shipped else paths.OUT_DIR / "replay")
-    out_dir = (args.out or default_out).resolve()  # a replay of your own recording never overwrites the sample
+    out_dir = (args.out or default_out).resolve()  # only the shipped recording with the shipped request writes the sample
+    stage = STAGE_DIR.resolve()
     try:
         prompt = paths.read_text(args.prompt)
     except OSError as exc:
@@ -118,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
         return fail(2, f"The request file {args.prompt} is empty. Write your request in it and run again.")
     say("=== Monday market dashboard: end-to-end run ===")
     say(f"Mode: {'LIVE (your key, real model calls)' if args.live else 'replay (offline, no key, no network)'}")
-    clean(out_dir)
+    clean(stage)
     removed = agent.tidy_skill_folder()
     if removed:
         say(f"Removed operating-system junk files from the skill folder: {', '.join(removed)}")
@@ -137,7 +158,7 @@ def main(argv: list[str] | None = None) -> int:
     say(f"Model: {model}")
 
     try:
-        setup = agent.build(live=args.live, out_dir=out_dir, model=model, recordings_dir=args.recordings.resolve())
+        setup = agent.build(live=args.live, out_dir=stage, model=model, recordings_dir=args.recordings.resolve())
     except LLMCallError as exc:
         return fail(2, f"Live mode could not start: {exc}")
     recorder = None
@@ -154,10 +175,11 @@ def main(argv: list[str] | None = None) -> int:
     try:
         trace = agent.run(setup, prompt)
     except (RecordingMismatch, NoRecording) as exc:
-        return fail(2, f"{exc}\n\nThe recording answers the request in prompt.txt exactly as shipped. If you edited "
-                       "prompt.txt (or a skill file), either undo the edit (the original text is in example/README.md, "
-                       "or run `git checkout example/prompt.txt`) or run it for real with --live "
-                       "(see example/README.md, 'Go live').")
+        return fail(2, "There is no recording for this request.\n\nThe recording answers the request in prompt.txt, "
+                       "and the skill files, exactly as shipped, and something differs. If you edited prompt.txt or a "
+                       "skill file, undo the edit (the original request is quoted in example/README.md; to restore any "
+                       "other file, download the course again) or run your version for real with --live (see "
+                       "example/README.md, 'Go live'). Nothing in example/out/ was changed.")
     except SessionLimitReached as exc:
         return fail(1, str(exc))
     finally:
@@ -177,9 +199,10 @@ def main(argv: list[str] | None = None) -> int:
     bundle_file = bundle_path(trace)
     if bundle_file is None or not bundle_file.is_file():
         return fail(1, "The agent never ran analyze.py successfully, so there is nothing to chart. That is a finding "
-                       f"about the model, not a crash: read the trace in {out_dir / (paths.EXPERIMENT + '.jsonl')}.")
+                       f"about the model, not a crash: read the trace in {stage / (paths.EXPERIMENT + '.jsonl')}. "
+                       f"Nothing in {out_dir} was changed.")
     bundle = json.loads(bundle_file.read_text(encoding="utf-8"))
-    out_bundle = out_dir / paths.BUNDLE_NAME
+    out_bundle = stage / paths.BUNDLE_NAME
     out_bundle.write_text(bundle_file.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
 
     say("\n[2/4] Checking the reply and every claim against the script's numbers")
@@ -220,22 +243,27 @@ def main(argv: list[str] | None = None) -> int:
         "timeline": timeline,
         "privacy_self_test": self_test,
     }
-    run_file, evals_file = out_dir / paths.RUN_NAME, out_dir / paths.EVALS_NAME
+    run_file, evals_file = stage / paths.RUN_NAME, stage / paths.EVALS_NAME
     write_json(run_file, run)
     write_json(evals_file, scorecard)
     g = scorecard["grader_counts"]
     c = scorecard["claims"]
     say(f"  graders passed: {g['passed']} of {g['total']}")
-    say(f"  claims verified: {c['k']} of {c['n']} (95% Wilson interval {c['wilson95'][0]:.2f} to {c['wilson95'][1]:.2f})")
+    say(f"  claims verified: {c['k']} of {c['n']} (95% Wilson interval {c['wilson95'][0]:.2f} to {c['wilson95'][1]:.2f};"
+        " the claims of one run are not independent tries, so read that interval loosely)")
     say(f"  verdict: {scorecard['verdict'].upper()}")
     for reason in scorecard["reasons"]:
         say(f"    - {reason}")
 
     say("\n[4/4] Rendering the dashboard with the skill's build_dashboard.py")
-    dashboard = out_dir / paths.DASHBOARD_NAME
-    ok, message = render(out_bundle, run_file, evals_file, dashboard)
+    ok, message = render(out_bundle, run_file, evals_file, stage / paths.DASHBOARD_NAME)
     if not ok:
-        return fail(1, f"build_dashboard.py failed: {message}")
+        return fail(1, f"build_dashboard.py failed: {message}. Nothing in {out_dir} was changed.")
+    try:
+        publish(stage, out_dir)
+    except OSError as exc:
+        return fail(1, f"The run finished but its files could not be copied to {out_dir}: {exc}. The finished files are in {stage}.")
+    dashboard = out_dir / paths.DASHBOARD_NAME
     say(f"  {dashboard}")
     say("\nOpen that file in any browser (double-click it). It needs no network.")
     if args.open:
