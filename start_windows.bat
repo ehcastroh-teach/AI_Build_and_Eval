@@ -94,14 +94,7 @@ if not exist ".venv" goto :stamp_done
 echo.
 echo Step 2 of 3: checking your setup.
 "%UV%" run python -m build_eval.check_setup
-if errorlevel 1 goto :fail_venv
-echo.
-echo ERROR: could not delete the old .venv folder. Close JupyterLab and any
-echo other window that uses this folder, delete the .venv folder yourself and
-echo run this file again.
-goto :fail
-
-:fail_check
+if errorlevel 1 goto :fail_check
 
 echo.
 echo Step 3 of 3: opening JupyterLab on orientation.ipynb. Leave this window open
@@ -134,6 +127,13 @@ echo.
 echo ERROR: uv sync failed. Read the message above. If it mentions a network
 echo error, check your internet connection. If it mentions a long path, move this
 echo folder to C:\build_eval. Then run this file again (it rebuilds .venv itself).
+goto :fail
+
+:fail_venv
+echo.
+echo ERROR: could not delete the old .venv folder. Close JupyterLab and any
+echo other window that uses this folder, delete the .venv folder yourself and
+echo run this file again.
 goto :fail
 
 :fail_check

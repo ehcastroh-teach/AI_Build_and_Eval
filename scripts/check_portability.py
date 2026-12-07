@@ -29,6 +29,11 @@ What it checks (the section names are printed in the report):
    `sh name.sh`. The `sh start_mac.command` fallback always works.
 9. Local paths: no home-directory path of the author's machine in any
    committed text file.
+10. Batch file labels: in every .bat file each `goto :name` must point at a
+    label `:name` that exists exactly once. cmd stops with "The system cannot
+    find the batch label specified" on a missing label, and silently uses the
+    first of two equal labels, so a bad splice breaks the launcher and nothing
+    short of running it on Windows would show it.
 8. Wheel coverage in uv.lock: every package that ships binary wheels must have
    a macOS x86_64 (or universal2) wheel, a macOS arm64 (or universal2) wheel,
    a win_amd64 wheel and a manylinux x86_64 wheel, for the course Python.
@@ -94,6 +99,9 @@ LOCAL_PATH = re.compile(
     + r"[A-Za-z]:\\+" + "Us" + r"ers\\+)"
 )
 
+BAT_LABEL = re.compile(r"^\s*:(?!:)([A-Za-z0-9_.\-]+)\s*$")
+BAT_GOTO = re.compile(r"\bgoto\s+:?([A-Za-z0-9_.\-]+)", re.IGNORECASE)
+
 SECTIONS = (
     "File names Windows can create",
     "Case-insensitive collisions",
@@ -104,6 +112,7 @@ SECTIONS = (
     "Executable bits",
     "Wheel coverage in uv.lock",
     "Local paths",
+    "Batch file labels",
 )
 
 
@@ -339,6 +348,41 @@ def find_local_paths(root: Path) -> list[str]:
     return problems
 
 
+# ---------------------------------------------------------------- batch file labels
+
+def find_bat_label_problems(rel: str, text: str) -> list[str]:
+    """Every `goto` target of one .bat file must be a label that exists exactly once (`goto :eof` is built in)."""
+    labels: dict[str, list[int]] = {}
+    gotos: list[tuple[int, str]] = []
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        label = BAT_LABEL.match(line)
+        if label:
+            labels.setdefault(label.group(1).lower(), []).append(lineno)
+            continue
+        if line.lstrip().lower().startswith("rem ") or line.lstrip().startswith("::"):
+            continue
+        for target in BAT_GOTO.findall(line):
+            gotos.append((lineno, target.lower()))
+    problems: list[str] = []
+    for name, lines in sorted(labels.items()):
+        if len(lines) > 1:
+            where = ", ".join(str(n) for n in lines)
+            problems.append(f"{rel}: label :{name} appears {len(lines)} times (lines {where}); cmd uses the first one")
+    for lineno, target in gotos:
+        if target != "eof" and target not in labels:
+            problems.append(f"{rel} line {lineno}: goto :{target} points at a label that does not exist")
+    return problems
+
+
+def find_bat_problems(root: Path, paths: list[str]) -> list[str]:
+    problems: list[str] = []
+    for rel in paths:
+        path = root / rel
+        if rel.endswith(".bat") and path.is_file() and not path.is_symlink():
+            problems.extend(find_bat_label_problems(rel, path.read_text(encoding="utf-8", errors="replace")))
+    return problems
+
+
 # ---------------------------------------------------------------- uv.lock wheels
 
 PLATFORMS = ("windows", "macos-x86_64", "macos-arm64", "linux")
@@ -531,6 +575,7 @@ def run_checks(root: Path, require_launchers: bool = True, prefix: str = REPO_NA
         SECTIONS[6]: {"problems": exec_problems, "notes": exec_notes},
         SECTIONS[7]: {"problems": wheel_problems, "notes": []},
         SECTIONS[8]: {"problems": find_local_paths(root), "notes": []},
+        SECTIONS[9]: {"problems": find_bat_problems(root, paths), "notes": []},
     }
 
 

@@ -217,6 +217,55 @@ def test_tree_local_path_found_and_source_cache_skipped() -> None:
         assert len(problems) == 1 and problems[0].startswith("report.md")
 
 
+# ---------------------------------------------------------------- batch file labels
+
+# The shape of the round 2 launcher: step 2 jumped to a label that did not exist, and :fail_check was defined twice.
+BROKEN_BAT = (
+    "@echo off\r\n"
+    '"%UV%" run python -m build_eval.check_setup\r\n'
+    "if errorlevel 1 goto :fail_venv\r\n"
+    "goto :done\r\n"
+    ":fail_check\r\n"
+    "echo step 3\r\n"
+    ":fail_check\r\n"
+    "echo check failed\r\n"
+    "goto :fail\r\n"
+    ":fail\r\n"
+    "exit /b 1\r\n"
+    ":done\r\n"
+    "exit /b 0\r\n"
+)
+
+
+def test_a_goto_to_a_missing_label_and_a_duplicate_label_are_found():
+    problems = cp.find_bat_label_problems("start_windows.bat", BROKEN_BAT)
+    assert any("goto :fail_venv" in p and "does not exist" in p for p in problems)
+    assert any(":fail_check appears 2 times" in p for p in problems)
+    assert len(problems) == 2
+
+
+def test_a_consistent_bat_file_passes_and_goto_eof_is_built_in():
+    good = "@echo off\ngoto :a\n:a\nif errorlevel 1 goto :b\ngoto :eof\n:b\nexit /b 1\nrem goto :nowhere\n:: goto :nowhere\n"
+    assert cp.find_bat_label_problems("x.bat", good) == []
+
+
+def test_labels_are_matched_without_regard_to_case_and_colons_in_text_are_not_labels():
+    assert cp.find_bat_label_problems("x.bat", "GOTO :Done\r\necho C:\\build_eval\r\n:done\r\n") == []
+
+
+def test_the_real_launcher_has_every_label_exactly_once():
+    root = Path(__file__).resolve().parent.parent
+    assert cp.find_bat_problems(root, ["start_windows.bat"]) == []
+
+
+def test_a_tree_with_the_broken_launcher_fails_the_gate():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "start_windows.bat").write_bytes(BROKEN_BAT.encode("utf-8"))
+        results = cp.run_checks(root, require_launchers=False)
+        assert len(results["Batch file labels"]["problems"]) == 2
+
+
 # ---------------------------------------------------------------- wheels
 
 WIN = "win_amd64"
