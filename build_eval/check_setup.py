@@ -18,6 +18,7 @@ import hashlib
 import importlib
 import json
 import os
+import re
 import sys
 from dataclasses import dataclass
 from importlib import metadata
@@ -30,6 +31,16 @@ from build_eval.llm.replay import check_file
 AMES_SHA256 = "e4da1dc91445cb6b798a7dcd6fdfe0a225659d10be7b298fd62513678fc0f5ab"
 AMES_ROWS = 2930
 LONG_PATH_LIMIT = 80
+# The launchers write the course folder they built the environment for into this file.
+STAMP_NAME = "course_folder.txt"
+# Where an entry-point script in .venv records the Python it runs: "#!/abs/path/python" or
+# an `exec "/abs/path/python"` line. A moved folder leaves the OLD path here.
+SCRIPT_PYTHON = re.compile(r"""["']?(/[^"'\n]*?/bin/python[0-9.]*)""")
+STALE_FIX = (
+    "Fix: close JupyterLab, delete the folder named .venv inside the course folder, then start the "
+    "launcher again (or run uv sync). Moving the course folder after setup leaves the old location "
+    "inside .venv, so always delete .venv after a move."
+)
 REQUIRED_PYTHON = (3, 12)
 PACKAGES = (
     ("pandas", "pandas"),
@@ -149,6 +160,41 @@ def check_recordings(root: Path) -> CheckResult:
     return _ok(f"recordings manifest present, {total:,} records are schema-valid")
 
 
+def venv_script_python(venv: Path) -> Path | None:
+    """The Python that .venv/bin/jupyter (POSIX) points at, or None if it cannot be told."""
+    script = venv / "bin" / "jupyter"
+    try:
+        with script.open("rb") as handle:
+            head = handle.read(512).decode("utf-8", errors="replace")
+    except OSError:
+        return None
+    if not head.startswith("#!"):
+        return None
+    match = SCRIPT_PYTHON.search(head)
+    return Path(match.group(1)) if match else None
+
+
+def check_environment_location(root: Path) -> CheckResult:
+    """Is the .venv built for THIS folder? A moved course folder keeps the old path inside .venv."""
+    venv = root / ".venv"
+    if not venv.is_dir():
+        return _ok("no .venv folder here (uv keeps the environment elsewhere or builds it on first run)")
+    stamp = venv / STAMP_NAME
+    try:
+        stamped = stamp.read_text(encoding="utf-8").strip() if stamp.is_file() else ""
+    except OSError:
+        stamped = ""
+    if stamped and os.path.normcase(os.path.realpath(stamped)) != os.path.normcase(os.path.realpath(root)):
+        return _fail(f"The .venv was built for another folder ({stamped}), not this one.", STALE_FIX)
+    target = venv_script_python(venv)
+    if target is not None:
+        here = os.path.normcase(os.path.realpath(venv))
+        there = os.path.normcase(os.path.realpath(target.parent.parent))
+        if there != here:
+            return _fail(f"The .venv points at another folder ({target.parent.parent}), not this one.", STALE_FIX)
+    return _ok("the .venv belongs to this folder")
+
+
 def check_cache(root: Path) -> CheckResult:
     cache = root / "cache"
     probe = cache / ".write_test"
@@ -171,7 +217,7 @@ def check_path_length(root: Path, windows: bool | None = None) -> CheckResult:
         return _ok(f"folder path is {length} characters (limit {LONG_PATH_LIMIT})")
     message = f"The folder path is {length} characters long, and over {LONG_PATH_LIMIT} can break installs on Windows."
     if on_windows:
-        return _warn(message, "Fix: move the course folder to a short path, for example a folder named build_eval directly on your C drive, and start again from there.")
+        return _warn(message, "Fix: move the course folder to a short path, for example a folder named build_eval directly on your C drive, delete the .venv folder inside it, and start the launcher again from there.")
     return _warn(message, "Fix: harmless here, but Windows users should extract the course to a short path, for example a folder named build_eval directly on the C drive.")
 
 
@@ -217,6 +263,7 @@ def run_checks(root: Path, settings: Settings, ping: bool = False) -> list[Check
         results.append(check_genai())
     results.append(check_ames(root))
     results.append(check_recordings(root))
+    results.append(check_environment_location(root))
     results.append(check_cache(root))
     results.append(check_path_length(root))
     results.append(check_mode(settings))

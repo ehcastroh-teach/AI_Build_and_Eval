@@ -29,7 +29,7 @@
             fi
 
             echo "AI_Build_and_Eval dev shell ready (uv-managed, project-local)."
-            echo "Open the course with: uv run jupyter lab orientation.ipynb"
+            echo "Open the course with: uv run python -m jupyterlab orientation.ipynb"
           '';
         };
       });

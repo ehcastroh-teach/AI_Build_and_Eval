@@ -176,3 +176,47 @@ def test_real_repo_run_never_crashes(capsys):
     """Whatever state the repo is in, the smoke test prints lines and returns 0 or 1."""
     assert cs.main([]) in (0, 1)
     assert "Python" in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------- a moved folder leaves a stale .venv
+
+def _fake_venv(root, python_path, stamp=None, exec_style=False):
+    scripts = root / ".venv" / "bin"
+    scripts.mkdir(parents=True)
+    if exec_style:
+        head = f"#!/bin/sh\n'''exec' \"{python_path}\" \"$0\" \"$@\"\n' '''\n"
+    else:
+        head = f"#!{python_path}\n"
+    (scripts / "jupyter").write_text(head + "# -*- coding: utf-8 -*-\n", encoding="utf-8")
+    if stamp is not None:
+        (root / ".venv" / cs.STAMP_NAME).write_text(str(stamp) + "\n", encoding="utf-8")
+
+
+def test_venv_check_passes_when_there_is_no_venv(tmp_path):
+    assert cs.check_environment_location(tmp_path).status == "ok"
+
+
+def test_venv_check_passes_for_a_venv_built_here(tmp_path):
+    _fake_venv(tmp_path, tmp_path / ".venv" / "bin" / "python", stamp=tmp_path)
+    assert cs.check_environment_location(tmp_path).status == "ok"
+
+
+@pytest.mark.parametrize("exec_style", [False, True])
+def test_venv_check_fails_when_the_folder_was_moved(tmp_path, exec_style):
+    old = tmp_path.parent / "old_location"
+    _fake_venv(tmp_path, old / ".venv" / "bin" / "python", exec_style=exec_style)
+    result = cs.check_environment_location(tmp_path)
+    assert result.status == "fail"
+    assert "delete the folder named .venv" in result.fix
+
+
+def test_venv_check_fails_on_a_stamp_for_another_folder(tmp_path):
+    _fake_venv(tmp_path, tmp_path / ".venv" / "bin" / "python", stamp=tmp_path.parent / "elsewhere")
+    result = cs.check_environment_location(tmp_path)
+    assert result.status == "fail"
+    assert "delete the folder named .venv" in result.fix
+
+
+def test_move_advice_always_says_to_delete_the_venv(tmp_path):
+    result = cs.check_path_length(tmp_path / ("a" * 100), windows=True)
+    assert result.status == "warn" and ".venv" in result.fix
