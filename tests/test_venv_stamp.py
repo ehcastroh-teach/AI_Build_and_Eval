@@ -20,7 +20,7 @@ vs = importlib.util.module_from_spec(spec)
 sys.modules["venv_stamp"] = vs
 spec.loader.exec_module(vs)
 
-CP850_STAMP = "D:\\cours\\Jos\u00e9\\course".encode("cp850")
+CP850_STAMP = "\\cours\\Jos\u00e9\\course".encode("cp850")
 
 
 def make_folder(base: Path, name: str) -> Path:

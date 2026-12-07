@@ -224,7 +224,7 @@ def test_move_advice_always_says_to_delete_the_venv(tmp_path):
 
 # ---------------------------------------------------------------- an accented folder name and a stamp that is not UTF-8
 
-CP850_STAMP = "D:\\cours\\Jos\u00e9\\course".encode("cp850")  # what cmd's echo stores for an accented path
+CP850_STAMP = "\\cours\\Jos\u00e9\\course".encode("cp850")  # what cmd's echo stores for an accented path
 
 
 def test_a_stamp_that_is_not_utf8_does_not_crash_check_setup(tmp_path):
