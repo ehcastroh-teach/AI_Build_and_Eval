@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from pase.evals import labels as lb
+from build_eval.evals import labels as lb
 
 
 def _frame(label_values, note="", criterion=lb.HONEST_CAVEAT):

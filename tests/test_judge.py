@@ -2,8 +2,8 @@
 
 import pytest
 
-from pase.evals import judge as j
-from pase.llm import ScriptedClient
+from build_eval.evals import judge as j
+from build_eval.llm import ScriptedClient
 
 
 def test_prompt_puts_rubric_first_and_wraps_the_reply_as_data():

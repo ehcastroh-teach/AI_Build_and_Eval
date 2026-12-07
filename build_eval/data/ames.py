@@ -17,7 +17,7 @@ import statistics
 from functools import lru_cache
 from pathlib import Path
 
-from pase.config import path
+from build_eval.config import path
 
 AMES_SHA256 = "e4da1dc91445cb6b798a7dcd6fdfe0a225659d10be7b298fd62513678fc0f5ab"
 N_ROWS = 2930

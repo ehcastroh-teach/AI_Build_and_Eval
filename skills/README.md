@@ -40,18 +40,18 @@ Notebook 05 builds a small loader that does exactly this in plain Python.
 
 The public Agent Skills specification writes names with hyphens (`ames-market-snapshot`). This course names every
 file and folder in lowercase with underscores, so the folder here is `ames_market_snapshot` and so is the `name`.
-`pase.skills.lint` accepts both spellings by default. Run it with `--hyphens-only` to see what a strict check says:
+`build_eval.skills.lint` accepts both spellings by default. Run it with `--hyphens-only` to see what a strict check says:
 
 ```
-uv run python -m pase.skills.lint skills/ames_market_snapshot
-uv run python -m pase.skills.lint --hyphens-only skills/ames_market_snapshot
+uv run python -m build_eval.skills.lint skills/ames_market_snapshot
+uv run python -m build_eval.skills.lint --hyphens-only skills/ames_market_snapshot
 ```
 
 If you publish a skill for other tools, rename the folder and the `name` field to use hyphens.
 
 ## The linter checks shape, not usefulness
 
-`pase/skills/lint.py` checks 11 rules (L01 to L11): the file is there, the header parses, the name matches the
+`build_eval/skills/lint.py` checks 11 rules (L01 to L11): the file is there, the header parses, the name matches the
 folder, the description starts with "Use when" and stays short, no XML-style tags, and every file the body mentions
 exists. Passing means the folder is well formed. It does not mean the assistant will ever pick the skill. That is a
 separate test, covered in notebook 05 with 16 queries that should and should not trigger it

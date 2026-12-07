@@ -2,7 +2,7 @@
 
 import pytest
 
-from pase.evals import graders as g
+from build_eval.evals import graders as g
 
 
 def test_dollar_figures_parse_forms():

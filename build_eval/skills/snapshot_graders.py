@@ -6,7 +6,7 @@ course's tool-call records instead of Claude Code's trace.
 Each check takes the reply text (or the tool calls) and returns (passed, evidence). `grade_snapshot` runs every
 assertion of one task and returns one row per assertion.
 
-WHY these are separate from pase/evals/graders.py: that file holds general checks any reply can use. These
+WHY these are separate from build_eval/evals/graders.py: that file holds general checks any reply can use. These
 know about the snapshot: the difference between all sales and arm's-length (Normal) sales, and that the file
 ends in July 2010 so 2010 is a partial year.
 """

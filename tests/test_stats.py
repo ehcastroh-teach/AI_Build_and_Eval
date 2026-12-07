@@ -8,7 +8,7 @@ import pytest
 from sklearn.metrics import cohen_kappa_score
 from statsmodels.stats.proportion import proportion_confint
 
-from pase.evals import stats
+from build_eval.evals import stats
 
 
 @pytest.mark.parametrize("k,n", [(6, 6), (0, 6), (4, 6), (3, 10), (1, 6), (50, 100)])

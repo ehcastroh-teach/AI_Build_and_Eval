@@ -25,7 +25,7 @@ underscores (ames_market_snapshot), so by default L03 accepts hyphens and unders
 `hyphens_only=True` to hold a folder to the spec's rule.
 
 Usage:
-    uv run python -m pase.skills.lint skills/ames_market_snapshot
+    uv run python -m build_eval.skills.lint skills/ames_market_snapshot
 """
 from __future__ import annotations
 
@@ -146,7 +146,7 @@ def main(argv: list[str]) -> int:
     flags = [a for a in argv if a.startswith("--")]
     folders = [a for a in argv if not a.startswith("--")]
     if not folders:
-        print("Usage: python -m pase.skills.lint [--hyphens-only] <skill-folder> [<skill-folder> ...]", file=sys.stderr)
+        print("Usage: python -m build_eval.skills.lint [--hyphens-only] <skill-folder> [<skill-folder> ...]", file=sys.stderr)
         return 2
     bad = 0
     for arg in folders:

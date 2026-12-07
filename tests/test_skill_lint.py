@@ -8,10 +8,10 @@ from pathlib import Path
 
 import pytest
 
-from pase.config import path
-from pase.data.tasks import get_task, load_tasks, load_triggers
-from pase.skills.lint import RULES, lint, main, parse_frontmatter
-from pase.skills.snapshot_graders import CHECKS, grade_snapshot, run_passes
+from build_eval.config import path
+from build_eval.data.tasks import get_task, load_tasks, load_triggers
+from build_eval.skills.lint import RULES, lint, main, parse_frontmatter
+from build_eval.skills.snapshot_graders import CHECKS, grade_snapshot, run_passes
 
 SKILL = path("skills", "ames_market_snapshot")
 AMES = path("data", "ames.csv")
@@ -113,7 +113,7 @@ def test_main_exit_codes(tmp_path, capsys):
 
 
 def test_the_linter_runs_as_a_module():
-    result = subprocess.run([sys.executable, "-m", "pase.skills.lint", str(SKILL)], capture_output=True, text=True,
+    result = subprocess.run([sys.executable, "-m", "build_eval.skills.lint", str(SKILL)], capture_output=True, text=True,
                             encoding="utf-8", cwd=path())
     assert result.returncode == 0 and json.loads(result.stdout)["ok"] is True
 

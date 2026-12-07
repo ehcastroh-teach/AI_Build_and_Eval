@@ -23,8 +23,8 @@ import json
 from pathlib import Path
 from typing import Callable
 
-from pase.config import path as repo_path
-from pase.llm.types import FunctionCall, ModelTurn, Usage
+from build_eval.config import path as repo_path
+from build_eval.llm.types import FunctionCall, ModelTurn, Usage
 
 SCHEMA_VERSION = 1
 

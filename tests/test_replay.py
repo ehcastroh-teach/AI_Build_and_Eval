@@ -4,11 +4,11 @@ import json
 
 import pytest
 
-from pase.llm import (
+from build_eval.llm import (
     MISMATCH_MESSAGE, FunctionCall, ModelTurn, NoRecording, RecordingMismatch, ReplayClient,
     ScriptedClient, Usage, make_record, request_hash, turn_from_record,
 )
-from pase.llm.replay import check_file, recording_file, validate_record
+from build_eval.llm.replay import check_file, recording_file, validate_record
 
 HISTORY = [{"role": "user", "text": "What is the median price?"}]
 EXPERIMENT = "demo/exp"

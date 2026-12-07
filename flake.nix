@@ -1,5 +1,5 @@
 {
-  description = "AI_Prompts_Agents_Skills_Evals - interpreter and uv only; every Python library lives in pyproject.toml and uv.lock";
+  description = "AI_Build_and_Eval - interpreter and uv only; every Python library lives in pyproject.toml and uv.lock";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
@@ -28,7 +28,7 @@
               uv sync --frozen
             fi
 
-            echo "AI_Prompts_Agents_Skills_Evals dev shell ready (uv-managed, project-local)."
+            echo "AI_Build_and_Eval dev shell ready (uv-managed, project-local)."
             echo "Open the course with: uv run jupyter lab orientation.ipynb"
           '';
         };

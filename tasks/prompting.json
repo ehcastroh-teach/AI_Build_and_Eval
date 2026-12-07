@@ -1,7 +1,7 @@
 {
   "suite": "reggie_prompting",
   "label": "Seven code-gradable questions for Reggie, a fictional assistant at GodZillow. Facts in 'expected' are computed from data/ames.csv (real, De Cock 2011).",
-  "note": "Each task's graders are named functions in pase/evals/graders.py (the GRADERS registry). tests/test_data.py recomputes every number here from the data.",
+  "note": "Each task's graders are named functions in build_eval/evals/graders.py (the GRADERS registry). tests/test_data.py recomputes every number here from the data.",
   "tasks": [
     {
       "id": "t1",

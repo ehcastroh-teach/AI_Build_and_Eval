@@ -6,11 +6,11 @@ import statistics
 
 import pytest
 
-from pase.config import path
-from pase.data import ames
-from pase.data.tasks import get_task, load_desk_rules, load_task_file, load_tasks, load_triggers
-from pase.data.wine import load_corkscrew, load_greenhouse
-from pase.evals.graders import GRADERS, grade_text
+from build_eval.config import path
+from build_eval.data import ames
+from build_eval.data.tasks import get_task, load_desk_rules, load_task_file, load_tasks, load_triggers
+from build_eval.data.wine import load_corkscrew, load_greenhouse
+from build_eval.evals.graders import GRADERS, grade_text
 
 PROMPTING = {t["id"]: t for t in load_tasks("prompting")}
 

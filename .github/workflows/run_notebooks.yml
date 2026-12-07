@@ -51,7 +51,7 @@ jobs:
         run: uv sync --frozen
 
       - name: Check the setup
-        run: uv run python -m pase.check_setup
+        run: uv run python -m build_eval.check_setup
 
       - name: Run the tests
         run: uv run pytest -q
@@ -90,7 +90,7 @@ jobs:
           import zipfile
           from pathlib import Path
 
-          name = "AI_Prompts_Agents_Skills_Evals"
+          name = "AI_Build_and_Eval"
           top = f"{name}-main"
           work = Path(os.environ["WORK_DIR"])
           zip_path = work / "course.zip"
@@ -115,7 +115,7 @@ jobs:
 
       - name: Check the setup in the copy
         working-directory: ${{ env.ZIP_ROOT }}
-        run: uv run python -m pase.check_setup
+        run: uv run python -m build_eval.check_setup
 
       - name: Run every notebook offline in the copy
         working-directory: ${{ env.ZIP_ROOT }}

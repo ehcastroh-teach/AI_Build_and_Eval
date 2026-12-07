@@ -17,10 +17,10 @@ import time
 from pathlib import Path
 from typing import Callable
 
-from pase.config import Settings, load_settings, path as repo_path
-from pase.llm.keys import get_api_key
-from pase.llm.replay import request_hash
-from pase.llm.types import LLMCallError, ModelTurn
+from build_eval.config import Settings, load_settings, path as repo_path
+from build_eval.llm.keys import get_api_key
+from build_eval.llm.replay import request_hash
+from build_eval.llm.types import LLMCallError, ModelTurn
 
 SMALL_N_LIVE_TRIALS = 3  # trials to run live (recordings use more)
 
@@ -64,7 +64,7 @@ def backoff_seconds(attempt: int, rng: random.Random, base: float = 2.0, cap: fl
 
 
 class LiveClient:
-    """Calls the model through pase.llm.adapter. Needs a key; never prints it."""
+    """Calls the model through build_eval.llm.adapter. Needs a key; never prints it."""
 
     def __init__(
         self,
@@ -88,7 +88,7 @@ class LiveClient:
                     "Live mode needs an API key and none was found. "
                     "Fix: set GEMINI_API_KEY (see the Live mode section of README.md), or set live = false."
                 )
-            from pase.llm import adapter  # lazy: this is what pulls in the SDK later
+            from build_eval.llm import adapter  # lazy: this is what pulls in the SDK later
 
             self._backend = adapter.call_model
 

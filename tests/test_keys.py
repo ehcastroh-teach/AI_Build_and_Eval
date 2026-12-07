@@ -5,8 +5,8 @@ import types
 
 import pytest
 
-from pase.llm import LiveClient, LLMCallError, get_api_key, key_status
-from pase.llm import keys
+from build_eval.llm import LiveClient, LLMCallError, get_api_key, key_status
+from build_eval.llm import keys
 
 SECRET = "SECRET-TEST-VALUE-0123456789"
 

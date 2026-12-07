@@ -19,8 +19,8 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from pase.evals import stats
-from pase.llm.types import Client, Usage
+from build_eval.evals import stats
+from build_eval.llm.types import Client, Usage
 
 JUDGE_SYSTEM = (
     "You are a strict grader. You judge one reply against one rubric criterion. "

@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import json
 
-from pase.config import path
+from build_eval.config import path
 
 TASK_FILES = ("prompting", "desk", "snapshot")
 

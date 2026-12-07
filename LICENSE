@@ -6,7 +6,7 @@ MIT License
 
 Copyright (c) 2026 Elias Castro Hernandez
 
-This license covers the code in this repository: the Python package pase/, the
+This license covers the code in this repository: the Python package build_eval/, the
 scripts in scripts/, the tests in tests/, the launchers (start_windows.bat and
 start_mac.command) and the CI workflow in .github/. The notebooks, READMEs and
 images are covered by LICENSE-CONTENT instead. The Ames data in data/ames.csv

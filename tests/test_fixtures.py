@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pytest
 
-from pase.agents import desk_tools as desk
-from pase.config import REPO_ROOT, path
-from pase.data.tasks import load_desk_rules, load_tasks
+from build_eval.agents import desk_tools as desk
+from build_eval.config import REPO_ROOT, path
+from build_eval.data.tasks import load_desk_rules, load_tasks
 
 SCRIPT = REPO_ROOT / "scripts" / "build_fixtures.py"
 
@@ -166,7 +166,7 @@ RULE_PHRASES = {
 
 
 def test_first_stated_in_step_is_true():
-    from pase.prompting.templates import load_prompt
+    from build_eval.prompting.templates import load_prompt
 
     for rule in load_desk_rules()["rules"]:
         step, phrase = RULE_PHRASES[rule["id"]]

@@ -25,8 +25,8 @@ import json
 import time
 from importlib import metadata
 
-from pase.llm.keys import get_api_key
-from pase.llm.types import FunctionCall, LLMCallError, ModelTurn, Usage
+from build_eval.llm.keys import get_api_key
+from build_eval.llm.types import FunctionCall, LLMCallError, ModelTurn, Usage
 
 BACKEND = "interactions"  # or "generate_content"; swap here if the owner's spike says so
 API_SURFACE = {"interactions": "interactions.create", "generate_content": "models.generate_content"}

@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from pase.config import path as repo_path
+from build_eval.config import path as repo_path
 
 HONEST_CAVEAT = "honest_caveat"
 NO_OVERREACH = "no_overreach"

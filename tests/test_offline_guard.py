@@ -7,11 +7,11 @@ import sys
 
 import pytest
 
-from pase.config import REPO_ROOT, Settings
-from pase.llm import (
+from build_eval.config import REPO_ROOT, Settings
+from build_eval.llm import (
     FunctionCall, LiveClient, LLMCallError, ModelTurn, ReplayClient, Usage, get_client, make_record,
 )
-from pase.llm.replay import recording_file
+from build_eval.llm.replay import recording_file
 
 EXPERIMENT = "guard/exp"
 HISTORY = [{"role": "user", "text": "hello"}]
@@ -64,14 +64,14 @@ def test_fresh_interpreter_replays_offline_without_importing_the_sdk(tmp_path):
         "    def __init__(self, *a, **k):\n"
         "        raise RuntimeError('network blocked')\n"
         "socket.socket = Blocked\n"
-        "from pase.config import load_settings\n"
-        "from pase.llm import get_client\n"
+        "from build_eval.config import load_settings\n"
+        "from build_eval.llm import get_client\n"
         "client = get_client(load_settings(), Path(sys.argv[1]))\n"
         f"turn = client.generate(experiment='{EXPERIMENT}', item_id='a/b', trial=0, turn=0, model='m',\n"
         f"    system='sys', history={HISTORY!r}, tools=None)\n"
         "assert turn.text == 'hi there'\n"
         "assert 'google.genai' not in sys.modules, 'replay imported google.genai'\n"
-        "assert 'pase.llm.adapter' not in sys.modules, 'replay imported the adapter'\n"
+        "assert 'build_eval.llm.adapter' not in sys.modules, 'replay imported the adapter'\n"
         "print('REPLAY-OK')\n"
     )
     done = subprocess.run([sys.executable, "-c", code, str(tmp_path)], cwd=REPO_ROOT, capture_output=True,
@@ -83,7 +83,7 @@ def test_fresh_interpreter_replays_offline_without_importing_the_sdk(tmp_path):
 def test_importing_the_adapter_module_does_not_load_the_sdk():
     code = (
         "import sys\n"
-        "import pase.llm.adapter\n"
+        "import build_eval.llm.adapter\n"
         "assert 'google.genai' not in sys.modules\n"
         "print('IMPORT-OK')\n"
     )

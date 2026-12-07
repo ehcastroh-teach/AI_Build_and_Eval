@@ -2,7 +2,7 @@
 name: ames_market_snapshot
 description: Use when asked for a neighborhood snapshot, sales volume by year, sale-condition breakdown or year-over-year comparison from the GodZillow Ames 2006-2010 sales file, computed by script.
 ---
-<!-- Ported from CSUMB-skill: skill/skills/S4/ames-market-snapshot/SKILL.md. The Agent Skills spec writes names with hyphens (ames-market-snapshot); this course uses underscores to match its file naming rule. pase.skills.lint accepts both and can be told to demand hyphens. -->
+<!-- Ported from CSUMB-skill: skill/skills/S4/ames-market-snapshot/SKILL.md. The Agent Skills spec writes names with hyphens (ames-market-snapshot); this course uses underscores to match its file naming rule. build_eval.skills.lint accepts both and can be told to demand hyphens. -->
 
 # Ames market snapshot
 

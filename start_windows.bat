@@ -8,7 +8,7 @@ rem      Python environment on Windows).
 rem   3. Finds uv (the tool that installs Python and the packages). If uv is
 rem      missing it asks you Y or N and then runs the OFFICIAL uv installer.
 rem   4. uv sync --frozen            installs the exact packages in uv.lock.
-rem   5. python -m pase.check_setup  checks that everything works.
+rem   5. python -m build_eval.check_setup  checks that everything works.
 rem   6. jupyter lab orientation.ipynb  opens the first notebook.
 rem No key and no account are needed. The course runs offline from recordings.
 rem
@@ -34,7 +34,7 @@ goto :find_uv
 echo.
 echo WARNING: this folder path is more than 80 characters long.
 echo A long path can cause strange errors on Windows. If setup fails, move this
-echo folder to C:\pase and run this file again from there.
+echo folder to C:\build_eval and run this file again from there.
 
 :find_uv
 set "UV="
@@ -71,7 +71,7 @@ if errorlevel 1 goto :fail_sync
 
 echo.
 echo Step 2 of 3: checking your setup.
-"%UV%" run python -m pase.check_setup
+"%UV%" run python -m build_eval.check_setup
 if errorlevel 1 goto :fail_check
 
 echo.
@@ -84,7 +84,7 @@ goto :done
 :fail_folder
 echo.
 echo ERROR: could not open the folder this file is in. Move the course folder to
-echo C:\pase and try again.
+echo C:\build_eval and try again.
 goto :fail
 
 :declined
@@ -104,7 +104,7 @@ goto :fail
 echo.
 echo ERROR: uv sync failed. Read the message above. If it mentions a network
 echo error, check your internet connection. If it mentions a long path, move this
-echo folder to C:\pase. Then run this file again.
+echo folder to C:\build_eval. Then run this file again.
 goto :fail
 
 :fail_check

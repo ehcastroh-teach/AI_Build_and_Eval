@@ -1,8 +1,8 @@
 """The prompt renderer and the prompt files it reads."""
 import pytest
 
-from pase.config import path
-from pase.prompting.templates import VERSIONS, load_prompt, prompt_path, render, render_text
+from build_eval.config import path
+from build_eval.prompting.templates import VERSIONS, load_prompt, prompt_path, render, render_text
 
 
 def test_comments_are_dropped_with_their_line_break():

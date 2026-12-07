@@ -2,7 +2,7 @@
 
 import pytest
 
-from pase.evals import report as r
+from build_eval.evals import report as r
 
 
 def test_rate_text_shows_counts_and_wilson_interval():

@@ -5,10 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from pase import check_setup as cs
-from pase.config import Settings
-from pase.llm import ModelTurn, make_record
-from pase.llm.replay import recording_file
+from build_eval import check_setup as cs
+from build_eval.config import Settings
+from build_eval.llm import ModelTurn, make_record
+from build_eval.llm.replay import recording_file
 
 SECRET = "SECRET-TEST-VALUE-0123456789"
 REPLAY = Settings(False, "model-a", "model-b", {}, 4, 60, 5)

@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from pase import config
-from pase.config import REPO_ROOT, Settings, banner, load_settings, manifest_status, path
+from build_eval import config
+from build_eval.config import REPO_ROOT, Settings, banner, load_settings, manifest_status, path
 
 
 def test_repo_root_holds_settings_file():

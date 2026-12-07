@@ -4,7 +4,7 @@ WHY: most "it does not work" reports on day one are an environment problem (wron
 a half-copied folder, a folder path that is too long on Windows). This prints one plain line
 per check, and for every problem one sentence plus the exact fix.
 
-Usage:  uv run python -m pase.check_setup [--ping]
+Usage:  uv run python -m build_eval.check_setup [--ping]
         --ping makes ONE real model call, and only if live = true and a key exists.
 Exit code: 0 when every hard check passed (warnings are fine), 1 otherwise.
 All output is plain ASCII so it prints correctly in any Windows console.
@@ -23,9 +23,9 @@ from dataclasses import dataclass
 from importlib import metadata
 from pathlib import Path
 
-from pase.config import REPO_ROOT, MANIFEST_RELATIVE, Settings, load_settings
-from pase.llm.keys import key_status
-from pase.llm.replay import check_file
+from build_eval.config import REPO_ROOT, MANIFEST_RELATIVE, Settings, load_settings
+from build_eval.llm.keys import key_status
+from build_eval.llm.replay import check_file
 
 AMES_SHA256 = "e4da1dc91445cb6b798a7dcd6fdfe0a225659d10be7b298fd62513678fc0f5ab"
 AMES_ROWS = 2930
@@ -171,8 +171,8 @@ def check_path_length(root: Path, windows: bool | None = None) -> CheckResult:
         return _ok(f"folder path is {length} characters (limit {LONG_PATH_LIMIT})")
     message = f"The folder path is {length} characters long, and over {LONG_PATH_LIMIT} can break installs on Windows."
     if on_windows:
-        return _warn(message, "Fix: move the course folder to a short path, for example a folder named pase directly on your C drive, and start again from there.")
-    return _warn(message, "Fix: harmless here, but Windows users should extract the course to a short path, for example a folder named pase directly on the C drive.")
+        return _warn(message, "Fix: move the course folder to a short path, for example a folder named build_eval directly on your C drive, and start again from there.")
+    return _warn(message, "Fix: harmless here, but Windows users should extract the course to a short path, for example a folder named build_eval directly on the C drive.")
 
 
 def check_mode(settings: Settings) -> CheckResult:
@@ -197,8 +197,8 @@ def check_key(settings: Settings) -> tuple[CheckResult, bool]:
 
 def run_ping(settings: Settings) -> CheckResult:
     """ONE real model call. Only runs on request, in live mode, with a key."""
-    from pase.llm import adapter  # lazy: pulls in the SDK only here
-    from pase.llm.types import LLMCallError
+    from build_eval.llm import adapter  # lazy: pulls in the SDK only here
+    from build_eval.llm.types import LLMCallError
 
     try:
         turn = adapter.call_model(
@@ -241,7 +241,7 @@ def format_result(result: CheckResult) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="python -m pase.check_setup", description="Check that this computer is ready for the course.")
+    parser = argparse.ArgumentParser(prog="python -m build_eval.check_setup", description="Check that this computer is ready for the course.")
     parser.add_argument("--ping", action="store_true", help="make one real model call (live mode with a key only)")
     args = parser.parse_args(argv)
     settings = load_settings()

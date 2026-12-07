@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from pase.llm import adapter
+from build_eval.llm import adapter
 
 
 def test_history_to_steps_covers_every_role():

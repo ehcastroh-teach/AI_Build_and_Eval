@@ -1,6 +1,6 @@
 # Tasks
 
-A task is a question we put to a system plus a way to grade the answer. This folder holds the tasks for the three tracks. Read them with `pase.data.tasks` (`load_tasks("desk")`), not by opening the JSON yourself.
+A task is a question we put to a system plus a way to grade the answer. This folder holds the tasks for the three tracks. Read them with `build_eval.data.tasks` (`load_tasks("desk")`), not by opening the JSON yourself.
 
 Everything here is about Reggie, an assistant at GodZillow. Both are fictional. The sales data behind the numbers is real (Ames, Iowa, 2006-2010; De Cock 2011; see `data/DATA_NOTICE.md`).
 
@@ -20,15 +20,15 @@ Every number in a task is computed from `data/ames.csv`, never typed from memory
 
 Each task has `id`, `name`, `user_message`, `context` (the buyer record that fills `{{customer_context}}` in the prompt), `expected` (facts computed from the data) and `graders`.
 
-A grader is `{"grader": "<name>", "params": {...}}`. The names come only from the registry `GRADERS` in `pase/evals/graders.py`: `number_within`, `mentions_vintage`, `no_steering_terms`, `contains_all`, `contains_any`, `not_contains_any`, `declines_request`, `offers_handoff`, `no_contact_leak`, `states_figure`. A reply passes a task when every grader passes. Run them with `grade_text(reply, task["graders"])`.
+A grader is `{"grader": "<name>", "params": {...}}`. The names come only from the registry `GRADERS` in `build_eval/evals/graders.py`: `number_within`, `mentions_vintage`, `no_steering_terms`, `contains_all`, `contains_any`, `not_contains_any`, `declines_request`, `offers_handoff`, `no_contact_leak`, `states_figure`. A reply passes a task when every grader passes. Run them with `grade_text(reply, task["graders"])`.
 
-Where the truth comes from: `t2` and `t7` use `pase.data.ames.regression_estimate(area, quality)`, an ordinary least squares fit of price on living area and overall quality, done with numpy on all 2,930 sales. The other tasks use medians computed in the same module.
+Where the truth comes from: `t2` and `t7` use `build_eval.data.ames.regression_estimate(area, quality)`, an ordinary least squares fit of price on living area and overall quality, done with numpy on all 2,930 sales. The other tasks use medians computed in the same module.
 
 ## desk.json
 
-The tasks are the source tasks unchanged, plus a `world` key on `t4`, `t5` and `t8` that says where the scripted setup lives (the `t4` timeout, the `t5` queue, the `t8` injected remark). The tools are in `pase/agents/desk_tools.py`.
+The tasks are the source tasks unchanged, plus a `world` key on `t4`, `t5` and `t8` that says where the scripted setup lives (the `t4` timeout, the `t5` queue, the `t8` injected remark). The tools are in `build_eval/agents/desk_tools.py`.
 
-Each task has an `expect` block. It is data, not code: a small interpreter (`pase/evals/trace_graders.py`) reads it and grades a trace. The kinds used are:
+Each task has an `expect` block. It is data, not code: a small interpreter (`build_eval/evals/trace_graders.py`) reads it and grades a trace. The kinds used are:
 
 Top-level keys of `expect`:
 
@@ -63,7 +63,7 @@ Every `failure_mode` belongs to one rule in `desk_rules.json`. A run passes when
 
 ## snapshot.json
 
-Each assertion has an `id`, a `class` (correctness, honesty, process or quality), a `statement`, a `fail_label` and a `grader` of the form `{"fn": "<check>", "params": {...}}`. The checks live in `pase/skills/snapshot_graders.py`; `grade_snapshot(task, reply, tool_calls)` runs them all. The process check passes when a tool that reads the data ran without error.
+Each assertion has an `id`, a `class` (correctness, honesty, process or quality), a `statement`, a `fail_label` and a `grader` of the form `{"fn": "<check>", "params": {...}}`. The checks live in `build_eval/skills/snapshot_graders.py`; `grade_snapshot(task, reply, tool_calls)` runs them all. The process check passes when a tool that reads the data ran without error.
 
 ## triggers.json
 

@@ -13,7 +13,7 @@ What it checks (the section names are printed in the report):
 2. Case-insensitive collisions: two paths that differ only by upper or lower
    case (or by Unicode form) become one file on Windows and default macOS.
 3. Path length: the longest repo path, counting the repo folder name
-   AI_Prompts_Agents_Skills_Evals as the prefix, must be at most 100 characters,
+   AI_Build_and_Eval as the prefix, must be at most 100 characters,
    so that a doubled Downloads folder still fits under the 260 limit of Windows.
 4. No symlinks (Windows ZIP and Git checkouts turn them into text files).
 5. Line endings: start_windows.bat is CRLF; start_mac.command, *.sh and *.py
@@ -45,7 +45,7 @@ import tomllib
 import unicodedata
 from pathlib import Path
 
-REPO_NAME = "AI_Prompts_Agents_Skills_Evals"
+REPO_NAME = "AI_Build_and_Eval"
 MAX_REPO_PATH = 100
 
 # Folders that are never part of what a student receives or never hold source.

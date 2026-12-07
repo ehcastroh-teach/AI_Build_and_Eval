@@ -25,7 +25,7 @@ import json
 import re
 from pathlib import Path
 
-from pase.config import path as repo_path
+from build_eval.config import path as repo_path
 
 VERSIONS = ("v0", "v1", "v2", "v3", "v4", "v5")
 

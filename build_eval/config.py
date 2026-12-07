@@ -23,7 +23,7 @@ def _find_repo_root() -> Path:
         if (folder / SETTINGS_RELATIVE).is_file():
             return folder
     raise FileNotFoundError(
-        "Could not find config/settings.toml above the pase folder. "
+        "Could not find config/settings.toml above the build_eval folder. "
         "Fix: run Python from inside the course folder you downloaded."
     )
 

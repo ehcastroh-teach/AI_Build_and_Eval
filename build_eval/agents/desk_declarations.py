@@ -14,7 +14,7 @@ tools described three ways, to let you see how much the words matter:
   step 6  the same declarations as step 5 (step 6 changes the loop and the prompt, not the tools).
 
 The format is the course's plain-dict format: {"name", "description", "parameters"} where parameters is a
-JSON Schema object. pase/llm/adapter.py turns it into whatever the Gemini SDK wants.
+JSON Schema object. build_eval/llm/adapter.py turns it into whatever the Gemini SDK wants.
 
 The steps are the rungs of the desk ladder (see prompts/desk/stepN.txt). Other rungs are not offered here.
 """

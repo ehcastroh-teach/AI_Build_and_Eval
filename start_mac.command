@@ -8,7 +8,7 @@
 #   3. Finds uv (the tool that installs Python and the packages). If uv is
 #      missing it asks you Y or N and then runs the OFFICIAL uv installer.
 #   4. uv sync --frozen        installs the exact packages in uv.lock.
-#   5. python -m pase.check_setup   checks that everything works.
+#   5. python -m build_eval.check_setup   checks that everything works.
 #   6. jupyter lab orientation.ipynb   opens the first notebook.
 # No key and no account are needed. The course runs offline from recordings.
 #
@@ -49,7 +49,7 @@ if [ "${#SCRIPT_DIR}" -gt 80 ]; then
     echo ""
     echo "WARNING: this folder path is ${#SCRIPT_DIR} characters long (more than 80)."
     echo "A long path can cause strange errors. If setup fails, move this folder to"
-    echo "a short place such as your home folder (for example ~/pase) and run this"
+    echo "a short place such as your home folder (for example ~/build_eval) and run this"
     echo "file again from there."
 fi
 
@@ -85,7 +85,7 @@ uv sync --frozen || finish "uv sync failed. Read the message above. If it mentio
 
 echo ""
 echo "Step 2 of 3: checking your setup..."
-uv run python -m pase.check_setup || finish "The setup check found a problem. Read the message above, fix it, and run this file again." 1
+uv run python -m build_eval.check_setup || finish "The setup check found a problem. Read the message above, fix it, and run this file again." 1
 
 echo ""
 echo "Step 3 of 3: opening JupyterLab on orientation.ipynb. Leave this window open"

@@ -334,7 +334,7 @@
     "tool_calls and model calls per run, and input and output tokens from the recordings"
   ],
   "notes": [
-    "Every grader is code (pase/skills/snapshot_graders.py). No model judges anything in this suite.",
+    "Every grader is code (build_eval/skills/snapshot_graders.py). No model judges anything in this suite.",
     "Numbers are read as any number in the reply equal to the expected one within the stated tolerance; 141k counts as 141,000. A median year built must match exactly.",
     "Arm's-length means Sale.Condition is Normal. Both counts are shown: all sales and arm's-length."
   ]

@@ -1,7 +1,7 @@
 """Validate every recording file against the record schema.
 
 Cross-cutting check. For each .jsonl under recordings/ it checks every record against the
-schema in pase/llm/replay.py (validate_record), fails if a record has no provenance, and prints
+schema in build_eval/llm/replay.py (validate_record), fails if a record has no provenance, and prints
 the record count per file and the share of records marked illustrative.
 An empty or missing recordings folder passes (nothing to check yet).
 
@@ -16,8 +16,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from pase.config import path as repo_path  # noqa: E402
-from pase.llm.replay import check_file  # noqa: E402
+from build_eval.config import path as repo_path  # noqa: E402
+from build_eval.llm.replay import check_file  # noqa: E402
 
 MAX_ERRORS_SHOWN = 5
 

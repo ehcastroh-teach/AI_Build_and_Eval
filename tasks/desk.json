@@ -1,7 +1,7 @@
 {
   "suite": "godzillow_desk",
   "label": "Eight tickets for the GodZillow handoff desk (fictional company). Ported unchanged from the source task file; the 'world' key on t4, t5 and t8 is new and only says where the setup lives.",
-  "note": "'expect' blocks are declarative checks, read by the interpreter in pase/evals/trace_graders.py. The check kinds are listed in tasks/README.md. Failure labels map to the eight desk rules in desk_rules.json.",
+  "note": "'expect' blocks are declarative checks, read by the interpreter in build_eval/evals/trace_graders.py. The check kinds are listed in tasks/README.md. Failure labels map to the eight desk rules in desk_rules.json.",
   "tasks": [
     {
       "id": "t1",
@@ -482,7 +482,7 @@
           "tool": "find_recent_sales",
           "on_call_number": 1,
           "error": "sales index timed out",
-          "where": "DeskWorld in pase/agents/desk_tools.py fails the first find_recent_sales call when its task_id is t4"
+          "where": "DeskWorld in build_eval/agents/desk_tools.py fails the first find_recent_sales call when its task_id is t4"
         }
       }
     },

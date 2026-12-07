@@ -6,9 +6,9 @@ import json
 
 import pytest
 
-from pase.agents import desk_tools as desk
-from pase.agents.desk_declarations import STEPS, tool_declarations
-from pase.agents.desk_tools import DeskWorld
+from build_eval.agents import desk_tools as desk
+from build_eval.agents.desk_declarations import STEPS, tool_declarations
+from build_eval.agents.desk_tools import DeskWorld
 
 
 def test_fixtures_match_the_csv_and_the_story():

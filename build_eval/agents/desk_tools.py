@@ -20,8 +20,8 @@ from __future__ import annotations
 import inspect
 import json
 
-from pase.config import path
-from pase.data.ames import sales_rows
+from build_eval.config import path
+from build_eval.data.ames import sales_rows
 
 REAL = "real: Ames sales record (De Cock 2011)"
 FICTION = "fictional: GodZillow desk data"

@@ -7,9 +7,9 @@ import random
 
 import pytest
 
-from pase.config import Settings
-from pase.llm import LiveClient, LLMCallError, ModelTurn, SessionLimitReached
-from pase.llm.live import TokenBucket, backoff_seconds
+from build_eval.config import Settings
+from build_eval.llm import LiveClient, LLMCallError, ModelTurn, SessionLimitReached
+from build_eval.llm.live import TokenBucket, backoff_seconds
 
 KW = dict(experiment="e", item_id="i", trial=0, turn=0, model="m", system="s",
           history=[{"role": "user", "text": "hi"}], tools=None)
