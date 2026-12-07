@@ -1,0 +1,26 @@
+# Secrets and local config - never commit
+.env
+.env.*
+
+# Environments
+.venv/
+venv/
+.ikvenv/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Run-time output (replay never needs it)
+cache/
+labels/mine/
+output/
+
+# OS
+.DS_Store
+Thumbs.db
