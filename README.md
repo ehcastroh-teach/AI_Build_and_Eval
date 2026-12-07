@@ -119,7 +119,7 @@ All scripts run the same way on Windows and macOS: `uv run python scripts/<name>
 | `scripts/label.py` | A resumable terminal labeler that writes `labels/mine/` (an alternative to the cell in notebook 04). |
 | `scripts/judge_calibrate.py` | Compares a judge with your labels: confusion matrix, kappa, Wilson interval. |
 | `scripts/check_guards.py` | Runs the hook fixtures and a counterfactual replay. Exits 1 if a must-block case passes. |
-| `scripts/check_portability.py` | Portability gate: file names, path length, line endings, key literals, wheels. |
+| `scripts/check_portability.py` | Portability gate: file names, path length, line endings, key literals, wheels, the executable bit of `start_mac.command` in git, and home-directory paths in committed text. |
 | `scripts/run_all_notebooks.py` | Runs every notebook offline with Python-level network access blocked. |
 | `scripts/make_illustrative_recordings.py` | Writes the illustrative recordings (seeded, byte-stable). |
 | `scripts/check_recordings.py` | Validates the recording schema and counts illustrative records. |
