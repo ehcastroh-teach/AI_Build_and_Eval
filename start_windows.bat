@@ -14,6 +14,7 @@ rem   4. uv sync --frozen            installs the exact packages in uv.lock.
 rem   5. python -m build_eval.check_setup  checks that everything works.
 rem   6. python -m jupyterlab orientation.ipynb  opens the first notebook.
 rem No key and no account are needed. The course runs offline from recordings.
+rem (Set COURSE_SKIP_JUPYTER to any value to stop after step 2; the CI workflow does.)
 rem
 rem The uv installer command below was checked against
 rem https://docs.astral.sh/uv/getting-started/installation/ on 2026-12-07.
@@ -97,6 +98,9 @@ echo.
 echo Step 2 of 3: checking your setup.
 "%UV%" run python -m build_eval.check_setup
 if errorlevel 1 goto :fail_check
+
+rem CI sets COURSE_SKIP_JUPYTER so a test can run steps 1 and 2 without opening JupyterLab.
+if defined COURSE_SKIP_JUPYTER goto :done
 
 echo.
 echo Step 3 of 3: opening JupyterLab on orientation.ipynb. Leave this window open

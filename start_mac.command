@@ -112,6 +112,12 @@ echo ""
 echo "Step 2 of 3: checking your setup..."
 uv run python -m build_eval.check_setup || finish "The setup check found a problem. Read the message above, fix it, and run this file again." 1
 
+# CI sets COURSE_SKIP_JUPYTER so a test can run steps 1 and 2 without opening JupyterLab.
+if [ -n "$COURSE_SKIP_JUPYTER" ]; then
+    echo "COURSE_SKIP_JUPYTER is set: stopping after the setup check."
+    exit 0
+fi
+
 echo ""
 echo "Step 3 of 3: opening JupyterLab on orientation.ipynb. Leave this window open"
 echo "while you work. Press Control-C in this window to stop JupyterLab."

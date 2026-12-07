@@ -79,3 +79,13 @@ def test_the_windows_launcher_uses_the_script_and_not_echo_for_the_stamp():
     text = (SCRIPT.parent.parent / "start_windows.bat").read_text(encoding="utf-8")
     assert "scripts\\venv_stamp.py check" in text and "scripts\\venv_stamp.py write" in text
     assert "course_folder.txt\" echo" not in text and "STAMPED" not in text
+
+
+def test_both_launchers_can_stop_after_the_setup_check_and_ci_uses_it():
+    root = SCRIPT.parent.parent
+    bat = (root / "start_windows.bat").read_text(encoding="utf-8")
+    sh = (root / "start_mac.command").read_text(encoding="utf-8")
+    ci = (root / ".github" / "workflows" / "run_notebooks.yml").read_text(encoding="utf-8")
+    assert bat.index("COURSE_SKIP_JUPYTER goto :done") < bat.index("Step 3 of 3")
+    assert sh.index("COURSE_SKIP_JUPYTER") < sh.index("Step 3 of 3: opening")
+    assert "start_windows.bat < NUL" in ci and "sh start_mac.command < /dev/null" in ci

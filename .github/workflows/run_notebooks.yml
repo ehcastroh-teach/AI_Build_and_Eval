@@ -60,6 +60,19 @@ jobs:
       - name: Check portability
         run: uv run python scripts/check_portability.py
 
+      - name: Run the Windows launcher up to the setup check
+        if: runner.os == 'Windows'
+        shell: cmd
+        env:
+          COURSE_SKIP_JUPYTER: "1"
+        run: start_windows.bat < NUL
+
+      - name: Run the macOS and Linux launcher up to the setup check
+        if: runner.os != 'Windows'
+        env:
+          COURSE_SKIP_JUPYTER: "1"
+        run: sh start_mac.command < /dev/null
+
       - name: Check the hook guards against their fixtures
         run: uv run python scripts/check_guards.py
 
