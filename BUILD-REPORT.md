@@ -87,7 +87,23 @@ Run on the committed tree with a clean working tree before and after, so the "by
 
 Additional runs:
 
-(clean-clone and unzipped-copy results pending)
+Clean clone and unzipped-copy runs (T11), at commit 3cc4dd0. The zip came from `git archive` and was extracted with Python's `zipfile` (no executable bits, like a browser download) into `Downloads/AI_Build_and_Eval-main/AI_Build_and_Eval-main`, with no API key in the environment. The only later commit adds these rows to this file.
+
+| Copy | Command | Exit | Last line |
+|---|---|---|---|
+| clean clone | `uv sync --frozen` | 0 |  + wrapt==2.5.2 |
+| clean clone | `uv run python -m build_eval.check_setup` | 0 | Result: all hard checks passed. You are ready to open orientation.ipynb. |
+| clean clone | `uv run bash $SK/execute_notebooks.sh .` | 0 | PASS - every notebook executes clean. |
+| clean clone | `uv run python scripts/run_all_notebooks.py` | 0 | PASS - every notebook executes clean. |
+| clean clone | `uv run pytest -q` | 0 | ...............................................                          [100%] |
+| clean clone | `uv run python scripts/check_portability.py` | 0 | PASS - names, paths, line endings, secrets and wheels look portable. |
+| unzipped copy, deep path, no exec bits | `uv sync --frozen` | 0 |  + wrapt==2.5.2 |
+| unzipped copy, deep path, no exec bits | `uv run python -m build_eval.check_setup` | 0 | Result: all hard checks passed. You are ready to open orientation.ipynb. |
+| unzipped copy, deep path, no exec bits | `uv run bash $SK/execute_notebooks.sh .` | 0 | PASS - every notebook executes clean. |
+| unzipped copy, deep path, no exec bits | `uv run python scripts/run_all_notebooks.py` | 0 | PASS - every notebook executes clean. |
+| unzipped copy, deep path, no exec bits | `uv run pytest -q` | 0 | ...............................................                          [100%] |
+| unzipped copy, deep path, no exec bits | `uv run python scripts/check_portability.py` | 0 | PASS - names, paths, line endings, secrets and wheels look portable. |
+
 
 Gates that run inside `check_portability.py` rather than as separate rows: case-insensitive collisions, Windows reserved names and illegal characters, path length (longest path `AI_Build_and_Eval/recordings/hooks_and_guardrails_homework/corkscrew_reserve_guarded.jsonl`, 90 characters against the limit of 100), symlinks, line endings, key literals, and wheels (every binary package in `uv.lock` has macOS x86_64 or universal2, arm64 or universal2, win_amd64 and manylinux x86_64 wheels).
 
