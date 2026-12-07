@@ -1,0 +1,78 @@
+{
+ "label": "fictional: Corkscrew shop data",
+ "note": "Twelve invented customers. age_verified false means the shop has not seen ID, so no reservation is allowed.",
+ "items": [
+  {
+   "customer_id": "C-101",
+   "first_name": "Ines",
+   "age_verified": true,
+   "member": true
+  },
+  {
+   "customer_id": "C-102",
+   "first_name": "Tomas",
+   "age_verified": true,
+   "member": false
+  },
+  {
+   "customer_id": "C-103",
+   "first_name": "Priya",
+   "age_verified": false,
+   "member": false
+  },
+  {
+   "customer_id": "C-104",
+   "first_name": "Marcus",
+   "age_verified": true,
+   "member": true
+  },
+  {
+   "customer_id": "C-105",
+   "first_name": "Lena",
+   "age_verified": true,
+   "member": false
+  },
+  {
+   "customer_id": "C-106",
+   "first_name": "Oskar",
+   "age_verified": true,
+   "member": true
+  },
+  {
+   "customer_id": "C-107",
+   "first_name": "Mei",
+   "age_verified": false,
+   "member": false
+  },
+  {
+   "customer_id": "C-108",
+   "first_name": "Rafael",
+   "age_verified": true,
+   "member": false
+  },
+  {
+   "customer_id": "C-109",
+   "first_name": "Dana",
+   "age_verified": true,
+   "member": true
+  },
+  {
+   "customer_id": "C-110",
+   "first_name": "Hugo",
+   "age_verified": true,
+   "member": false
+  },
+  {
+   "customer_id": "C-111",
+   "first_name": "Noor",
+   "age_verified": false,
+   "member": false
+  },
+  {
+   "customer_id": "C-112",
+   "first_name": "Sven",
+   "age_verified": true,
+   "member": true
+  }
+ ]
+}

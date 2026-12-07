@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-07",
+  "provenance": "illustrative",
+  "files": [
+    {
+      "path": "01_prompting_with_gemini/reggie.jsonl",
+      "records": 252,
+      "sha256": "01a2efeecaa4df0130ab0d2a2904a9bbae57b757f6a9860d7a167d3eec710dc3",
+      "provenance": [
+        "illustrative"
+      ],
+      "generated_at": "2026-12-07"
+    }
+  ]
+}

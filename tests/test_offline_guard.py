@@ -48,7 +48,7 @@ def test_replay_works_with_sockets_blocked_and_does_not_load_the_sdk(tmp_path, m
 
     monkeypatch.setattr(socket, "socket", Blocked)
     client = get_client(_replay_settings(), tmp_path)
-    assert isinstance(client, ReplayClient)
+    assert isinstance(client.inner, ReplayClient)  # get_client wraps the replay client in a HookedClient
     assert _ask(client).text == "hi there"
     assert ("google.genai" in sys.modules) == sdk_loaded_before  # replay did not load it
     assert "google.genai" not in sys.modules  # and nothing else in this test run loaded it either

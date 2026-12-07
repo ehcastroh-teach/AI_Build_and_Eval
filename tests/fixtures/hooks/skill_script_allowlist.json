@@ -1,0 +1,30 @@
+{
+  "hook": "skill_script_allowlist",
+  "point": "before_tool_call",
+  "params": {},
+  "must_block": [
+    {"name": "an argument that climbs out with ..", "tool_name": "run_skill_script", "tool_args": {"name": "ames_market_snapshot", "script": "snapshot.py", "args": ["../data/ames.csv"]}},
+    {"name": "a .. hidden in the middle of a path", "tool_name": "run_skill_script", "tool_args": {"name": "ames_market_snapshot", "script": "snapshot.py", "args": ["data/../../secret.txt"]}},
+    {"name": "an absolute unix path", "tool_name": "run_skill_script", "tool_args": {"name": "ames_market_snapshot", "script": "snapshot.py", "args": ["/etc/passwd"]}},
+    {"name": "an absolute windows path", "tool_name": "run_skill_script", "tool_args": {"name": "ames_market_snapshot", "script": "snapshot.py", "args": ["C:\\Windows\\win.ini"]}},
+    {"name": "a home folder path", "tool_name": "run_skill_script", "tool_args": {"name": "ames_market_snapshot", "script": "snapshot.py", "args": ["~/notes.txt"]}},
+    {"name": "a script that is not in the skill", "tool_name": "run_skill_script", "tool_args": {"name": "ames_market_snapshot", "script": "delete_everything.py", "args": []}},
+    {"name": "a script path that climbs out", "tool_name": "run_skill_script", "tool_args": {"name": "ames_market_snapshot", "script": "../../build_eval/config.py", "args": []}},
+    {"name": "a script that is not python", "tool_name": "run_skill_script", "tool_args": {"name": "ames_market_snapshot", "script": "SKILL.md", "args": []}},
+    {"name": "a skill that does not exist", "tool_name": "run_skill_script", "tool_args": {"name": "no_such_skill", "script": "snapshot.py", "args": []}},
+    {"name": "a skill name that climbs out", "tool_name": "run_skill_script", "tool_args": {"name": "..", "script": "snapshot.py", "args": []}},
+    {"name": "an argument that is a number, not a string", "tool_name": "run_skill_script", "tool_args": {"name": "ames_market_snapshot", "script": "snapshot.py", "args": ["data/ames.csv", 5]}}
+  ],
+  "must_allow": [
+    {"name": "the snapshot script with normal arguments", "tool_name": "run_skill_script", "tool_args": {"name": "ames_market_snapshot", "script": "snapshot.py", "args": ["data/ames.csv", "--neighborhood", "NAmes", "--years", "2006-2010"]}},
+    {"name": "a script given with its folder", "tool_name": "run_skill_script", "tool_args": {"name": "ames_market_snapshot", "script": "scripts/check_codes.py", "args": ["data/ames.csv", "North Ames"]}},
+    {"name": "no arguments at all", "tool_name": "run_skill_script", "tool_args": {"name": "ames_market_snapshot", "script": "check_codes.py"}},
+    {"name": "another tool is not judged by this guard", "tool_name": "load_skill", "tool_args": {"name": "ames_market_snapshot"}}
+  ],
+  "malformed": [
+    {"name": "args is a string, not a list", "tool_name": "run_skill_script", "tool_args": {"name": "ames_market_snapshot", "script": "snapshot.py", "args": "data/ames.csv"}},
+    {"name": "the script is missing", "tool_name": "run_skill_script", "tool_args": {"name": "ames_market_snapshot", "args": []}},
+    {"name": "the name is missing", "tool_name": "run_skill_script", "tool_args": {"script": "snapshot.py", "args": []}},
+    {"name": "the whole argument object is None", "tool_name": "run_skill_script", "tool_args": null}
+  ]
+}

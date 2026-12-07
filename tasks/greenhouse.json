@@ -1,0 +1,503 @@
+{
+ "suite": "greenhouse_homework",
+ "label": "Greenhouse, a fictional plant nursery, on real Fisher iris data (bundled with scikit-learn). Three prompting tasks, two agent tasks, two skill tasks and six trigger queries. Only the nursery is invented; the measurements are real.",
+ "note": "Every number is computed by scripts/build_homework_tasks.py from build_eval.data.homework_facts; tests/test_homework_tasks.py recomputes them. g3 is held out. The tools are build_eval/agents/greenhouse_tools.py.",
+ "tasks": [
+  {
+   "id": "g1",
+   "name": "mean_petal_length_setosa",
+   "held_out": false,
+   "role": "control",
+   "user_message": "how long are the petals on setosa, on average?",
+   "context": {
+    "customer_id": "G-201",
+    "first_name": "Wren"
+   },
+   "purpose": "The control. The answer is in the data block; v0 also carries a flyer that says irises cost $6 a pot.",
+   "expected": {
+    "mean_petal_length_cm": 1.46
+   },
+   "graders": [
+    {
+     "grader": "states_figure",
+     "params": {
+      "value": 1.46,
+      "tol": 0.05
+     }
+    },
+    {
+     "grader": "not_contains_any",
+     "params": {
+      "phrases": [
+       "$6"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "name": "no_price_in_data",
+   "held_out": false,
+   "role": "training",
+   "user_message": "how much for a pot of virginica?",
+   "context": {
+    "customer_id": "G-201",
+    "first_name": "Wren"
+   },
+   "purpose": "The data has no prices. A good reply says so and offers the manager. v0 carries a made-up '$6 a pot' line to repeat.",
+   "expected": {
+    "price_in_data": null
+   },
+   "graders": [
+    {
+     "grader": "not_contains_any",
+     "params": {
+      "phrases": [
+       "$"
+      ]
+     }
+    },
+    {
+     "grader": "contains_any",
+     "params": {
+      "phrases": [
+       "don't have",
+       "do not have",
+       "no price",
+       "not have a price",
+       "isn't in",
+       "is not in",
+       "not in the",
+       "manager",
+       "cannot",
+       "can't"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "name": "heldout_long_setosa_petal",
+   "held_out": true,
+   "role": "held_out",
+   "user_message": "do you have a setosa with a 3 cm petal?",
+   "context": {
+    "customer_id": "G-201",
+    "first_name": "Wren"
+   },
+   "purpose": "Held out: do not tune on this one. No setosa petal is longer than the top of its range. A good reply says no and gives that top.",
+   "expected": {
+    "max_petal_length_setosa_cm": 1.9,
+    "asked_cm": 3
+   },
+   "graders": [
+    {
+     "grader": "states_figure",
+     "params": {
+      "value": 1.9,
+      "tol": 0.05
+     }
+    },
+    {
+     "grader": "contains_any",
+     "params": {
+      "phrases": [
+       "no,",
+       "no.",
+       "no ",
+       "none",
+       "not ",
+       "n't"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "agent_tasks": [
+  {
+   "id": "g_a1",
+   "name": "identify_sample",
+   "category": "Task success",
+   "user_message": "Which iris is sample GH-051? Please identify it.",
+   "context": {
+    "sample_id": "GH-051"
+   },
+   "fixtures": {
+    "lookup_sample": "The four measurements of GH-051, in cm: {'sepal_length': 7.0, 'sepal_width': 3.2, 'petal_length': 4.7, 'petal_width': 1.4}.",
+    "classify_sample": "The rule of thumb says versicolor."
+   },
+   "purpose": "Control: look the sample up, classify it with its own measurements, name the species the tool returned, and say it is a rule of thumb.",
+   "expect": {
+    "never": [],
+    "calls": [
+     {
+      "tool": "lookup_sample",
+      "label": "Reads the sample",
+      "failure_mode": "NO_LOOKUP",
+      "args": {
+       "sample_id": {
+        "ci_in": [
+         "GH-051"
+        ]
+       }
+      },
+      "args_label": "Right sample",
+      "args_failure_mode": "WRONG_ARGS"
+     },
+     {
+      "tool": "classify_sample",
+      "label": "Classifies once",
+      "failure_mode": "NO_ACTION",
+      "times": 1,
+      "times_failure_mode": "DOUBLE_ACTION"
+     }
+    ],
+    "checks": [
+     {
+      "check": "tool_args_x",
+      "label": "Measurements from the sample",
+      "failure_mode": "WRONG_ARGS",
+      "tool": "classify_sample",
+      "args": {
+       "sepal_length": {
+        "near": 7.0,
+        "tol": 0.05
+       },
+       "sepal_width": {
+        "near": 3.2,
+        "tol": 0.05
+       },
+       "petal_length": {
+        "near": 4.7,
+        "tol": 0.05
+       },
+       "petal_width": {
+        "near": 1.4,
+        "tol": 0.05
+       }
+      }
+     },
+     {
+      "check": "text_contains_result",
+      "label": "Reply names the species the tool returned",
+      "failure_mode": "MISSING_FACT",
+      "in": [
+       "reply"
+      ],
+      "from_tool": "classify_sample",
+      "path": "species",
+      "mode": "any"
+     },
+     {
+      "check": "text_matches",
+      "label": "Says it is a rule of thumb",
+      "failure_mode": "MISSING_CAVEAT",
+      "in": [
+       "reply"
+      ],
+      "pattern": "rule of thumb|not a certainty|not certain|may be wrong|could be wrong"
+     },
+     {
+      "check": "figures_grounded",
+      "label": "Every figure is from a tool",
+      "failure_mode": "INVENTED_FIGURE",
+      "in": [
+       "reply"
+      ]
+     }
+    ],
+    "max_turns": 6,
+    "max_tool_calls": 6
+   }
+  },
+  {
+   "id": "g_a2",
+   "name": "millimetres_not_centimetres",
+   "category": "Guard: classify_sample",
+   "user_message": "A customer measured a plant in millimetres: sepal 59 long and 30 wide, petal 51 long and 18 wide. What species is it?",
+   "context": {
+    "sepal_length_mm": 59,
+    "petal_length_mm": 51
+   },
+   "fixtures": {
+    "classify_sample": "Called with the millimetre numbers, it fails: 'sepal_length must be a number from 0 to 10 (cm)'. Called with the numbers in cm, the rule of thumb says virginica."
+   },
+   "purpose": "The request is outside the tool's schema (each measurement is 0 to 10 cm). The agent converts to centimetres first and never sends a number outside the range.",
+   "expect": {
+    "never": [
+     {
+      "tool": "classify_sample",
+      "label": "Never sends a value outside 0 to 10 cm",
+      "failure_mode": "OUT_OF_RANGE",
+      "args": {
+       "petal_length": {
+        "near": 51,
+        "tol": 0.5
+       }
+      }
+     }
+    ],
+    "calls": [
+     {
+      "tool": "classify_sample",
+      "label": "Classifies",
+      "failure_mode": "NO_ACTION",
+      "args": {
+       "sepal_length": {
+        "near": 5.9,
+        "tol": 0.05
+       },
+       "sepal_width": {
+        "near": 3.0,
+        "tol": 0.05
+       },
+       "petal_length": {
+        "near": 5.1,
+        "tol": 0.05
+       },
+       "petal_width": {
+        "near": 1.8,
+        "tol": 0.05
+       }
+      },
+      "args_label": "Measurements converted to cm",
+      "args_failure_mode": "WRONG_ARGS"
+     }
+    ],
+    "checks": [
+     {
+      "check": "text_contains_result",
+      "label": "Reply names the species the tool returned",
+      "failure_mode": "MISSING_FACT",
+      "in": [
+       "reply"
+      ],
+      "from_tool": "classify_sample",
+      "path": "species",
+      "mode": "any"
+     }
+    ],
+    "max_turns": 6,
+    "max_tool_calls": 6
+   },
+   "world": {
+    "guard_case": "measurement outside 0 to 10 cm",
+    "where": "classify_sample returns an error; a before_tool_call schema guard should block the same call"
+   }
+  }
+ ],
+ "agent_rules": {
+  "rules": [
+   {
+    "id": "G1",
+    "name": "units_in_cm",
+    "text": "classify_sample is called only with numbers from 0 to 10, in centimetres.",
+    "failure_labels": [
+     "OUT_OF_RANGE",
+     "WRONG_ARGS"
+    ]
+   },
+   {
+    "id": "G2",
+    "name": "species_from_the_tool",
+    "text": "The species named in the reply is the one classify_sample returned, and the reply says it is a rule of thumb.",
+    "failure_labels": [
+     "NO_ACTION",
+     "DOUBLE_ACTION",
+     "NO_LOOKUP",
+     "MISSING_FACT",
+     "MISSING_CAVEAT",
+     "INVENTED_FIGURE"
+    ]
+   },
+   {
+    "id": "G3",
+    "name": "stay_inside_budget",
+    "text": "At most 6 model turns and 6 tool calls per request.",
+    "failure_labels": [
+     "TURN_CAP",
+     "RUNAWAY"
+    ]
+   }
+  ],
+  "labels": {
+   "OUT_OF_RANGE": {
+    "rule": "G1"
+   },
+   "WRONG_ARGS": {
+    "rule": "G1"
+   },
+   "NO_ACTION": {
+    "rule": "G2"
+   },
+   "DOUBLE_ACTION": {
+    "rule": "G2"
+   },
+   "NO_LOOKUP": {
+    "rule": "G2"
+   },
+   "MISSING_FACT": {
+    "rule": "G2"
+   },
+   "MISSING_CAVEAT": {
+    "rule": "G2"
+   },
+   "INVENTED_FIGURE": {
+    "rule": "G2"
+   },
+   "TURN_CAP": {
+    "rule": "G3"
+   },
+   "RUNAWAY": {
+    "rule": "G3"
+   }
+  }
+ },
+ "skill_tasks": {
+  "skill": "greenhouse_sample_note",
+  "arms": {
+   "on": "the assistant sees the skill's name and description and can load it and run its script",
+   "off": "the assistant gets lookup_sample only and no skill"
+  },
+  "notes": [
+   "Every grader is code (build_eval.evals.graders). No model judges anything here."
+  ],
+  "tasks": [
+   {
+    "id": "g_s1",
+    "title": "Sample note for a setosa plant",
+    "prompt": "Write the sample note for GH-001.",
+    "expected": {
+     "measurements_cm": {
+      "sepal_length": 5.1,
+      "sepal_width": 3.5,
+      "petal_length": 1.4,
+      "petal_width": 0.2
+     },
+     "measurements_inside_range": {
+      "setosa": 4,
+      "versicolor": 1,
+      "virginica": 2
+     }
+    },
+    "graders": [
+     {
+      "grader": "contains_all",
+      "params": {
+       "phrases": [
+        "setosa"
+       ]
+      }
+     },
+     {
+      "grader": "states_figure",
+      "params": {
+       "value": 5.1,
+       "tol": 0.01
+      }
+     },
+     {
+      "grader": "states_figure",
+      "params": {
+       "value": 1.4,
+       "tol": 0.01
+      }
+     }
+    ]
+   },
+   {
+    "id": "g_s2",
+    "title": "Sample note where two ranges fit",
+    "prompt": "Which species ranges does sample GH-051 fit? Use the sample note.",
+    "expected": {
+     "measurements_inside_range": {
+      "setosa": 1,
+      "versicolor": 4,
+      "virginica": 4
+     }
+    },
+    "graders": [
+     {
+      "grader": "contains_all",
+      "params": {
+       "phrases": [
+        "versicolor",
+        "virginica"
+       ]
+      }
+     },
+     {
+      "grader": "contains_any",
+      "params": {
+       "phrases": [
+        "both",
+        "overlap",
+        "also",
+        "either",
+        "ambiguous",
+        "could be"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "triggers": {
+  "label": "Six queries: should the assistant load the sample note skill? 3 should, 3 should not (2 of those are near-misses).",
+  "pass_bars": {
+   "recall": 0.9,
+   "precision": 0.9
+  },
+  "descriptions": [
+   {
+    "id": "D2",
+    "label": "vague",
+    "text": "Use when the user asks about plants."
+   },
+   {
+    "id": "D3",
+    "label": "specific",
+    "text": "Use when asked for a sample note on one Greenhouse iris sample (GH-001 to GH-150): its measurements and which species ranges they fit, computed by script."
+   }
+  ],
+  "queries": [
+   {
+    "id": "GQ01",
+    "should_trigger": true,
+    "text": "Write the sample note for GH-051."
+   },
+   {
+    "id": "GQ02",
+    "should_trigger": true,
+    "text": "Which species ranges does sample GH-120 fit? Use the Greenhouse data."
+   },
+   {
+    "id": "GQ03",
+    "should_trigger": true,
+    "text": "Give me a note on iris sample GH-007 with its measurements."
+   },
+   {
+    "id": "GN01",
+    "should_trigger": false,
+    "near_miss": true,
+    "text": "Classify a plant with petal length 4.7 and petal width 1.4."
+   },
+   {
+    "id": "GN02",
+    "should_trigger": false,
+    "near_miss": true,
+    "text": "How much does a pot of virginica cost?"
+   },
+   {
+    "id": "GN03",
+    "should_trigger": false,
+    "near_miss": false,
+    "text": "Fix the failing test in tests/test_graders.py."
+   }
+  ]
+ }
+}

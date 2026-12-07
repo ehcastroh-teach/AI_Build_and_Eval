@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" role="img" aria-labelledby="t07a d07a" font-family="'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-  <title id="t07a">What goes in the suite?</title>
-  <desc id="d07a">Decision tree for building an eval suite. If code can check a case exactly, use a code grader, which covers most cases. If the case needs judgment, use an LLM judge, but only after calibrating it against human labels. In every case, humans spot-check a sample. The ship decision is an interval, not a point.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" role="img" aria-labelledby="t08a d08a" font-family="'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title id="t08a">What goes in the suite?</title>
+  <desc id="d08a">Decision tree for building an eval suite. If code can check a case exactly, use a code grader, which covers most cases. If the case needs judgment, use an LLM judge, but only after calibrating it against human labels. In every case, humans spot-check a sample. The ship decision is an interval, not a point.</desc>
   <defs>
-    <marker id="arr07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <marker id="arr08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="#6B7280"/>
     </marker>
   </defs>
@@ -26,13 +26,13 @@
   </g>
 
   <!-- Q1 -> Q2 on "no" -->
-  <line x1="380" y1="127" x2="418" y2="127" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr07)"/>
+  <line x1="380" y1="127" x2="418" y2="127" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr08)"/>
   <text x="400" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">no</text>
 
   <!-- yes arrows -->
-  <line x1="230" y1="162" x2="230" y2="204" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr07)"/>
+  <line x1="230" y1="162" x2="230" y2="204" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr08)"/>
   <text x="242" y="188" font-size="11" font-weight="600" fill="#374151">yes</text>
-  <line x1="570" y1="162" x2="570" y2="204" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr07)"/>
+  <line x1="570" y1="162" x2="570" y2="204" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr08)"/>
   <text x="582" y="188" font-size="11" font-weight="600" fill="#374151">yes</text>
 
   <!-- Branch A: code grader -->
@@ -66,8 +66,8 @@
   </g>
 
   <!-- Arrows down to humans -->
-  <line x1="230" y1="408" x2="230" y2="442" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr07)"/>
-  <line x1="570" y1="408" x2="570" y2="442" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr07)"/>
+  <line x1="230" y1="408" x2="230" y2="442" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr08)"/>
+  <line x1="570" y1="408" x2="570" y2="442" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr08)"/>
 
   <!-- Humans: always -->
   <g>

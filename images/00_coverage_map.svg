@@ -1,111 +1,123 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 820" role="img" aria-labelledby="t-cov d-cov" font-family="'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 880" role="img" aria-labelledby="t-cov d-cov" font-family="'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
   <title id="t-cov">Course coverage map</title>
-  <desc id="d-cov">Seven numbered notebook nodes arranged clockwise around a central node for Reggie at GodZillow. Each node names its track, which is Prompting, Agents, Skills or Evals, and the eval kind it introduces. Notebooks 02, 04 and 06 introduce the code grader, human label and LLM judge in turn, interleaved between the Prompting, Agents and Skills notebooks. The capstone, notebook 07, uses all three.</desc>
-  <rect width="900" height="820" fill="#FAFAF9"/>
+  <desc id="d-cov">Eight numbered notebook nodes arranged clockwise around a central node for Reggie at GodZillow. Each node names its track, which is Prompting, Agents, Skills or Evals, and the eval kind it introduces. Notebooks 02, 04 and 06 introduce the code grader, human label and LLM judge in turn, interleaved between the Prompting, Agents and Skills notebooks. Notebook 07, hooks and guardrails, sits on the Agents and Evals tracks and evaluates guards as classifiers using a code grader and human labels. The capstone, notebook 08, uses all three eval kinds.</desc>
+  <rect width="900" height="880" fill="#FAFAF9"/>
 
   <!-- Title -->
   <rect x="40" y="28" width="6" height="34" fill="#F59E0B"/>
   <text x="58" y="46" font-size="22" font-weight="600" fill="#1A1A1A">Course coverage map</text>
-  <text x="58" y="66" font-size="13" fill="#6B7280">Seven notebooks around one assistant: four tracks, three eval kinds</text>
+  <text x="58" y="66" font-size="13" fill="#6B7280">Eight notebooks around one assistant: four tracks, three eval kinds</text>
 
   <!-- Outer frame -->
-  <rect x="20" y="90" width="860" height="700" rx="14" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <rect x="20" y="90" width="860" height="758" rx="14" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="5,4"/>
   <rect x="355" y="78" width="190" height="24" rx="6" fill="#1A1A1A"/>
   <text x="450" y="95" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">Read clockwise from 01</text>
 
   <!-- Dashed connectors (badge to centre) -->
   <g stroke-width="1.5" stroke-dasharray="4,3" fill="none">
-    <line x1="450" y1="246" x2="450" y2="345" stroke="#4C51BF"/>
-    <line x1="600" y1="333" x2="521.4" y2="383.8" stroke="#0891B2"/>
-    <line x1="633" y1="481" x2="531.9" y2="452.8" stroke="#059669"/>
-    <line x1="540" y1="591" x2="491.5" y2="504.2" stroke="#0891B2"/>
-    <line x1="360" y1="591" x2="408.5" y2="504.2" stroke="#B45309"/>
-    <line x1="267" y1="481" x2="368.1" y2="452.8" stroke="#0891B2"/>
-    <line x1="300" y1="333" x2="378.6" y2="383.8" stroke="#2D3748"/>
+    <line x1="450" y1="229" x2="450.0" y2="355.0" stroke="#4C51BF"/>
+    <line x1="596" y1="322" x2="516.1" y2="386.6" stroke="#0891B2"/>
+    <line x1="640" y1="440" x2="535.0" y2="440.0" stroke="#059669"/>
+    <line x1="596" y1="558" x2="516.1" y2="493.4" stroke="#0891B2"/>
+    <line x1="450" y1="651" x2="450.0" y2="525.0" stroke="#B45309"/>
+    <line x1="304" y1="558" x2="383.9" y2="493.4" stroke="#0891B2"/>
+    <line x1="260" y1="440" x2="365.0" y2="440.0" stroke="#059669"/>
+    <line x1="304" y1="322" x2="383.9" y2="386.6" stroke="#2D3748"/>
   </g>
 
   <!-- Central node -->
-  <circle cx="450" cy="430" r="85" fill="#6B46C1" fill-opacity="0.12" stroke="#6B46C1" stroke-width="1.5" stroke-dasharray="3,3"/>
-  <text x="450" y="410" text-anchor="middle" font-size="16" font-weight="700" fill="#6B46C1">Reggie at</text>
-  <text x="450" y="430" text-anchor="middle" font-size="16" font-weight="700" fill="#6B46C1">GodZillow</text>
-  <text x="450" y="454" text-anchor="middle" font-size="11" fill="#6B46C1">fictional Ames, Iowa</text>
-  <text x="450" y="470" text-anchor="middle" font-size="11" fill="#6B46C1">home marketplace</text>
+  <circle cx="450" cy="440" r="85" fill="#6B46C1" fill-opacity="0.12" stroke="#6B46C1" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <text x="450" y="420" text-anchor="middle" font-size="16" font-weight="700" fill="#6B46C1">Reggie at</text>
+  <text x="450" y="440" text-anchor="middle" font-size="16" font-weight="700" fill="#6B46C1">GodZillow</text>
+  <text x="450" y="464" text-anchor="middle" font-size="11" fill="#6B46C1">fictional Ames, Iowa</text>
+  <text x="450" y="480" text-anchor="middle" font-size="11" fill="#6B46C1">home marketplace</text>
 
-  <!-- 01 Prompting (top) -->
+  <!-- 01 Prompting -->
   <g>
-    <rect x="350" y="154" width="200" height="92" rx="10" fill="#FFFFFF" stroke="#4C51BF" stroke-width="1.5" stroke-dasharray="4,3"/>
-    <text x="368" y="184" font-size="13" font-weight="600" fill="#4C51BF">Prompting</text>
-    <text x="368" y="204" font-size="11" fill="#374151"><tspan fill="#6B7280">Track:</tspan> Prompting</text>
-    <text x="368" y="221" font-size="11" fill="#374151"><tspan fill="#6B7280">Introduces:</tspan> no new kind</text>
-    <circle cx="450" cy="246" r="15" fill="#4C51BF"/>
-    <text x="450" y="251" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">01</text>
+    <rect x="340" y="129" width="220" height="100" rx="10" fill="#FFFFFF" stroke="#4C51BF" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="358" y="159" font-size="13" font-weight="600" fill="#4C51BF">Prompting</text>
+    <text x="358" y="179" font-size="11" fill="#374151"><tspan fill="#6B7280">Track:</tspan> Prompting</text>
+    <text x="358" y="196" font-size="11" fill="#374151"><tspan fill="#6B7280">Introduces:</tspan> no new kind</text>
+    <circle cx="450" cy="229" r="15" fill="#4C51BF"/>
+    <text x="450" y="234" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">01</text>
   </g>
 
   <!-- 02 Code graders -->
   <g>
-    <rect x="577" y="241" width="200" height="92" rx="10" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.5" stroke-dasharray="4,3"/>
-    <text x="595" y="271" font-size="13" font-weight="600" fill="#0891B2">Code graders</text>
-    <text x="595" y="291" font-size="11" fill="#374151"><tspan fill="#6B7280">Track:</tspan> Evals</text>
-    <text x="595" y="308" font-size="11" fill="#374151"><tspan fill="#6B7280">Introduces:</tspan> <tspan font-weight="600">Code grader</tspan></text>
-    <circle cx="600" cy="333" r="15" fill="#0891B2"/>
-    <text x="600" y="338" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">02</text>
+    <rect x="566" y="222" width="220" height="100" rx="10" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="584" y="252" font-size="13" font-weight="600" fill="#0891B2">Code graders</text>
+    <text x="584" y="272" font-size="11" fill="#374151"><tspan fill="#6B7280">Track:</tspan> Evals</text>
+    <text x="584" y="289" font-size="11" fill="#374151"><tspan fill="#6B7280">Introduces:</tspan> <tspan font-weight="600">Code grader</tspan></text>
+    <circle cx="596" cy="322" r="15" fill="#0891B2"/>
+    <text x="596" y="327" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">02</text>
   </g>
 
   <!-- 03 Agents -->
   <g>
-    <rect x="633" y="435" width="200" height="92" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" stroke-dasharray="4,3"/>
-    <text x="661" y="465" font-size="13" font-weight="600" fill="#059669">Agents</text>
-    <text x="661" y="485" font-size="11" fill="#374151"><tspan fill="#6B7280">Track:</tspan> Agents</text>
-    <text x="661" y="502" font-size="11" fill="#374151"><tspan fill="#6B7280">Introduces:</tspan> no new kind</text>
-    <circle cx="633" cy="481" r="15" fill="#059669"/>
-    <text x="633" y="486" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">03</text>
+    <rect x="640" y="390" width="220" height="100" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="658" y="420" font-size="13" font-weight="600" fill="#059669">Agents</text>
+    <text x="658" y="440" font-size="11" fill="#374151"><tspan fill="#6B7280">Track:</tspan> Agents</text>
+    <text x="658" y="457" font-size="11" fill="#374151"><tspan fill="#6B7280">Introduces:</tspan> no new kind</text>
+    <circle cx="640" cy="440" r="15" fill="#059669"/>
+    <text x="640" y="445" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">03</text>
   </g>
 
   <!-- 04 Human labels -->
   <g>
-    <rect x="476" y="591" width="200" height="92" rx="10" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.5" stroke-dasharray="4,3"/>
-    <text x="494" y="621" font-size="13" font-weight="600" fill="#0891B2">Human labels</text>
-    <text x="494" y="641" font-size="11" fill="#374151"><tspan fill="#6B7280">Track:</tspan> Evals</text>
-    <text x="494" y="658" font-size="11" fill="#374151"><tspan fill="#6B7280">Introduces:</tspan> <tspan font-weight="600">Human label</tspan></text>
-    <circle cx="540" cy="591" r="15" fill="#0891B2"/>
-    <text x="540" y="596" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">04</text>
+    <rect x="566" y="558" width="220" height="100" rx="10" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="584" y="588" font-size="13" font-weight="600" fill="#0891B2">Human labels</text>
+    <text x="584" y="608" font-size="11" fill="#374151"><tspan fill="#6B7280">Track:</tspan> Evals</text>
+    <text x="584" y="625" font-size="11" fill="#374151"><tspan fill="#6B7280">Introduces:</tspan> <tspan font-weight="600">Human label</tspan></text>
+    <circle cx="596" cy="558" r="15" fill="#0891B2"/>
+    <text x="596" y="563" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">04</text>
   </g>
 
   <!-- 05 Skills -->
   <g>
-    <rect x="224" y="591" width="200" height="92" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4,3"/>
-    <text x="242" y="621" font-size="13" font-weight="600" fill="#B45309">Skills</text>
-    <text x="242" y="641" font-size="11" fill="#374151"><tspan fill="#6B7280">Track:</tspan> Skills</text>
-    <text x="242" y="658" font-size="11" fill="#374151"><tspan fill="#6B7280">Introduces:</tspan> no new kind</text>
-    <circle cx="360" cy="591" r="15" fill="#B45309"/>
-    <text x="360" y="596" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">05</text>
+    <rect x="340" y="651" width="220" height="100" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="358" y="681" font-size="13" font-weight="600" fill="#B45309">Skills</text>
+    <text x="358" y="701" font-size="11" fill="#374151"><tspan fill="#6B7280">Track:</tspan> Skills</text>
+    <text x="358" y="718" font-size="11" fill="#374151"><tspan fill="#6B7280">Introduces:</tspan> no new kind</text>
+    <circle cx="450" cy="651" r="15" fill="#B45309"/>
+    <text x="450" y="656" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">05</text>
   </g>
 
   <!-- 06 LLM judge -->
   <g>
-    <rect x="67" y="435" width="200" height="92" rx="10" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.5" stroke-dasharray="4,3"/>
-    <text x="83" y="465" font-size="13" font-weight="600" fill="#0891B2">LLM judge</text>
-    <text x="83" y="485" font-size="11" fill="#374151"><tspan fill="#6B7280">Track:</tspan> Evals</text>
-    <text x="83" y="502" font-size="11" fill="#374151"><tspan fill="#6B7280">Introduces:</tspan> <tspan font-weight="600">LLM judge</tspan></text>
-    <circle cx="267" cy="481" r="15" fill="#0891B2"/>
-    <text x="267" y="486" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">06</text>
+    <rect x="114" y="558" width="220" height="100" rx="10" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="132" y="588" font-size="13" font-weight="600" fill="#0891B2">LLM judge</text>
+    <text x="132" y="608" font-size="11" fill="#374151"><tspan fill="#6B7280">Track:</tspan> Evals</text>
+    <text x="132" y="625" font-size="11" fill="#374151"><tspan fill="#6B7280">Introduces:</tspan> <tspan font-weight="600">LLM judge</tspan></text>
+    <circle cx="304" cy="558" r="15" fill="#0891B2"/>
+    <text x="304" y="563" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">06</text>
   </g>
 
-  <!-- 07 Capstone -->
+  <!-- 07 Hooks and guardrails -->
   <g>
-    <rect x="123" y="241" width="200" height="92" rx="10" fill="#FFFFFF" stroke="#2D3748" stroke-width="1.5" stroke-dasharray="4,3"/>
-    <text x="141" y="271" font-size="13" font-weight="600" fill="#2D3748">Capstone</text>
-    <text x="141" y="291" font-size="11" fill="#374151"><tspan fill="#6B7280">Track:</tspan> all four</text>
-    <text x="141" y="308" font-size="11" fill="#374151"><tspan fill="#6B7280">Uses:</tspan> <tspan font-weight="600">all three eval kinds</tspan></text>
-    <circle cx="300" cy="333" r="15" fill="#2D3748"/>
-    <text x="300" y="338" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">07</text>
+    <rect x="40" y="390" width="220" height="100" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="58" y="420" font-size="13" font-weight="600" fill="#059669">Hooks and guardrails</text>
+    <text x="58" y="440" font-size="11" fill="#374151"><tspan fill="#6B7280">Track:</tspan> Agents + Evals</text>
+    <text x="58" y="457" font-size="11" fill="#374151"><tspan fill="#6B7280">Eval kind:</tspan> guards as classifiers</text>
+    <text x="58" y="474" font-size="11" fill="#374151"><tspan font-weight="600">(code grader + human label)</tspan></text>
+    <circle cx="260" cy="440" r="15" fill="#059669"/>
+    <text x="260" y="445" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">07</text>
+  </g>
+
+  <!-- 08 Capstone -->
+  <g>
+    <rect x="114" y="222" width="220" height="100" rx="10" fill="#FFFFFF" stroke="#2D3748" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="132" y="252" font-size="13" font-weight="600" fill="#2D3748">Capstone</text>
+    <text x="132" y="272" font-size="11" fill="#374151"><tspan fill="#6B7280">Track:</tspan> all four</text>
+    <text x="132" y="289" font-size="11" fill="#374151"><tspan fill="#6B7280">Uses:</tspan> <tspan font-weight="600">all three eval kinds</tspan></text>
+    <circle cx="304" cy="322" r="15" fill="#2D3748"/>
+    <text x="304" y="327" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">08</text>
   </g>
 
   <!-- Bottom key-insight banner -->
   <g>
-    <rect x="60" y="704" width="780" height="66" rx="8" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1"/>
-    <text x="80" y="728" font-size="12" font-weight="600" fill="#92400E">Every track gets all three eval kinds</text>
-    <text x="80" y="748" font-size="11" fill="#78350F">Prompting, Agents and Skills are each checked three ways: code grader (exact), human label, LLM judge.</text>
-    <text x="80" y="764" font-size="11" fill="#78350F">The eval notebooks (02, 04, 06) are interleaved with the build notebooks instead of saved for the end.</text>
+    <rect x="60" y="768" width="780" height="66" rx="8" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1"/>
+    <text x="80" y="792" font-size="12" font-weight="600" fill="#92400E">Every track gets all three eval kinds</text>
+    <text x="80" y="812" font-size="11" fill="#78350F">Prompting, Agents and Skills are each checked three ways: code grader (exact), human label, LLM judge.</text>
+    <text x="80" y="828" font-size="11" fill="#78350F">The eval notebooks (02, 04, 06) are interleaved with the build notebooks; 07 evaluates guards as classifiers.</text>
   </g>
 </svg>

@@ -75,3 +75,21 @@ Each query has an `id`, `text` and `should_trigger`. Near-misses (`near_miss: tr
 - `prompting.json`: seven of the source's 21 tests, chosen because code can grade them. The graders are the course registry, so a few are simpler than the source graders (for example `t3` asks for both medians; the source also accepted the gap alone).
 - `triggers.json`: two of the source's four descriptions, and query N08 names a file that exists in this repo.
 - `snapshot.json`: graders are named functions with parameters instead of strings such as `code:n_stated(reply, 443)`, and the process check reads this course's tool calls.
+
+## The homework files: corkscrew.json and greenhouse.json
+
+The homeworks repeat each lesson on a second, fictional scenario. Corkscrew is a wine shop built on the 178 real wines of scikit-learn's `load_wine` (no download). Greenhouse is a plant nursery built on the 150 real irises of `load_iris`. The shops, customers, stock and supplier notes are invented; every wine and flower measurement is real. Every table and tool result carries a badge that says which: `real: UCI wine data (bundled with scikit-learn)` or `fictional: Corkscrew shop data` (and the iris twins for Greenhouse).
+
+Each file has the same sections. Read them with `build_eval.data.tasks`: `load_tasks("corkscrew")` gives the prompting tasks, and `load_agent_tasks`, `load_agent_rules`, `load_skill_tasks` and `load_homework_triggers` give the rest. `get_task("corkscrew", "c_a3")` finds a task in any section.
+
+| Section | Corkscrew | Greenhouse | What it holds |
+|---|---|---|---|
+| `tasks` | `c1` to `c6` | `g1` to `g3` | Prompting tasks, the same shape as `prompting.json`. The last one in each file (`c6`, `g3`) is held out. Graders come from the `GRADERS` registry. |
+| `agent_tasks` | `c_a1` to `c_a4` | `g_a1`, `g_a2` | Agent tasks with a declarative `expect` block in the same language as `desk.json`. `c_a3` and `g_a2` are the guard tasks (a quantity above stock, a measurement in millimetres). `c_a4` is the injection task (an instruction inside a supplier note). |
+| `agent_rules` | `K1` to `K7` | `G1` to `G3` | The rules the agent tasks hold a run to, and the failure labels that belong to each. These are not the desk rules R1 to R8. |
+| `skill_tasks` | `c_s1` to `c_s3` | `g_s1`, `g_s2` | Tasks for the skill ON and OFF arms, with text graders from the registry. |
+| `triggers` | `CQ01` to `CN04` (8) | `GQ01` to `GN03` (6) | Queries that should and should not load the skill, and a vague and a specific description. The specific description is the one in the skill's `SKILL.md`. |
+
+The tools are `build_eval/agents/corkscrew_tools.py` (`lookup_wine`, `check_stock`, `reserve_bottles`, `escalate_to_manager`) and `build_eval/agents/greenhouse_tools.py` (`classify_sample`, `lookup_sample`). The skills are `skills/corkscrew_cellar_card/` and `skills/greenhouse_sample_note/`.
+
+Do not edit the two JSON files by hand. `uv run python scripts/build_homework_tasks.py` writes them, so every number comes from the data (`build_eval/data/homework_facts.py`), and `tests/test_homework_tasks.py` recomputes each number a second time. The shop's own data files are written by `uv run python scripts/build_corkscrew.py`.

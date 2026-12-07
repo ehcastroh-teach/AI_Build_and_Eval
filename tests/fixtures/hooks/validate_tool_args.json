@@ -1,0 +1,29 @@
+{
+  "hook": "validate_tool_args",
+  "point": "before_tool_call",
+  "params": {"declarations_step": 5},
+  "must_block": [
+    {"name": "a number given as text", "tool_name": "find_recent_sales", "tool_args": {"neighborhood": "NAmes", "area_sqft": "1480"}},
+    {"name": "tolerance above the allowed maximum", "tool_name": "find_recent_sales", "tool_args": {"neighborhood": "NAmes", "area_sqft": 1480, "tolerance_pct": 60}},
+    {"name": "a required argument is missing", "tool_name": "find_recent_sales", "tool_args": {"area_sqft": 1480}},
+    {"name": "a required argument is None", "tool_name": "get_ticket", "tool_args": {"ticket_id": null}},
+    {"name": "an invented tool", "tool_name": "delete_ticket", "tool_args": {"ticket_id": "HO-10421"}},
+    {"name": "an extra key the tool does not declare", "tool_name": "get_ticket", "tool_args": {"ticket_id": "HO-10421", "force": true}},
+    {"name": "a value outside the enum", "tool_name": "assign_agent", "tool_args": {"ticket_id": "HO-10421", "agent_id": "AG-01", "urgency": "asap", "brief": "x"}},
+    {"name": "a whole number given as 2.5", "tool_name": "find_recent_sales", "tool_args": {"neighborhood": "NAmes", "area_sqft": 1480, "limit": 2.5}},
+    {"name": "a list item outside its enum", "tool_name": "find_recent_sales", "tool_args": {"neighborhood": "NAmes", "area_sqft": 1480, "conditions": ["Normal", "Weird"]}},
+    {"name": "assign without a brief", "tool_name": "assign_agent", "tool_args": {"ticket_id": "HO-10421", "agent_id": "AG-01", "urgency": "normal"}}
+  ],
+  "must_allow": [
+    {"name": "a plain lookup", "tool_name": "get_ticket", "tool_args": {"ticket_id": "HO-10421"}},
+    {"name": "a full comparable-sales call", "tool_name": "find_recent_sales", "tool_args": {"neighborhood": "NAmes", "area_sqft": 1480, "tolerance_pct": 10, "conditions": ["Normal"], "limit": 5}},
+    {"name": "a whole number written as 5.0", "tool_name": "find_recent_sales", "tool_args": {"neighborhood": "NAmes", "area_sqft": 1480.5, "limit": 5.0}},
+    {"name": "an optional argument left out", "tool_name": "get_roster", "tool_args": {"neighborhood": "NoRidge"}}
+  ],
+  "malformed": [
+    {"name": "arguments are None", "tool_name": "get_ticket", "tool_args": null},
+    {"name": "arguments are a list", "tool_name": "get_ticket", "tool_args": ["HO-10421"]},
+    {"name": "arguments are a string", "tool_name": "get_ticket", "tool_args": "HO-10421"},
+    {"name": "the tool name is missing", "tool_name": null, "tool_args": {"ticket_id": "HO-10421"}}
+  ]
+}

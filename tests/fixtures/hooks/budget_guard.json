@@ -1,0 +1,19 @@
+{
+  "hook": "budget_guard",
+  "point": "before_model_call",
+  "params": {"max_turns": 6, "max_tool_calls": 6, "max_tokens": 5000},
+  "must_block": [
+    {"name": "six model calls already made", "counters": {"model_calls": 6, "tool_calls": 3, "input_tokens": 100, "output_tokens": 10}},
+    {"name": "more than six tool calls asked for", "counters": {"model_calls": 4, "tool_calls": 7, "input_tokens": 100, "output_tokens": 10}},
+    {"name": "token cap reached", "counters": {"model_calls": 2, "tool_calls": 1, "input_tokens": 4800, "output_tokens": 200}}
+  ],
+  "must_allow": [
+    {"name": "start of a run", "counters": {"model_calls": 0, "tool_calls": 0, "input_tokens": 0, "output_tokens": 0}},
+    {"name": "exactly the allowed tool calls, then the answer", "counters": {"model_calls": 5, "tool_calls": 6, "input_tokens": 4000, "output_tokens": 900}},
+    {"name": "counters missing means zero", "counters": {}}
+  ],
+  "malformed": [
+    {"name": "a counter that is text, not a number", "counters": {"model_calls": "many", "tool_calls": 0}},
+    {"name": "a counter that is None", "counters": {"model_calls": null, "tool_calls": 0}}
+  ]
+}

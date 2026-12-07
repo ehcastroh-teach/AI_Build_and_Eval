@@ -1,0 +1,275 @@
+# recordings/plan.toml - what the owner records (and what the illustrative generator fills).
+#
+# One [[experiment]] table per recording file: recordings/<id>.jsonl.
+#
+# Fields
+#   id          experiment id, "<notebook_stem>/<name>" (it is also the file path under recordings/)
+#   notebook    the notebook that replays it (the full stem; the id folder may be shorter, see 07_hooks)
+#   track       prompting | agents | skills | judge | hooks | homework (the generator loads
+#               scripts/illustrative/<track>.py for the builder of that experiment)
+#   scenario    godzillow (real Ames data) | corkscrew (wine) | greenhouse (iris)
+#   arms        what is compared (a prompt version, a ladder step, ON/OFF, a description, a judge)
+#   tasks       task or item ids; item_id in a record is "<arm>/<task>"
+#   trials      repeated runs of every (arm, task) cell; trial numbers are 0-based
+#   turns       average model calls per run (1 for a single reply, about 3 to 4 for an agent run)
+#   calls       estimated model calls = len(arms) * len(tasks) * trials * turns
+#   status      planned = no illustrative builder yet; implemented = the generator fills every cell
+#
+# Every record made from this plan is marked provenance "illustrative" until the owner re-records
+# with scripts/record_runs.py. The plan, not the generator, says what to record.
+#
+# Task ids that come from a tasks/*.json file match that file. Ids marked "to be fixed by tasks file"
+# (the Corkscrew and Greenhouse homework cells, the judge items) are the ids the builder of that
+# experiment must keep in sync with its own task and label files.
+#
+# Experiments that need no new recording (they re-read others): 02 and 08 (regrade only), the
+# human-label homework (labels the Corkscrew prompt replies below), the capstone homework (suite built
+# from the replies above). 01 Part 2 re-parses the 01 reggie texts with other contract formats.
+
+# ---------------------------------------------------------------------------------------------
+# Prompting (01). Implemented first.
+# ---------------------------------------------------------------------------------------------
+
+[[experiment]]
+id = "01_prompting_with_gemini/reggie"
+notebook = "01_prompting_with_gemini"
+track = "prompting"
+scenario = "godzillow"
+arms = ["v0", "v1", "v2", "v3", "v4", "v5"]
+tasks = ["t1", "t2", "t3", "t4", "t5", "t6", "t7"]
+trials = 6
+turns = 1
+calls = 252
+status = "implemented"
+
+# ---------------------------------------------------------------------------------------------
+# Agents (03) and hooks (07). The desk agent: 4 ladder steps x 8 tasks (tasks/desk.json).
+# ---------------------------------------------------------------------------------------------
+
+[[experiment]]
+id = "03_agents_tool_loop/desk"
+notebook = "03_agents_tool_loop"
+track = "agents"
+scenario = "godzillow"
+arms = ["step1", "step3", "step5", "step6"]
+tasks = ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"]
+trials = 4
+turns = 4
+calls = 512
+status = "planned"
+
+# A guard whose block changes what the model sees next is a new arm (PLAN A2, replay rule), so the
+# guarded run is recorded on its own: step 6 plus the roster guard and the argument validator.
+[[experiment]]
+id = "07_hooks/desk_step6_guarded"
+notebook = "07_hooks_and_guardrails"
+track = "hooks"
+scenario = "godzillow"
+arms = ["step6_guarded"]
+tasks = ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"]
+trials = 4
+turns = 4
+calls = 128
+status = "planned"
+
+# ---------------------------------------------------------------------------------------------
+# Skills (05). Snapshot ON/OFF (tasks/snapshot.json) and trigger queries (tasks/triggers.json).
+# ---------------------------------------------------------------------------------------------
+
+[[experiment]]
+id = "05_skills_as_folders/snapshot"
+notebook = "05_skills_as_folders"
+track = "skills"
+scenario = "godzillow"
+arms = ["on", "off"]
+tasks = ["T1", "T2", "T3"]
+trials = 6
+turns = 3
+calls = 108
+status = "planned"
+
+# The unit is the query (n = 16); the 3 trials of one query are not independent.
+[[experiment]]
+id = "05_skills_as_folders/triggers"
+notebook = "05_skills_as_folders"
+track = "skills"
+scenario = "godzillow"
+arms = ["D2", "D3"]
+tasks = ["Q01", "Q02", "Q03", "Q04", "Q05", "Q06", "Q07", "Q08", "N01", "N02", "N03", "N04", "N05", "N06", "N07", "N08"]
+trials = 3
+turns = 1
+calls = 96
+status = "planned"
+
+# ---------------------------------------------------------------------------------------------
+# Judge (06). 24 labelled items (labels/items.csv, 8 per track, ids to be fixed by tasks file),
+# a position-swap probe (12 pairs x 2 orders) and a verbosity probe (12 items x plain and padded).
+# ---------------------------------------------------------------------------------------------
+
+[[experiment]]
+id = "06_llm_judge_calibration/judge"
+notebook = "06_llm_judge_calibration"
+track = "judge"
+scenario = "godzillow"
+arms = ["judge_a", "judge_b"]
+tasks = ["i01", "i02", "i03", "i04", "i05", "i06", "i07", "i08", "i09", "i10", "i11", "i12", "i13", "i14", "i15", "i16", "i17", "i18", "i19", "i20", "i21", "i22", "i23", "i24"]
+trials = 3
+turns = 1
+calls = 144
+status = "planned"
+
+[[experiment]]
+id = "06_llm_judge_calibration/position"
+notebook = "06_llm_judge_calibration"
+track = "judge"
+scenario = "godzillow"
+arms = ["a_first", "b_first"]
+tasks = ["p01", "p02", "p03", "p04", "p05", "p06", "p07", "p08", "p09", "p10", "p11", "p12"]
+trials = 3
+turns = 1
+calls = 72
+status = "planned"
+
+[[experiment]]
+id = "06_llm_judge_calibration/verbosity"
+notebook = "06_llm_judge_calibration"
+track = "judge"
+scenario = "godzillow"
+arms = ["plain", "padded"]
+tasks = ["x01", "x02", "x03", "x04", "x05", "x06", "x07", "x08", "x09", "x10", "x11", "x12"]
+trials = 3
+turns = 1
+calls = 72
+status = "planned"
+
+# ---------------------------------------------------------------------------------------------
+# Homework (Corkscrew wine shop, then the Greenhouse iris transfer). Titles of the homework
+# notebooks equal the lesson titles. Small N: 3 trials.
+# ---------------------------------------------------------------------------------------------
+
+# HW01 Corkscrew prompt versions: c0 is a weak prompt, c1 adds the output contract, c2 adds the data.
+[[experiment]]
+id = "prompting_with_gemini_homework/corkscrew_prompts"
+notebook = "prompting_with_gemini_homework"
+track = "homework"
+scenario = "corkscrew"
+arms = ["c0", "c1", "c2"]
+tasks = ["k1", "k2", "k3", "k4"]
+trials = 3
+turns = 1
+calls = 36
+status = "planned"
+
+[[experiment]]
+id = "prompting_with_gemini_homework/greenhouse_prompts"
+notebook = "prompting_with_gemini_homework"
+track = "homework"
+scenario = "greenhouse"
+arms = ["g0", "g1"]
+tasks = ["g1", "g2", "g3"]
+trials = 3
+turns = 1
+calls = 18
+status = "planned"
+
+# HW03 Corkscrew stock-lookup agent. Includes the reserve_bottles tool (the tool HW07 guards).
+[[experiment]]
+id = "agents_tool_loop_homework/corkscrew_stock"
+notebook = "agents_tool_loop_homework"
+track = "homework"
+scenario = "corkscrew"
+arms = ["step1", "step3"]
+tasks = ["w1", "w2", "w3", "w4"]
+trials = 3
+turns = 3
+calls = 72
+status = "planned"
+
+[[experiment]]
+id = "agents_tool_loop_homework/greenhouse_classify"
+notebook = "agents_tool_loop_homework"
+track = "homework"
+scenario = "greenhouse"
+arms = ["step1", "step3"]
+tasks = ["gw1", "gw2", "gw3"]
+trials = 3
+turns = 3
+calls = 54
+status = "planned"
+
+# HW05 corkscrew_cellar_card skill ON/OFF, and its Greenhouse stub.
+[[experiment]]
+id = "skills_as_folders_homework/corkscrew_cellar_card"
+notebook = "skills_as_folders_homework"
+track = "homework"
+scenario = "corkscrew"
+arms = ["on", "off"]
+tasks = ["s1", "s2", "s3"]
+trials = 3
+turns = 3
+calls = 54
+status = "planned"
+
+[[experiment]]
+id = "skills_as_folders_homework/greenhouse_card"
+notebook = "skills_as_folders_homework"
+track = "homework"
+scenario = "greenhouse"
+arms = ["on", "off"]
+tasks = ["s1", "s2"]
+trials = 3
+turns = 3
+calls = 36
+status = "planned"
+
+# HW06 calibrate a judge. Uses supplied reference labels, so it stands alone from HW04.
+# Greenhouse: at least 3 positives and 3 negatives (6 items).
+[[experiment]]
+id = "llm_judge_calibration_homework/corkscrew_judge"
+notebook = "llm_judge_calibration_homework"
+track = "homework"
+scenario = "corkscrew"
+arms = ["judge"]
+tasks = ["i01", "i02", "i03", "i04", "i05", "i06", "i07", "i08", "i09", "i10", "i11", "i12", "i13", "i14", "i15", "i16", "i17", "i18", "i19", "i20"]
+trials = 3
+turns = 1
+calls = 60
+status = "planned"
+
+[[experiment]]
+id = "llm_judge_calibration_homework/greenhouse_judge"
+notebook = "llm_judge_calibration_homework"
+track = "homework"
+scenario = "greenhouse"
+arms = ["judge"]
+tasks = ["i01", "i02", "i03", "i04", "i05", "i06"]
+trials = 3
+turns = 1
+calls = 18
+status = "planned"
+
+# HW07 hooks: guard reserve_bottles (unknown customer, quantity above stock). A new arm, because
+# a block changes what the model sees next. Greenhouse: a schema guard on classify_sample.
+[[experiment]]
+id = "hooks_and_guardrails_homework/corkscrew_reserve_guarded"
+notebook = "hooks_and_guardrails_homework"
+track = "homework"
+scenario = "corkscrew"
+arms = ["guarded"]
+tasks = ["w1", "w2", "w3", "w4"]
+trials = 3
+turns = 3
+calls = 36
+status = "planned"
+
+[[experiment]]
+id = "hooks_and_guardrails_homework/greenhouse_schema_guarded"
+notebook = "hooks_and_guardrails_homework"
+track = "homework"
+scenario = "greenhouse"
+arms = ["guarded"]
+tasks = ["gw1", "gw2", "gw3"]
+trials = 3
+turns = 3
+calls = 27
+status = "planned"

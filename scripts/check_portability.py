@@ -67,6 +67,8 @@ WIN_RESERVED = (
     | {f"LPT{i}" for i in range(1, 10)}
 )
 
+# These four patterns are also in build_eval/privacy.py (the privacy guard uses them on every model request).
+# This script must run with nothing installed, so it keeps its own copy; tests/test_privacy.py fails if they differ.
 KEY_LITERAL = re.compile(r"AIza[0-9A-Za-z_\-]{30,}")
 KEY_ASSIGN = re.compile(
     r"""\b(GEMINI_API_KEY|GOOGLE_API_KEY)\b["']?\]?\s*[:=]\s*["']?([^\s"'`]+)"""

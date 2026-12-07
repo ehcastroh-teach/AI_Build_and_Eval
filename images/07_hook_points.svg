@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 690" role="img" aria-labelledby="t07b d07b" font-family="'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title id="t07b">The six hook points on the agent loop</title>
+  <desc id="d07b">The agent loop drawn as a ring. Ask the model leads to Run the tool on a function call, then Add result to history, then back to Ask the model. A plain text reply leaves the loop to Stop. Six hook points are marked. Guards, in rose, are 1 before_model_call and 3 before_tool_call. Observers, in teal, are 2 after_model_call, 4 after_tool_call, 5 on_stop and 6 on_error. When before_tool_call blocks, the tool never runs and the model sees blocked by the hook name as the tool result. Only before points can block, and the first block wins.</desc>
+  <rect width="900" height="690" fill="#FAFAF9"/>
+
+  <!-- Title -->
+  <rect x="40" y="28" width="6" height="34" fill="#F59E0B"/>
+  <text x="58" y="46" font-size="22" font-weight="600" fill="#1A1A1A">The six hook points on the agent loop</text>
+  <text x="58" y="66" font-size="13" fill="#6B7280">Guards sit before a step and can block it; observers watch and log</text>
+
+  <!-- Legend -->
+  <g>
+    <circle cx="70" cy="98" r="9" fill="#BE185D"/>
+    <text x="88" y="102" font-size="11" fill="#374151"><tspan font-weight="600" fill="#BE185D">guard</tspan> - allows or blocks, fails closed</text>
+    <circle cx="380" cy="98" r="9" fill="#0891B2"/>
+    <text x="398" y="102" font-size="11" fill="#374151"><tspan font-weight="600" fill="#0891B2">observer</tspan> - logs only, fails open</text>
+  </g>
+
+  <!-- on_error bar (hook point 6) -->
+  <g>
+    <rect x="100" y="120" width="640" height="36" rx="6" fill="#0891B2" fill-opacity="0.08" stroke="#0891B2" stroke-width="1"/>
+    <rect x="100" y="120" width="6" height="36" rx="2" fill="#0891B2"/>
+    <circle cx="132" cy="138" r="12" fill="#0891B2"/>
+    <text x="132" y="143" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">6</text>
+    <text x="154" y="143" font-size="12" font-weight="600" fill="#0891B2" font-family="'SF Mono', Menlo, Consolas, monospace">on_error</text>
+    <text x="232" y="143" font-size="11" fill="#374151">observer: an error in a model call or a tool lands here</text>
+    <line x1="190" y1="156" x2="190" y2="200" stroke="#0891B2" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <line x1="650" y1="156" x2="650" y2="200" stroke="#0891B2" stroke-width="1.5" stroke-dasharray="4,3"/>
+  </g>
+
+  <!-- Node A: ask the model -->
+  <g>
+    <rect x="100" y="200" width="180" height="60" rx="6" fill="#FFFFFF" stroke="#6B46C1" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <rect x="100" y="200" width="6" height="60" rx="2" fill="#6B46C1"/>
+    <text x="124" y="226" font-size="13" font-weight="600" fill="#6B46C1">Ask the model</text>
+    <text x="124" y="246" font-size="11" fill="#374151">text, or a function call</text>
+  </g>
+
+  <!-- Node B: run the tool -->
+  <g>
+    <rect x="560" y="200" width="180" height="60" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <rect x="560" y="200" width="6" height="60" rx="2" fill="#059669"/>
+    <text x="584" y="226" font-size="13" font-weight="600" fill="#059669">Run the tool</text>
+    <text x="584" y="246" font-size="11" fill="#374151">your code, not the model</text>
+  </g>
+
+  <!-- Node C: history -->
+  <g>
+    <rect x="560" y="380" width="180" height="60" rx="6" fill="#FFFFFF" stroke="#4C51BF" stroke-width="1.5"/>
+    <rect x="560" y="380" width="6" height="60" rx="2" fill="#4C51BF"/>
+    <text x="584" y="406" font-size="13" font-weight="600" fill="#4C51BF">Add result to history</text>
+    <text x="584" y="426" font-size="11" fill="#374151">result or block notice</text>
+  </g>
+
+  <!-- Node Stop -->
+  <g>
+    <rect x="100" y="340" width="180" height="60" rx="6" fill="#FFFFFF" stroke="#2D3748" stroke-width="1.5"/>
+    <rect x="100" y="340" width="6" height="60" rx="2" fill="#2D3748"/>
+    <text x="124" y="366" font-size="13" font-weight="600" fill="#2D3748">Stop</text>
+    <text x="124" y="386" font-size="11" fill="#374151">the final answer is out</text>
+  </g>
+
+  <!-- Arrow A -> B (function call) -->
+  <line x1="280" y1="230" x2="550" y2="230" stroke="#6B46C1" stroke-width="1.5"/>
+  <polygon points="560,230 550,225 550,235" fill="#6B46C1"/>
+
+  <!-- Arrow B -> C (tool result) -->
+  <line x1="650" y1="260" x2="650" y2="370" stroke="#059669" stroke-width="1.5"/>
+  <polygon points="650,380 645,370 655,370" fill="#059669"/>
+
+  <!-- Arrow A -> Stop (plain text) -->
+  <line x1="190" y1="260" x2="190" y2="330" stroke="#6B46C1" stroke-width="1.5"/>
+  <polygon points="190,340 185,330 195,330" fill="#6B46C1"/>
+  <text x="172" y="304" text-anchor="end" font-size="11" fill="#6B46C1">plain text reply</text>
+
+  <!-- Return path: history -> ask the model -->
+  <polyline points="650,440 650,490 60,490 60,230 90,230" fill="none" stroke="#4C51BF" stroke-width="1.5"/>
+  <polygon points="100,230 90,225 90,235" fill="#4C51BF"/>
+  <text x="560" y="482" text-anchor="middle" font-size="10" font-style="italic" fill="#6B7280">repeat with the new history</text>
+
+  <!-- Block path: before_tool_call -> history -->
+  <polyline points="480,242 480,395 550,395" fill="none" stroke="#BE185D" stroke-width="1.5"/>
+  <polygon points="560,395 550,390 550,400" fill="#BE185D"/>
+  <text x="468" y="334" text-anchor="end" font-size="11" font-style="italic" fill="#BE185D">blocked: the tool never runs;</text>
+  <text x="468" y="350" text-anchor="end" font-size="11" font-style="italic" fill="#BE185D">the model sees</text>
+  <text x="468" y="366" text-anchor="end" font-size="11" font-style="italic" fill="#BE185D">"blocked by &lt;hook&gt;"</text>
+
+  <!-- Hook point 1: before_model_call (guard) -->
+  <g>
+    <circle cx="300" cy="490" r="12" fill="#BE185D"/>
+    <text x="300" y="495" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">1</text>
+    <rect x="235" y="508" width="130" height="34" rx="6" fill="#FFFFFF" stroke="#BE185D" stroke-width="1"/>
+    <text x="300" y="523" text-anchor="middle" font-size="11" font-weight="600" fill="#BE185D" font-family="'SF Mono', Menlo, Consolas, monospace">before_model_call</text>
+    <text x="300" y="536" text-anchor="middle" font-size="10" fill="#6B7280">guard</text>
+  </g>
+
+  <!-- Hook point 2: after_model_call (observer) -->
+  <g>
+    <circle cx="350" cy="230" r="12" fill="#0891B2"/>
+    <text x="350" y="235" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">2</text>
+    <rect x="285" y="250" width="130" height="34" rx="6" fill="#FFFFFF" stroke="#0891B2" stroke-width="1"/>
+    <text x="350" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#0891B2" font-family="'SF Mono', Menlo, Consolas, monospace">after_model_call</text>
+    <text x="350" y="278" text-anchor="middle" font-size="10" fill="#6B7280">observer</text>
+  </g>
+
+  <!-- Hook point 3: before_tool_call (guard, can block) -->
+  <g>
+    <circle cx="480" cy="230" r="12" fill="#BE185D"/>
+    <text x="480" y="235" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">3</text>
+    <rect x="415" y="176" width="130" height="34" rx="6" fill="#FFFFFF" stroke="#BE185D" stroke-width="1"/>
+    <text x="480" y="191" text-anchor="middle" font-size="11" font-weight="600" fill="#BE185D" font-family="'SF Mono', Menlo, Consolas, monospace">before_tool_call</text>
+    <text x="480" y="204" text-anchor="middle" font-size="10" fill="#6B7280">guard, can block</text>
+  </g>
+
+  <!-- Hook point 4: after_tool_call (observer) -->
+  <g>
+    <circle cx="650" cy="320" r="12" fill="#0891B2"/>
+    <text x="650" y="325" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">4</text>
+    <rect x="672" y="303" width="130" height="34" rx="6" fill="#FFFFFF" stroke="#0891B2" stroke-width="1"/>
+    <text x="737" y="318" text-anchor="middle" font-size="11" font-weight="600" fill="#0891B2" font-family="'SF Mono', Menlo, Consolas, monospace">after_tool_call</text>
+    <text x="737" y="331" text-anchor="middle" font-size="10" fill="#6B7280">observer</text>
+  </g>
+
+  <!-- Hook point 5: on_stop (observer) -->
+  <g>
+    <circle cx="190" cy="300" r="12" fill="#0891B2"/>
+    <text x="190" y="305" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">5</text>
+    <rect x="212" y="283" width="100" height="34" rx="6" fill="#FFFFFF" stroke="#0891B2" stroke-width="1"/>
+    <text x="262" y="298" text-anchor="middle" font-size="11" font-weight="600" fill="#0891B2" font-family="'SF Mono', Menlo, Consolas, monospace">on_stop</text>
+    <text x="262" y="311" text-anchor="middle" font-size="10" fill="#6B7280">observer</text>
+  </g>
+
+  <!-- Bottom key-insight banner -->
+  <g>
+    <rect x="60" y="580" width="780" height="88" rx="8" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1"/>
+    <text x="80" y="604" font-size="12" font-weight="600" fill="#92400E">Only before_* points can block; first block wins</text>
+    <text x="80" y="624" font-size="11" fill="#78350F">A blocked tool call does not end the run: the model gets "blocked by &lt;hook&gt;" as the tool result and can adapt.</text>
+    <text x="80" y="640" font-size="11" fill="#78350F">after_*, on_stop and on_error only observe. A crash in an observer never stops the run; a crash in a guard blocks.</text>
+    <text x="80" y="654" font-size="10" fill="#B45309" font-style="italic">Hooks are code your loop runs at these named moments, so they run every time, whatever the model decides.</text>
+  </g>
+</svg>
