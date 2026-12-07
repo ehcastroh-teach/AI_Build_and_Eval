@@ -146,3 +146,32 @@ def test_bonferroni_and_familywise_error():
     assert stats.bonferroni([0.01, 0.04, 0.5]) == pytest.approx([0.03, 0.12, 1.0])
     assert stats.familywise_error(0.05, 21) == pytest.approx(0.659, abs=0.001)
     assert stats.familywise_error(0.05, 1) == pytest.approx(0.05)
+
+
+def test_kappa_is_zero_not_undefined_when_only_one_rater_uses_a_single_label():
+    """p_e = the other rater's yes-rate = p_o, so kappa = 0 (sklearn agrees). Both orders."""
+    mixed = [1] * 23 + [0]
+    always = [1] * 24
+    never = [0] * 24
+    for a, b in ((always, mixed), (mixed, always), (never, [0] * 20 + [1] * 4), ([0] * 20 + [1] * 4, never)):
+        assert stats.cohen_kappa(a, b) == pytest.approx(0.0, abs=1e-12)
+        assert stats.cohen_kappa(a, b) == pytest.approx(cohen_kappa_score(a, b), abs=1e-12)
+
+
+def test_kappa_is_undefined_only_when_both_raters_use_the_same_single_label():
+    assert math.isnan(stats.cohen_kappa([1] * 5, [1] * 5))
+    assert math.isnan(stats.cohen_kappa([0] * 5, [0] * 5))
+    # two raters that are each constant but with different labels: p_e = 0, kappa is defined and is -0 / 1 = 0 agreement
+    assert stats.cohen_kappa([1] * 5, [0] * 5) == pytest.approx(0.0, abs=1e-12)
+
+
+def test_no_course_text_calls_kappa_undefined_for_one_constant_rater():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    wrong = ("undefined when a labeler uses one label", "nan when either rater used one label", "kappa undefined: one rater used one label")
+    files = list(root.glob("*.ipynb")) + [root / "build_eval" / "evals" / "calibrate.py", root / "build_eval" / "evals" / "stats.py"]
+    for file in files:
+        text = file.read_text(encoding="utf-8")
+        for phrase in wrong:
+            assert phrase not in text, f"{file.name} still says: {phrase}"

@@ -7,6 +7,8 @@ functions, so a change here that alters a request breaks every replay. These tes
 
 from __future__ import annotations
 
+import math
+
 import pytest
 
 from build_eval.agents.runs import ARM_STEPS, arm_step
@@ -134,3 +136,18 @@ def test_position_and_verbosity_summaries_by_hand():
         {"form": "plain", "probe": "x02", "label": 1}, {"form": "padded", "probe": "x02", "label": 1},
     ])
     assert ver["new_passes"] == 1 and ver["lost_passes"] == 0 and ver["plain_rate"] == 0.5 and ver["padded_rate"] == 1.0
+
+
+def test_calibration_table_kappa_is_zero_for_an_always_pass_judge_and_nan_only_when_both_are_constant():
+    import pandas as pd
+
+    def table(judge_labels, human_labels):
+        rows = [{"arm": "judge_a", "item_id": f"i{n}", "criterion": "honest_caveat", "trial": t, "label": v, "passed": bool(v), "reason": ""}
+                for n, v in enumerate(judge_labels) for t in range(3)]
+        labels = pd.DataFrame([{"item_id": f"i{n}", "criterion": "honest_caveat", "label": v} for n, v in enumerate(human_labels)])
+        return calibrate.calibration_table(rows, labels, ["judge_a"], ["honest_caveat"])[0]
+
+    always_pass_vs_mixed = table([1] * 24, [1] * 23 + [0])
+    assert always_pass_vs_mixed["kappa"] == pytest.approx(0.0, abs=1e-12)  # 0, not nan
+    assert math.isnan(table([1] * 6, [1] * 6)["kappa"])  # both used the same single label
+    assert "0 when only one rater" in calibrate.calibration_table.__doc__

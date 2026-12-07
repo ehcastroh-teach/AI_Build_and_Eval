@@ -228,7 +228,7 @@ def calibration_table(rows: Sequence[dict], labels, arms: Sequence[str] = JUDGE_
     """One row per (judge, criterion): how its majority verdict compares with the human labels.
 
     Columns: arm, criterion, n, yy, yn, ny, nn (judge first, human second), agree, agreement and its Wilson interval,
-    kappa (nan when either rater used one label for every item), human_positive (items the human gave a 1),
+    kappa (0 when only one rater used a single label for every item, nan only when both raters used the same single label), human_positive (items the human gave a 1),
     always_pass_agreement (the agreement of a "judge" that says pass every time: the baseline to beat).
     """
     out = []
