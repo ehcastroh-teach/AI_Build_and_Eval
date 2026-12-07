@@ -25,7 +25,7 @@ Then open `example/out/dashboard.html` in any browser (double-click it). Add `--
 
 If you have already activated the course environment (the `.venv` that `uv sync` makes), `python example/run.py` does the same.
 
-Do not want to run anything yet? A finished dashboard is already in `example/out/dashboard.html`. That sample is safe: a run builds its files in a scratch folder (`example/out/work/stage/`) and copies them into `example/out/` only when the whole run succeeded, so an edited request, a privacy block or a crash cannot delete it. If you ever lose or overwrite it, `uv run python example/run.py` rebuilds it byte for byte (a test checks that).
+Do not want to run anything yet? Open the hosted copy of the finished sample: <https://ehcastroh-teach.github.io/AI_Build_and_Eval/>. The same dashboard is already in `example/out/dashboard.html`. That sample is safe: a run builds its files in a scratch folder (`example/out/work/stage/`) and copies them into `example/out/` only when the whole run succeeded, so an edited request, a privacy block or a crash cannot delete it. If you ever lose or overwrite it, `uv run python example/run.py` rebuilds it byte for byte (a test checks that).
 
 ## What you will see
 
