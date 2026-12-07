@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 690" role="img" aria-labelledby="t06a d06a" font-family="'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title id="t06a">Anatomy of an LLM judge</title>
+  <desc id="d06a">A rubric of binary criteria and the item to grade go into a judge model, which should be the cheapest model that works and a different model than the one under test. The judge returns a JSON verdict with pass and reason. The verdict is compared with your human labels using a confusion matrix and kappa. A judge is a classifier you must calibrate.</desc>
+  <defs>
+    <marker id="arr06" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#6B7280"/>
+    </marker>
+  </defs>
+  <rect width="800" height="690" fill="#FAFAF9"/>
+  <text x="400" y="42" text-anchor="middle" font-size="22" font-weight="600" fill="#1A1A1A">Anatomy of an LLM judge</text>
+  <text x="400" y="66" text-anchor="middle" font-size="13" font-weight="400" fill="#6B7280">What goes in, what comes out, and how you check it</text>
+
+  <!-- Row 1: inputs -->
+  <g>
+    <rect x="60" y="96" width="330" height="84" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+    <rect x="60" y="96" width="6" height="84" rx="3" fill="#B45309"/>
+    <text x="86" y="124" font-size="14" font-weight="600" fill="#B45309">Rubric</text>
+    <text x="86" y="146" font-size="13" fill="#374151">Binary criteria: each one passes or fails</text>
+    <text x="86" y="166" font-size="12" font-style="italic" fill="#6B7280">written down before you look at results</text>
+  </g>
+  <g>
+    <rect x="410" y="96" width="330" height="84" rx="10" fill="#FFFFFF" stroke="#2D3748" stroke-width="1.5"/>
+    <rect x="410" y="96" width="6" height="84" rx="3" fill="#2D3748"/>
+    <text x="436" y="124" font-size="14" font-weight="600" fill="#2D3748">Item to grade</text>
+    <text x="436" y="146" font-size="13" fill="#374151">One reply from the model under test</text>
+    <text x="436" y="166" font-size="12" font-style="italic" fill="#6B7280">replayed from the saved run</text>
+  </g>
+
+  <!-- Arrows into judge -->
+  <line x1="225" y1="180" x2="225" y2="226" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr06)"/>
+  <line x1="575" y1="180" x2="575" y2="226" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr06)"/>
+
+  <!-- Row 2: judge -->
+  <g>
+    <rect x="60" y="230" width="680" height="92" rx="10" fill="#FFFFFF" stroke="#6B46C1" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <rect x="60" y="230" width="6" height="92" rx="3" fill="#6B46C1"/>
+    <text x="86" y="258" font-size="14" font-weight="600" fill="#6B46C1">Judge model</text>
+    <text x="86" y="280" font-size="13" fill="#374151">The cheapest model that works, and a different model than the one under test</text>
+    <text x="86" y="300" font-size="12" font-style="italic" fill="#6B7280">a model grading its own output tends to flatter it</text>
+  </g>
+
+  <!-- Arrow to verdict -->
+  <line x1="225" y1="322" x2="225" y2="366" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr06)"/>
+
+  <!-- Row 3: verdict and human labels -->
+  <g>
+    <rect x="60" y="370" width="330" height="84" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <rect x="60" y="370" width="6" height="84" rx="3" fill="#059669"/>
+    <text x="86" y="398" font-size="14" font-weight="600" fill="#059669">JSON verdict</text>
+    <rect x="86" y="410" width="280" height="22" rx="4" fill="#F0FDF4"/>
+    <text x="226" y="425" text-anchor="middle" font-size="11" fill="#059669" font-family="'SF Mono', Menlo, Consolas, monospace">{"pass": true, "reason": "..."}</text>
+    <text x="86" y="448" font-size="12" font-style="italic" fill="#6B7280">one verdict per item</text>
+  </g>
+  <g>
+    <rect x="410" y="370" width="330" height="84" rx="10" fill="#FFFFFF" stroke="#2D3748" stroke-width="1.5"/>
+    <rect x="410" y="370" width="6" height="84" rx="3" fill="#2D3748"/>
+    <text x="436" y="398" font-size="14" font-weight="600" fill="#2D3748">YOUR human labels</text>
+    <text x="436" y="420" font-size="13" fill="#374151">The same items, labeled by you</text>
+    <text x="436" y="440" font-size="12" font-style="italic" fill="#6B7280">the reference the judge is scored against</text>
+  </g>
+
+  <!-- Arrows into comparison -->
+  <line x1="225" y1="454" x2="225" y2="494" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr06)"/>
+  <line x1="575" y1="454" x2="575" y2="494" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arr06)"/>
+
+  <!-- Row 4: comparison -->
+  <g>
+    <rect x="60" y="498" width="680" height="92" rx="10" fill="#FFFFFF" stroke="#4C51BF" stroke-width="1.5"/>
+    <rect x="60" y="498" width="6" height="92" rx="3" fill="#4C51BF"/>
+    <text x="86" y="526" font-size="14" font-weight="600" fill="#4C51BF">Compare the judge with you</text>
+    <text x="86" y="548" font-size="13" fill="#374151">Confusion matrix (where it agrees and where it slips) and Cohen's kappa</text>
+    <text x="86" y="568" font-size="12" font-style="italic" fill="#6B7280">kappa is agreement beyond chance; low kappa means fix the rubric and re-run</text>
+  </g>
+
+  <!-- Key insight -->
+  <g>
+    <rect x="60" y="610" width="680" height="56" rx="8" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1"/>
+    <text x="80" y="632" font-size="12" font-weight="600" fill="#92400E">A judge is a classifier you must calibrate</text>
+    <text x="80" y="650" font-size="11" fill="#78350F">Until it agrees with your labels, its pass or fail is an opinion, not a measurement.</text>
+  </g>
+</svg>

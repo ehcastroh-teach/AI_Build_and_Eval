@@ -1,0 +1,122 @@
+# CI for the course repo. It proves the "no key, no network, any OS" promise.
+#
+# No secrets are used anywhere, so every notebook must run from recordings.
+# Job "checks" runs the full gate on a normal checkout. Job "zip_copy" repeats
+# the environment build and the notebooks from an unzipped copy placed in a
+# deep Downloads path, the way a student who clicked "Download ZIP" would
+# have it (no git history, no executable bits, a doubled folder name).
+#
+# The pinned action versions were looked up on 2026-12-07:
+#   astral-sh/setup-uv   v10.4.2  (latest release tag that day)
+#   actions/checkout     v7.0.1   (latest release tag that day)
+# The builder could not run this workflow (Linux only). The owner must watch
+# the first run on every operating system leg.
+
+name: run_notebooks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # Print non-ASCII text safely on Windows runners. This does not hide missing
+  # encoding= arguments, which the portability gates check separately.
+  PYTHONIOENCODING: utf-8
+  UV_NO_PROGRESS: "1"
+
+jobs:
+  checks:
+    name: checks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # macos-latest is Apple Silicon (arm64). macos-15-intel is the Intel Mac leg.
+        os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]  # TODO: verify the Intel runner label
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install the locked packages
+        run: uv sync --frozen
+
+      - name: Check the setup
+        run: uv run python -m pase.check_setup
+
+      - name: Run the tests
+        run: uv run pytest -q
+
+      - name: Check portability
+        run: uv run python scripts/check_portability.py
+
+      - name: Run every notebook offline
+        run: uv run python scripts/run_all_notebooks.py
+
+  zip_copy:
+    name: zip copy (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]  # TODO: verify the Intel runner label
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Build a ZIP of HEAD and unzip it into a deep Downloads path
+        env:
+          WORK_DIR: ${{ runner.temp }}
+        run: |
+          uv run --no-project python - <<'PY'
+          import os
+          import subprocess
+          import zipfile
+          from pathlib import Path
+
+          name = "AI_Prompts_Agents_Skills_Evals"
+          top = f"{name}-main"
+          work = Path(os.environ["WORK_DIR"])
+          zip_path = work / "course.zip"
+          subprocess.run(
+              ["git", "archive", "--format=zip", f"--prefix={top}/", "-o", str(zip_path), "HEAD"],
+              check=True,
+          )
+          # Downloads/<top>/<top>/ is the doubled folder a browser ZIP produces.
+          target = work / "home" / "Downloads" / top
+          target.mkdir(parents=True)
+          with zipfile.ZipFile(zip_path) as archive:
+              archive.extractall(target)  # extractall drops executable bits, like a student's unzip
+          repo_copy = target / top
+          print("unzipped to:", repo_copy, "length", len(str(repo_copy)))
+          with Path(os.environ["GITHUB_ENV"]).open("a", encoding="utf-8") as env_file:
+              env_file.write(f"ZIP_ROOT={repo_copy.as_posix()}\n")
+          PY
+
+      - name: Install the locked packages in the copy
+        working-directory: ${{ env.ZIP_ROOT }}
+        run: uv sync --frozen
+
+      - name: Check the setup in the copy
+        working-directory: ${{ env.ZIP_ROOT }}
+        run: uv run python -m pase.check_setup
+
+      - name: Run every notebook offline in the copy
+        working-directory: ${{ env.ZIP_ROOT }}
+        run: uv run python scripts/run_all_notebooks.py

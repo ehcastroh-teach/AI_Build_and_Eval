@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 820" role="img" aria-labelledby="t05a d05a" font-family="'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title id="t05a">Anatomy of a skill folder</title>
+  <desc id="d05a">A skill folder has four parts loaded at different times. The SKILL.md frontmatter (name and description) is always loaded and tiny. The SKILL.md body loads when the skill fires. Scripts are run by code and only their output enters the context. References are read on demand. Progressive disclosure means paying for tokens only when needed.</desc>
+  <rect width="900" height="820" fill="#FAFAF9"/>
+
+  <!-- Title -->
+  <rect x="40" y="28" width="6" height="34" fill="#F59E0B"/>
+  <text x="58" y="46" font-size="22" font-weight="600" fill="#1A1A1A">Anatomy of a skill folder</text>
+  <text x="58" y="66" font-size="13" fill="#6B7280">Four parts, loaded at four different moments</text>
+
+  <!-- Outer frame -->
+  <rect x="20" y="90" width="860" height="700" rx="14" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <rect x="360" y="78" width="180" height="24" rx="6" fill="#1A1A1A"/>
+  <text x="450" y="95" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">A skill is a folder</text>
+
+  <!-- Folder outline (tab + body) -->
+  <rect x="350" y="112" width="150" height="22" rx="6" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.5"/>
+  <text x="362" y="127" font-size="11" font-weight="600" fill="#374151" font-family="'SF Mono', Menlo, Consolas, monospace">my_skill/</text>
+  <rect x="350" y="128" width="200" height="512" rx="12" fill="#FFFFFF" fill-opacity="0.6" stroke="#6B7280" stroke-width="1.5"/>
+
+  <!-- Layer 1: frontmatter -->
+  <g>
+    <rect x="362" y="144" width="176" height="110" rx="10" fill="#0891B2" fill-opacity="0.08" stroke="#0891B2" stroke-width="1.5"/>
+    <text x="450" y="190" text-anchor="middle" font-size="13" font-weight="600" fill="#0891B2">SKILL.md frontmatter</text>
+    <text x="450" y="208" text-anchor="middle" font-size="11" fill="#374151" font-family="'SF Mono', Menlo, Consolas, monospace">name, description</text>
+    <text x="450" y="230" text-anchor="middle" font-size="10" font-style="italic" fill="#6B7280">always loaded, tiny</text>
+  </g>
+
+  <!-- Layer 2: body -->
+  <g>
+    <rect x="362" y="266" width="176" height="110" rx="10" fill="#4C51BF" fill-opacity="0.08" stroke="#4C51BF" stroke-width="1.5"/>
+    <text x="450" y="312" text-anchor="middle" font-size="13" font-weight="600" fill="#4C51BF">SKILL.md body</text>
+    <text x="450" y="330" text-anchor="middle" font-size="11" fill="#374151" font-family="'SF Mono', Menlo, Consolas, monospace">steps and rules</text>
+    <text x="450" y="352" text-anchor="middle" font-size="10" font-style="italic" fill="#6B7280">loaded when the skill fires</text>
+  </g>
+
+  <!-- Layer 3: scripts -->
+  <g>
+    <rect x="362" y="388" width="176" height="110" rx="10" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-width="1.5"/>
+    <text x="450" y="434" text-anchor="middle" font-size="13" font-weight="600" fill="#059669">scripts/</text>
+    <text x="450" y="452" text-anchor="middle" font-size="11" fill="#374151" font-family="'SF Mono', Menlo, Consolas, monospace">code that runs</text>
+    <text x="450" y="474" text-anchor="middle" font-size="10" font-style="italic" fill="#6B7280">only the output is read</text>
+  </g>
+
+  <!-- Layer 4: references -->
+  <g>
+    <rect x="362" y="510" width="176" height="110" rx="10" fill="#B45309" fill-opacity="0.08" stroke="#B45309" stroke-width="1.5"/>
+    <text x="450" y="556" text-anchor="middle" font-size="13" font-weight="600" fill="#B45309">references/</text>
+    <text x="450" y="574" text-anchor="middle" font-size="11" fill="#374151" font-family="'SF Mono', Menlo, Consolas, monospace">long docs, tables</text>
+    <text x="450" y="596" text-anchor="middle" font-size="10" font-style="italic" fill="#6B7280">read on demand</text>
+  </g>
+
+  <!-- Callout 1 (left) -->
+  <g>
+    <circle cx="262" cy="172" r="15" fill="#0891B2"/>
+    <text x="262" y="177" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">1</text>
+    <line x1="277" y1="172" x2="360" y2="190" stroke="#0891B2" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <rect x="40" y="144" width="208" height="90" rx="10" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="56" y="170" font-size="13" font-weight="600" fill="#0891B2">Frontmatter</text>
+    <text x="56" y="192" font-size="11" fill="#374151">Just name and description</text>
+    <text x="56" y="210" font-size="11" fill="#374151">Always in context, tiny</text>
+  </g>
+
+  <!-- Callout 2 (right) -->
+  <g>
+    <circle cx="638" cy="294" r="15" fill="#4C51BF"/>
+    <text x="638" y="299" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">2</text>
+    <line x1="623" y1="294" x2="540" y2="312" stroke="#4C51BF" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <rect x="652" y="266" width="208" height="90" rx="10" fill="#FFFFFF" stroke="#4C51BF" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="668" y="292" font-size="13" font-weight="600" fill="#4C51BF">Body</text>
+    <text x="668" y="314" font-size="11" fill="#374151">Loaded when the skill fires</text>
+    <text x="668" y="332" font-size="11" fill="#374151">Steps, rules, output format</text>
+  </g>
+
+  <!-- Callout 3 (left) -->
+  <g>
+    <circle cx="262" cy="416" r="15" fill="#059669"/>
+    <text x="262" y="421" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">3</text>
+    <line x1="277" y1="416" x2="360" y2="434" stroke="#059669" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <rect x="40" y="388" width="208" height="90" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="56" y="414" font-size="13" font-weight="600" fill="#059669">Scripts</text>
+    <text x="56" y="436" font-size="11" fill="#374151">Run by code, never read</text>
+    <text x="56" y="454" font-size="11" fill="#374151">Only output enters context</text>
+  </g>
+
+  <!-- Callout 4 (right) -->
+  <g>
+    <circle cx="638" cy="538" r="15" fill="#B45309"/>
+    <text x="638" y="543" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">4</text>
+    <line x1="623" y1="538" x2="540" y2="556" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <rect x="652" y="510" width="208" height="90" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="668" y="536" font-size="13" font-weight="600" fill="#B45309">References</text>
+    <text x="668" y="558" font-size="11" fill="#374151">Read on demand, if needed</text>
+    <text x="668" y="576" font-size="11" fill="#374151">Big docs stay out of context</text>
+  </g>
+
+  <!-- Bottom key-insight banner -->
+  <g>
+    <rect x="60" y="660" width="780" height="72" rx="8" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1"/>
+    <text x="80" y="684" font-size="12" font-weight="600" fill="#92400E">Progressive disclosure: pay for tokens only when needed</text>
+    <text x="80" y="704" font-size="11" fill="#78350F">Only the frontmatter is always loaded. The body arrives when the skill fires,</text>
+    <text x="80" y="720" font-size="11" fill="#78350F">and scripts and references cost tokens only if the task calls for them.</text>
+  </g>
+
+  <!-- Footnote -->
+  <text x="450" y="766" text-anchor="middle" font-size="10" font-style="italic" fill="#6B7280">Note: the open Agent Skills spec uses hyphenated names (my-skill); this course uses underscores (my_skill).</text>
+</svg>

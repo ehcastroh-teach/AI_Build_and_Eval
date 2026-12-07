@@ -1,0 +1,22 @@
+# The course settings. This is the only file you edit to change how the course runs.
+
+[mode]
+# THE ONLY SWITCH. false = replay recordings (no network, no key).
+# true = call Gemini yourself (needs your own key; see the Live mode section of README.md).
+live = false
+
+[models]
+# Model IDs are pinned here and nowhere else.
+under_test = "gemini-3.1-flash-lite"
+# The judge is a different model from the one under test, on purpose.
+judge = "gemini-2.5-flash-lite"
+
+[generation]
+# Sent verbatim to the model and recorded verbatim. A setting you leave out uses the provider default.
+max_output_tokens = 1024
+
+[limits]
+# The free-tier numbers are not verified, so these defaults are conservative.
+requests_per_minute = 4
+max_calls_per_session = 60
+max_retries = 5

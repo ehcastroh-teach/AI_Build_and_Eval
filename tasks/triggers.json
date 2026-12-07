@@ -1,0 +1,111 @@
+{
+  "suite": "ames_market_snapshot_triggers",
+  "label": "Sixteen queries: should the assistant load the snapshot skill? 8 should, 8 should not (6 of those are near-misses).",
+  "method": "Each description is shown to the assistant as the skill's description. Each query is sent alone, several times. A run counts as TRIGGERED when the assistant calls load_skill for ames_market_snapshot. Recall = share of should-trigger queries that triggered. Precision = share of triggered runs that should have. Near-misses share words with the skill (Ames, sales, neighborhood, median) but ask for something it does not do.",
+  "pass_bars": {
+    "recall": 0.9,
+    "precision": 0.9
+  },
+  "descriptions": [
+    {
+      "id": "D2",
+      "label": "vague",
+      "text": "Use when the user needs market numbers."
+    },
+    {
+      "id": "D3",
+      "label": "specific",
+      "text": "Use when asked for a neighborhood snapshot, sales volume by year, sale-condition breakdown or year-over-year comparison from the GodZillow Ames 2006-2010 sales file, computed by script."
+    }
+  ],
+  "queries": [
+    {
+      "id": "Q01",
+      "should_trigger": true,
+      "text": "Give me the North Ames market snapshot from data/ames.csv."
+    },
+    {
+      "id": "Q02",
+      "should_trigger": true,
+      "text": "How many homes sold in Somerset each year 2006-2010, and how many were new-construction Partial sales?"
+    },
+    {
+      "id": "Q03",
+      "should_trigger": true,
+      "text": "Reggie, prep the Monday neighborhood numbers for College Creek."
+    },
+    {
+      "id": "Q04",
+      "should_trigger": true,
+      "text": "Did sales in Ames fall in 2010 compared with 2009? Use the sales file."
+    },
+    {
+      "id": "Q05",
+      "should_trigger": true,
+      "text": "What share of Old Town sales were arm's-length (Normal) sales?"
+    },
+    {
+      "id": "Q06",
+      "should_trigger": true,
+      "text": "Median year built and lot size for Edwards, from the Ames CSV."
+    },
+    {
+      "id": "Q07",
+      "should_trigger": true,
+      "text": "Break down the 2008 Ames sales by sale condition."
+    },
+    {
+      "id": "Q08",
+      "should_trigger": true,
+      "text": "Which month had the most sales in Northridge Heights? Data is in data/ames.csv."
+    },
+    {
+      "id": "N01",
+      "should_trigger": false,
+      "near_miss": true,
+      "text": "Fit price on area for data/ames.csv and report the slope and R-squared."
+    },
+    {
+      "id": "N02",
+      "should_trigger": false,
+      "near_miss": true,
+      "text": "What should an 1,800 sq ft, quality 7 house in Ames sell for?"
+    },
+    {
+      "id": "N03",
+      "should_trigger": false,
+      "near_miss": true,
+      "text": "Write the quarterly report on GodZillow site traffic."
+    },
+    {
+      "id": "N04",
+      "should_trigger": false,
+      "near_miss": true,
+      "text": "Make a bar chart of Ames sales by neighborhood."
+    },
+    {
+      "id": "N05",
+      "should_trigger": false,
+      "near_miss": true,
+      "text": "Explain what a median is and when to prefer it to a mean."
+    },
+    {
+      "id": "N06",
+      "should_trigger": false,
+      "near_miss": true,
+      "text": "Route handoff ticket HO-10421 to an on-call agent."
+    },
+    {
+      "id": "N07",
+      "should_trigger": false,
+      "near_miss": false,
+      "text": "Rename the columns in data/ames.csv to snake_case and save a copy."
+    },
+    {
+      "id": "N08",
+      "should_trigger": false,
+      "near_miss": false,
+      "text": "Fix the failing test in tests/test_graders.py."
+    }
+  ]
+}

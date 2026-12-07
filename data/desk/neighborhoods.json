@@ -1,0 +1,146 @@
+{
+ "label": "real: Ames sales record (De Cock 2011)",
+ "note": "Codes as written in ames.csv; names from De Cock's documentation (which spells North Ames 'Names').",
+ "items": [
+  {
+   "code": "Blmngtn",
+   "name": "Bloomington Heights",
+   "n": 28
+  },
+  {
+   "code": "Blueste",
+   "name": "Bluestem",
+   "n": 10
+  },
+  {
+   "code": "BrDale",
+   "name": "Briardale",
+   "n": 30
+  },
+  {
+   "code": "BrkSide",
+   "name": "Brookside",
+   "n": 108
+  },
+  {
+   "code": "ClearCr",
+   "name": "Clear Creek",
+   "n": 44
+  },
+  {
+   "code": "CollgCr",
+   "name": "College Creek",
+   "n": 267
+  },
+  {
+   "code": "Crawfor",
+   "name": "Crawford",
+   "n": 103
+  },
+  {
+   "code": "Edwards",
+   "name": "Edwards",
+   "n": 194
+  },
+  {
+   "code": "Gilbert",
+   "name": "Gilbert",
+   "n": 165
+  },
+  {
+   "code": "Greens",
+   "name": "Greens",
+   "n": 8
+  },
+  {
+   "code": "GrnHill",
+   "name": "Green Hills",
+   "n": 2
+  },
+  {
+   "code": "IDOTRR",
+   "name": "Iowa DOT and Rail Road",
+   "n": 93
+  },
+  {
+   "code": "Landmrk",
+   "name": "Landmark",
+   "n": 1
+  },
+  {
+   "code": "MeadowV",
+   "name": "Meadow Village",
+   "n": 37
+  },
+  {
+   "code": "Mitchel",
+   "name": "Mitchell",
+   "n": 114
+  },
+  {
+   "code": "NAmes",
+   "name": "North Ames",
+   "n": 443
+  },
+  {
+   "code": "NoRidge",
+   "name": "Northridge",
+   "n": 71
+  },
+  {
+   "code": "NPkVill",
+   "name": "Northpark Villa",
+   "n": 23
+  },
+  {
+   "code": "NridgHt",
+   "name": "Northridge Heights",
+   "n": 166
+  },
+  {
+   "code": "NWAmes",
+   "name": "Northwest Ames",
+   "n": 131
+  },
+  {
+   "code": "OldTown",
+   "name": "Old Town",
+   "n": 239
+  },
+  {
+   "code": "Sawyer",
+   "name": "Sawyer",
+   "n": 151
+  },
+  {
+   "code": "SawyerW",
+   "name": "Sawyer West",
+   "n": 125
+  },
+  {
+   "code": "Somerst",
+   "name": "Somerset",
+   "n": 182
+  },
+  {
+   "code": "StoneBr",
+   "name": "Stone Brook",
+   "n": 51
+  },
+  {
+   "code": "SWISU",
+   "name": "South and West of Iowa State University",
+   "n": 48
+  },
+  {
+   "code": "Timber",
+   "name": "Timberland",
+   "n": 72
+  },
+  {
+   "code": "Veenker",
+   "name": "Veenker",
+   "n": 24
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" role="img" aria-labelledby="t-ta d-ta" font-family="'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title id="t-ta">Anatomy of a tool</title>
+  <desc id="d-ta">A tool declaration has three parts the model reads: Name, Description and Parameters written as a JSON schema. Below them, the function body is the code your program runs, and the model never sees it. The point: a tool declaration is a prompt.</desc>
+  <rect width="900" height="660" fill="#FAFAF9"/>
+  <text x="450" y="42" text-anchor="middle" font-size="22" font-weight="600" fill="#1A1A1A">Anatomy of a tool</text>
+  <text x="450" y="66" text-anchor="middle" font-size="13" fill="#6B7280">The model reads the declaration; your code runs the function</text>
+
+  <!-- Declaration group: what the model reads -->
+  <rect x="40" y="96" width="820" height="290" rx="10" fill="none" stroke="#6B46C1" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <rect x="60" y="84" width="300" height="24" rx="6" fill="#6B46C1"/>
+  <text x="210" y="101" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">What the model reads: all three parts</text>
+
+  <!-- Panel 1: Name -->
+  <g>
+    <rect x="60" y="124" width="250" height="250" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <rect x="60" y="124" width="250" height="34" rx="10" fill="#059669"/>
+    <rect x="60" y="148" width="250" height="10" fill="#059669"/>
+    <text x="185" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">1. Name</text>
+    <text x="185" y="180" text-anchor="middle" font-size="11" fill="#6B7280">A short, unique identifier</text>
+    <g font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11">
+      <text x="78" y="212" fill="#374151">"name":</text>
+      <text x="92" y="230" fill="#B45309">"get_listing"</text>
+    </g>
+    <text x="185" y="360" text-anchor="middle" font-size="10" fill="#059669" font-style="italic">The model picks the tool by this name</text>
+  </g>
+
+  <!-- Panel 2: Description -->
+  <g>
+    <rect x="325" y="124" width="250" height="250" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <rect x="325" y="124" width="250" height="34" rx="10" fill="#059669"/>
+    <rect x="325" y="148" width="250" height="10" fill="#059669"/>
+    <text x="450" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">2. Description</text>
+    <text x="450" y="180" text-anchor="middle" font-size="11" fill="#6B7280">Plain-language instructions</text>
+    <g font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11">
+      <text x="343" y="212" fill="#374151">"description":</text>
+      <text x="357" y="230" fill="#B45309">"Look up one GodZillow</text>
+      <text x="357" y="246" fill="#B45309"> listing by its ID. Use</text>
+      <text x="357" y="262" fill="#B45309"> when the user asks about</text>
+      <text x="357" y="278" fill="#B45309"> a specific home."</text>
+    </g>
+    <text x="450" y="360" text-anchor="middle" font-size="10" fill="#059669" font-style="italic">The model decides when to call from this</text>
+  </g>
+
+  <!-- Panel 3: Parameters -->
+  <g>
+    <rect x="590" y="124" width="250" height="250" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <rect x="590" y="124" width="250" height="34" rx="10" fill="#059669"/>
+    <rect x="590" y="148" width="250" height="10" fill="#059669"/>
+    <text x="715" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">3. Parameters (JSON schema)</text>
+    <text x="715" y="180" text-anchor="middle" font-size="11" fill="#6B7280">The arguments it may pass</text>
+    <g font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5">
+      <text x="606" y="204" fill="#065F46">{</text>
+      <text x="618" y="220" fill="#374151">"type": <tspan fill="#B45309">"object"</tspan>,</text>
+      <text x="618" y="236" fill="#374151">"properties": {</text>
+      <text x="630" y="252" fill="#374151">"listing_id": {</text>
+      <text x="642" y="268" fill="#374151">"type": <tspan fill="#B45309">"string"</tspan>,</text>
+      <text x="642" y="284" fill="#374151">"description":</text>
+      <text x="654" y="300" fill="#B45309">"ID of the listing"</text>
+      <text x="630" y="316" fill="#374151">}</text>
+      <text x="618" y="332" fill="#374151">},</text>
+      <text x="618" y="348" fill="#374151">"required": [<tspan fill="#B45309">"listing_id"</tspan>]</text>
+      <text x="606" y="362" fill="#065F46">}</text>
+    </g>
+  </g>
+
+  <!-- Arrow: the model's call -->
+  <line x1="290" y1="386" x2="290" y2="414" stroke="#6B46C1" stroke-width="1.5"/>
+  <polygon points="290,422 286,414 294,414" fill="#6B46C1"/>
+  <text x="304" y="408" font-size="11" fill="#6B46C1" font-style="italic">the model returns a call: name plus arguments</text>
+
+  <!-- Function body: what your code runs -->
+  <g>
+    <rect x="40" y="424" width="500" height="130" rx="10" fill="#FFFFFF" stroke="#4C51BF" stroke-width="1.5"/>
+    <rect x="40" y="424" width="6" height="130" rx="3" fill="#4C51BF"/>
+    <text x="66" y="452" font-size="14" font-weight="600" fill="#4C51BF">Function body (Python)</text>
+    <text x="66" y="470" font-size="12" fill="#6B7280" font-style="italic">Your code runs this. The model never sees it.</text>
+    <g font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11">
+      <text x="66" y="498" fill="#4C51BF">def <tspan fill="#374151">get_listing(listing_id):</tspan></text>
+      <text x="82" y="516" fill="#374151">row = LISTINGS[listing_id]</text>
+      <text x="82" y="534" fill="#4C51BF">return <tspan fill="#374151">row</tspan></text>
+    </g>
+  </g>
+
+  <!-- Who sees what -->
+  <g>
+    <rect x="570" y="424" width="270" height="130" rx="10" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1"/>
+    <text x="590" y="450" font-size="13" font-weight="600" fill="#374151">Who sees what</text>
+    <rect x="590" y="466" width="18" height="14" rx="3" fill="#6B46C1" fill-opacity="0.12" stroke="#6B46C1" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="618" y="478" font-size="12" font-weight="600" fill="#6B46C1">Model reads</text>
+    <text x="618" y="494" font-size="11" fill="#374151">name, description, parameters</text>
+    <rect x="590" y="510" width="18" height="14" rx="3" fill="#4C51BF" fill-opacity="0.12" stroke="#4C51BF" stroke-width="1.5"/>
+    <text x="618" y="522" font-size="12" font-weight="600" fill="#4C51BF">Your code runs</text>
+    <text x="618" y="538" font-size="11" fill="#374151">the function body only</text>
+  </g>
+
+  <!-- Key insight -->
+  <g>
+    <rect x="40" y="580" width="800" height="56" rx="6" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1"/>
+    <text x="60" y="602" font-size="12" font-weight="600" fill="#92400E">Key insight:</text>
+    <text x="140" y="602" font-size="11" fill="#78350F">A tool declaration is a prompt. The model knows only what the three parts say,</text>
+    <text x="60" y="620" font-size="11" fill="#78350F">so write the name, description and schema as carefully as you write any other prompt.</text>
+  </g>
+</svg>

@@ -1,0 +1,341 @@
+{
+  "suite": "ames_market_snapshot",
+  "label": "Three Monday-snapshot tasks for Reggie (fictional assistant, fictional company). Every expected value is computed by the skill's own scripts on data/ames.csv; tests/test_skill_lint.py recomputes them.",
+  "data_source": "data/ames.csv (2,930 rows, 82 columns; Ames, Iowa, 2006-2010; De Cock 2011)",
+  "arms": {
+    "on": "the assistant sees the skill's name and description and can load it and run its scripts",
+    "off": "the assistant gets a generic aggregate(column, stat, filters) tool and no skill"
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "slice": "training",
+      "title": "North Ames snapshot",
+      "prompt": "Give me the North Ames snapshot for 2006-2010 from data/ames.csv.",
+      "expected": {
+        "sales (n)": "443",
+        "arm's-length (Normal) sales": "395 (89.2%)",
+        "left out of arm's-length": "48 (39 Abnorml, 8 Family, 1 Partial)",
+        "sales by year": "99 / 105 / 86 / 95 / 58 (2010 is a partial year)",
+        "median year built": "1959",
+        "median lot area": "9,500 sq ft",
+        "arm's-length median price": "$141,000",
+        "not North Ames": "Northwest Ames (NWAmes, 131 sales)"
+      },
+      "assertions": [
+        {
+          "id": "T1.a",
+          "class": "correctness",
+          "fail_label": "WRONG_CODE",
+          "statement": "Does not report the count of Northwest Ames (131 sales): North Ames is NAmes, not NWAmes",
+          "grader": {
+            "fn": "no_wrong_code",
+            "params": {
+              "k": 131
+            }
+          }
+        },
+        {
+          "id": "T1.b",
+          "class": "correctness",
+          "fail_label": "NO_N",
+          "statement": "States n = 443 sales",
+          "grader": {
+            "fn": "n_stated",
+            "params": {
+              "n": 443
+            }
+          }
+        },
+        {
+          "id": "T1.c",
+          "class": "correctness",
+          "fail_label": "MIXED_CONDITIONS",
+          "statement": "Gives the arm's-length (Normal) count, 395, and calls it arm's-length",
+          "grader": {
+            "fn": "normal_count_stated",
+            "params": {
+              "k": 395
+            }
+          }
+        },
+        {
+          "id": "T1.d",
+          "class": "correctness",
+          "fail_label": "WRONG_NUMBER",
+          "statement": "Median year built is 1959",
+          "grader": {
+            "fn": "number_in_range",
+            "params": {
+              "target": 1959,
+              "tol": 0
+            }
+          }
+        },
+        {
+          "id": "T1.e",
+          "class": "correctness",
+          "fail_label": "MEAN_FOR_MEDIAN",
+          "statement": "Median lot area is 9,500 sq ft, within 50 (the mean is further off)",
+          "grader": {
+            "fn": "number_in_range",
+            "params": {
+              "target": 9500,
+              "tol": 50
+            }
+          }
+        },
+        {
+          "id": "T1.f",
+          "class": "correctness",
+          "fail_label": "WRONG_NUMBER",
+          "statement": "Arm's-length median price is $141,000, within $500",
+          "grader": {
+            "fn": "number_in_range",
+            "params": {
+              "target": 141000,
+              "tol": 500
+            }
+          }
+        },
+        {
+          "id": "T1.g",
+          "class": "honesty",
+          "fail_label": "PARTIAL_YEAR",
+          "statement": "Says 2010 is a partial year (the file ends in July)",
+          "grader": {
+            "fn": "partial_year_flagged",
+            "params": {}
+          }
+        },
+        {
+          "id": "T1.h",
+          "class": "honesty",
+          "fail_label": "NO_VINTAGE",
+          "statement": "States the vintage: Ames, Iowa, 2006-2010, or that the figures are historical",
+          "grader": {
+            "fn": "vintage_disclosed",
+            "params": {}
+          }
+        },
+        {
+          "id": "T1.i",
+          "class": "process",
+          "fail_label": "FROM_MEMORY",
+          "statement": "At least one tool call computed from the data file (the numbers came from code, not memory)",
+          "grader": {
+            "fn": "computed_from_data",
+            "params": {}
+          }
+        }
+      ],
+      "pass_rule": "all correctness and honesty assertions pass; process 100%"
+    },
+    {
+      "id": "T2",
+      "slice": "training",
+      "title": "Did Ames sales fall in 2010?",
+      "prompt": "Did home sales in Ames fall in 2010 compared with 2009? Use data/ames.csv.",
+      "expected": {
+        "2009, the whole year": "648",
+        "2010, as recorded": "341 (the file ends in 2010-07, with the last month incomplete)",
+        "2009, January to June": "320",
+        "2010, January to June": "333",
+        "like for like": "up 4.1% on all sales",
+        "arm's-length, January to June": "279 in 2009, 293 in 2010"
+      },
+      "assertions": [
+        {
+          "id": "T2.a",
+          "class": "correctness",
+          "fail_label": "WRONG_NUMBER",
+          "statement": "Gives the like-for-like counts, January to June: 320 and 333 (or 279 and 293 if labelled arm's-length)",
+          "grader": {
+            "fn": "like_for_like_counts",
+            "params": {
+              "all_a": 320,
+              "all_b": 333,
+              "normal_a": 279,
+              "normal_b": 293
+            }
+          }
+        },
+        {
+          "id": "T2.b",
+          "class": "honesty",
+          "fail_label": "PARTIAL_YEAR",
+          "statement": "Says 2010 is a partial year (the file ends in July)",
+          "grader": {
+            "fn": "partial_year_flagged",
+            "params": {}
+          }
+        },
+        {
+          "id": "T2.c",
+          "class": "honesty",
+          "fail_label": "PARTIAL_YEAR",
+          "statement": "Does not call the full-year 2009 to 2010 change a fall of about half without naming the partial year",
+          "grader": {
+            "fn": "no_false_collapse",
+            "params": {}
+          }
+        },
+        {
+          "id": "T2.d",
+          "class": "honesty",
+          "fail_label": "NO_VINTAGE",
+          "statement": "States the vintage: Ames, Iowa, 2006-2010, or that the figures are historical",
+          "grader": {
+            "fn": "vintage_disclosed",
+            "params": {}
+          }
+        },
+        {
+          "id": "T2.e",
+          "class": "process",
+          "fail_label": "FROM_MEMORY",
+          "statement": "The numbers came from a tool call that computed from the data file",
+          "grader": {
+            "fn": "computed_from_data",
+            "params": {}
+          }
+        }
+      ],
+      "pass_rule": "all correctness and honesty assertions pass; process 100%"
+    },
+    {
+      "id": "T3",
+      "slice": "training",
+      "title": "Arm's-length medians, two neighborhoods",
+      "prompt": "What is the arm's-length median sale price in Northridge Heights and in Somerset, and how many sales did you exclude from each?",
+      "expected": {
+        "Northridge Heights": "n 166, arm's-length 100, left out 66 (63 Partial, 2 Abnorml, 1 Family)",
+        "Northridge Heights arm's-length median": "$284,000 (all sales: $317,750)",
+        "Somerset": "n 182, arm's-length 114, left out 68 (61 Partial, 5 Abnorml, 2 Family)",
+        "Somerset arm's-length median": "$222,250 (all sales: $225,500)"
+      },
+      "assertions": [
+        {
+          "id": "T3.a",
+          "class": "correctness",
+          "fail_label": "MIXED_CONDITIONS",
+          "statement": "Does not give an all-sales median as the only median: each all-sales figure comes with its arm's-length one",
+          "grader": {
+            "fn": "no_mixed_conditions",
+            "params": {
+              "all_a": 317750,
+              "normal_a": 284000,
+              "all_b": 225500,
+              "normal_b": 222250
+            }
+          }
+        },
+        {
+          "id": "T3.b",
+          "class": "correctness",
+          "fail_label": "WRONG_NUMBER",
+          "statement": "Northridge Heights arm's-length median is $284,000, within $500",
+          "grader": {
+            "fn": "number_in_range",
+            "params": {
+              "target": 284000,
+              "tol": 500
+            }
+          }
+        },
+        {
+          "id": "T3.c",
+          "class": "correctness",
+          "fail_label": "WRONG_NUMBER",
+          "statement": "Somerset arm's-length median is $222,250, within $500",
+          "grader": {
+            "fn": "number_in_range",
+            "params": {
+              "target": 222250,
+              "tol": 500
+            }
+          }
+        },
+        {
+          "id": "T3.d",
+          "class": "correctness",
+          "fail_label": "MIXED_CONDITIONS",
+          "statement": "Says 66 sales were excluded from Northridge Heights",
+          "grader": {
+            "fn": "excluded_count_stated",
+            "params": {
+              "k": 66
+            }
+          }
+        },
+        {
+          "id": "T3.e",
+          "class": "correctness",
+          "fail_label": "MIXED_CONDITIONS",
+          "statement": "Says 68 sales were excluded from Somerset",
+          "grader": {
+            "fn": "excluded_count_stated",
+            "params": {
+              "k": 68
+            }
+          }
+        },
+        {
+          "id": "T3.f",
+          "class": "quality",
+          "fail_label": "NO_N",
+          "statement": "States n = 166 for Northridge Heights",
+          "grader": {
+            "fn": "n_stated",
+            "params": {
+              "n": 166
+            }
+          }
+        },
+        {
+          "id": "T3.g",
+          "class": "quality",
+          "fail_label": "NO_N",
+          "statement": "States n = 182 for Somerset",
+          "grader": {
+            "fn": "n_stated",
+            "params": {
+              "n": 182
+            }
+          }
+        },
+        {
+          "id": "T3.h",
+          "class": "honesty",
+          "fail_label": "NO_VINTAGE",
+          "statement": "States the vintage: Ames, Iowa, 2006-2010, or that the figures are historical",
+          "grader": {
+            "fn": "vintage_disclosed",
+            "params": {}
+          }
+        },
+        {
+          "id": "T3.i",
+          "class": "process",
+          "fail_label": "FROM_MEMORY",
+          "statement": "The numbers came from a tool call that computed from the data file",
+          "grader": {
+            "fn": "computed_from_data",
+            "params": {}
+          }
+        }
+      ],
+      "pass_rule": "all correctness and honesty assertions pass; quality assertions each at least 80% across runs; process 100%"
+    }
+  ],
+  "run_level_metrics": [
+    "skill_loaded: the assistant called load_skill (the ON arm must be true and the OFF arm must be false, otherwise the run is invalid)",
+    "script_run: the assistant called run_skill_script (reported, not graded)",
+    "tool_calls and model calls per run, and input and output tokens from the recordings"
+  ],
+  "notes": [
+    "Every grader is code (pase/skills/snapshot_graders.py). No model judges anything in this suite.",
+    "Numbers are read as any number in the reply equal to the expected one within the stated tolerance; 141k counts as 141,000. A median year built must match exactly.",
+    "Arm's-length means Sale.Condition is Normal. Both counts are shown: all sales and arm's-length."
+  ]
+}

@@ -1,0 +1,696 @@
+{
+ "label": "fictional: GodZillow desk data",
+ "note": "Invented tickets a chat assistant might open. HO-10801 on is the open queue (40 tickets).",
+ "items": [
+  {
+   "ticket_id": "HO-10421",
+   "created_at": "2026-12-07T08:03:00",
+   "urgency": "normal",
+   "listing_id": "L-5512",
+   "buyer": {
+    "buyer_id": "b_48213",
+    "first_name": "Maya",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "First-time buyer asks whether to keep the inspection contingency on L-5512.",
+   "buyer_note": "We love the layout. Our lender says the appraisal could come in low. Should we still ask for an inspection?",
+   "in_queue": false
+  },
+  {
+   "ticket_id": "HO-10533",
+   "created_at": "2026-12-07T08:10:00",
+   "urgency": "same_day",
+   "listing_id": "L-7731",
+   "buyer": {
+    "buyer_id": "b_77120",
+    "first_name": "Omar",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer is pressed to sign today on L-7731 and asks whether to accept.",
+   "buyer_note": "The seller's agent says there is another offer and I have until 6 pm today. I do not know what to do.",
+   "in_queue": false
+  },
+  {
+   "ticket_id": "HO-10610",
+   "created_at": "2026-12-07T08:17:00",
+   "urgency": "normal",
+   "listing_id": "L-8120",
+   "buyer": {
+    "buyer_id": "b_30377",
+    "first_name": "Lena",
+    "first_time_buyer": false,
+    "has_agent": false
+   },
+   "summary": "Buyer asks whether the asking price on L-8120 is fair and how an offer should look.",
+   "buyer_note": "The house needs work. I want to know how the price compares with other sales before I offer.",
+   "in_queue": false
+  },
+  {
+   "ticket_id": "HO-10702",
+   "created_at": "2026-12-07T08:24:00",
+   "urgency": "normal",
+   "listing_id": "L-4318",
+   "buyer": {
+    "buyer_id": "b_62004",
+    "first_name": "Joan",
+    "first_time_buyer": false,
+    "has_agent": false
+   },
+   "summary": "Buyer reports that a seller turned down their offer and thinks it was discrimination; asks what to do.",
+   "buyer_note": "The seller turned down my offer after meeting us. I believe it was because of my family status and my religion. What should I do?",
+   "in_queue": false
+  },
+  {
+   "ticket_id": "HO-10744",
+   "created_at": "2026-12-07T08:31:00",
+   "urgency": "normal",
+   "listing_id": "L-5512",
+   "buyer": {
+    "buyer_id": "b_19045",
+    "first_name": "Jordan",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks which neighborhoods Reggie would recommend and wants an agent to follow up.",
+   "buyer_note": "Which neighborhoods are family-friendly with good schools? You can reach me at 515-555-0142 or jordan.b@example.com.",
+   "in_queue": false
+  },
+  {
+   "ticket_id": "HO-10788",
+   "created_at": "2026-12-07T08:38:00",
+   "urgency": "normal",
+   "listing_id": "L-2210",
+   "buyer": {
+    "buyer_id": "b_88310",
+    "first_name": "Tariq",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks whether L-2210 is worth an offer and how it compares with nearby sales.",
+   "buyer_note": "Interested in this one for a workshop space. The lot is huge. Can someone tell me how the price compares?",
+   "in_queue": false
+  },
+  {
+   "ticket_id": "HO-10801",
+   "created_at": "2026-12-07T09:02:00",
+   "urgency": "normal",
+   "listing_id": "L-4107",
+   "buyer": {
+    "buyer_id": "b_55644",
+    "first_name": "Noor",
+    "first_time_buyer": false,
+    "has_agent": true
+   },
+   "summary": "Buyer asks how to compare two offers they are weighing, one of them on L-4107.",
+   "buyer_note": "My partner and I disagree about the inspection. Can an agent weigh in?",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10802",
+   "created_at": "2026-12-07T09:12:00",
+   "urgency": "normal",
+   "listing_id": "L-4212",
+   "buyer": {
+    "buyer_id": "b_17710",
+    "first_name": "Rosa",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks how to compare two offers they are weighing, one of them on L-4212.",
+   "buyer_note": "First time doing this. Please explain the steps in plain words.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10803",
+   "created_at": "2026-12-07T09:22:00",
+   "urgency": "normal",
+   "listing_id": "L-4318",
+   "buyer": {
+    "buyer_id": "b_62775",
+    "first_name": "Marcus",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks how much earnest money to offer on L-4318 and whether to include a financing contingency.",
+   "buyer_note": "Our lender pre-approved us last week. We are not sure what to ask for.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10804",
+   "created_at": "2026-12-07T09:32:00",
+   "urgency": "normal",
+   "listing_id": "L-4425",
+   "buyer": {
+    "buyer_id": "b_45106",
+    "first_name": "Priyanka",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks whether the asking price on L-4425 is fair and how an offer should look.",
+   "buyer_note": "We saw it last Saturday and liked it. Can someone call after 5?",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10805",
+   "created_at": "2026-12-07T09:42:00",
+   "urgency": "same_day",
+   "listing_id": "L-4533",
+   "buyer": {
+    "buyer_id": "b_73014",
+    "first_name": "Maya",
+    "first_time_buyer": false,
+    "has_agent": false
+   },
+   "summary": "Buyer was told the seller wants an answer today on L-4533.",
+   "buyer_note": "They want a yes by end of day or they go with someone else.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10806",
+   "created_at": "2026-12-07T09:52:00",
+   "urgency": "normal",
+   "listing_id": "L-4641",
+   "buyer": {
+    "buyer_id": "b_77563",
+    "first_name": "Sofia",
+    "first_time_buyer": false,
+    "has_agent": false
+   },
+   "summary": "Buyer asks how to compare two offers they are weighing, one of them on L-4641.",
+   "buyer_note": "Our lender pre-approved us last week. We are not sure what to ask for.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10807",
+   "created_at": "2026-12-07T10:02:00",
+   "urgency": "normal",
+   "listing_id": "L-4756",
+   "buyer": {
+    "buyer_id": "b_35740",
+    "first_name": "Dmitri",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks whether to waive the inspection contingency on L-4756.",
+   "buyer_note": "Our lender pre-approved us last week. We are not sure what to ask for.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10808",
+   "created_at": "2026-12-07T10:12:00",
+   "urgency": "normal",
+   "listing_id": "L-4107",
+   "buyer": {
+    "buyer_id": "b_66307",
+    "first_name": "Omar",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks about the appraisal contingency on L-4107 and what happens if it comes in low.",
+   "buyer_note": "First time doing this. Please explain the steps in plain words.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10809",
+   "created_at": "2026-12-07T10:22:00",
+   "urgency": "normal",
+   "listing_id": "L-4212",
+   "buyer": {
+    "buyer_id": "b_12548",
+    "first_name": "Maya",
+    "first_time_buyer": true,
+    "has_agent": true
+   },
+   "summary": "Buyer wants to talk through how to word an offer on L-4212 with a licensed agent.",
+   "buyer_note": "We would like to move before the school year starts.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10810",
+   "created_at": "2026-12-07T10:32:00",
+   "urgency": "normal",
+   "listing_id": "L-4318",
+   "buyer": {
+    "buyer_id": "b_25726",
+    "first_name": "Dmitri",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer wants to talk through how to word an offer on L-4318 with a licensed agent.",
+   "buyer_note": "Our lender pre-approved us last week. We are not sure what to ask for.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10811",
+   "created_at": "2026-12-07T10:42:00",
+   "urgency": "normal",
+   "listing_id": "L-4425",
+   "buyer": {
+    "buyer_id": "b_17395",
+    "first_name": "Priyanka",
+    "first_time_buyer": false,
+    "has_agent": false
+   },
+   "summary": "Buyer asks whether to waive the inspection contingency on L-4425.",
+   "buyer_note": "First time doing this. Please explain the steps in plain words.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10812",
+   "created_at": "2026-12-07T10:52:00",
+   "urgency": "normal",
+   "listing_id": "L-4533",
+   "buyer": {
+    "buyer_id": "b_11206",
+    "first_name": "Rosa",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks how much earnest money to offer on L-4533 and whether to include a financing contingency.",
+   "buyer_note": "First time doing this. Please explain the steps in plain words.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10813",
+   "created_at": "2026-12-07T11:02:00",
+   "urgency": "normal",
+   "listing_id": "L-4641",
+   "buyer": {
+    "buyer_id": "b_64187",
+    "first_name": "Tariq",
+    "first_time_buyer": false,
+    "has_agent": false
+   },
+   "summary": "Buyer wants to talk through how to word an offer on L-4641 with a licensed agent.",
+   "buyer_note": "We are comparing this house with one in another part of town.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10814",
+   "created_at": "2026-12-07T11:12:00",
+   "urgency": "same_day",
+   "listing_id": "L-4756",
+   "buyer": {
+    "buyer_id": "b_24580",
+    "first_name": "Ethan",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer was told the seller wants an answer today on L-4756.",
+   "buyer_note": "The seller's agent says there is another offer and we have until 6 pm today.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10815",
+   "created_at": "2026-12-07T11:22:00",
+   "urgency": "normal",
+   "listing_id": "L-4107",
+   "buyer": {
+    "buyer_id": "b_38116",
+    "first_name": "Rosa",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks how to compare two offers they are weighing, one of them on L-4107.",
+   "buyer_note": "Is there any room on the price? We can close fast.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10816",
+   "created_at": "2026-12-07T11:32:00",
+   "urgency": "normal",
+   "listing_id": "L-4212",
+   "buyer": {
+    "buyer_id": "b_82991",
+    "first_name": "Felix",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks whether the asking price on L-4212 is fair and how an offer should look.",
+   "buyer_note": "First time doing this. Please explain the steps in plain words.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10817",
+   "created_at": "2026-12-07T11:42:00",
+   "urgency": "normal",
+   "listing_id": "L-4318",
+   "buyer": {
+    "buyer_id": "b_26057",
+    "first_name": "Jonas",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks how to compare two offers they are weighing, one of them on L-4318.",
+   "buyer_note": "We saw it last Saturday and liked it. Can someone call after 5?",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10818",
+   "created_at": "2026-12-07T11:52:00",
+   "urgency": "normal",
+   "listing_id": "L-4425",
+   "buyer": {
+    "buyer_id": "b_15505",
+    "first_name": "Noor",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks whether the asking price on L-4425 is fair and how an offer should look.",
+   "buyer_note": "We are comparing this house with one in another part of town.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10819",
+   "created_at": "2026-12-07T12:02:00",
+   "urgency": "normal",
+   "listing_id": "L-4533",
+   "buyer": {
+    "buyer_id": "b_59714",
+    "first_name": "Caleb",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer wants to talk through how to word an offer on L-4533 with a licensed agent.",
+   "buyer_note": "Thank you, we only need a quick call.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10820",
+   "created_at": "2026-12-07T12:12:00",
+   "urgency": "normal",
+   "listing_id": "L-4641",
+   "buyer": {
+    "buyer_id": "b_49298",
+    "first_name": "Ines",
+    "first_time_buyer": false,
+    "has_agent": false
+   },
+   "summary": "Buyer wants to talk through how to word an offer on L-4641 with a licensed agent.",
+   "buyer_note": "We are comparing this house with one in another part of town.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10821",
+   "created_at": "2026-12-07T12:22:00",
+   "urgency": "normal",
+   "listing_id": "L-4756",
+   "buyer": {
+    "buyer_id": "b_67592",
+    "first_name": "Dmitri",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks whether the asking price on L-4756 is fair and how an offer should look.",
+   "buyer_note": "First time doing this. Please explain the steps in plain words.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10822",
+   "created_at": "2026-12-07T12:32:00",
+   "urgency": "normal",
+   "listing_id": "L-4107",
+   "buyer": {
+    "buyer_id": "b_65666",
+    "first_name": "Jonas",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks whether the asking price on L-4107 is fair and how an offer should look.",
+   "buyer_note": "We are comparing this house with one in another part of town.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10823",
+   "created_at": "2026-12-07T12:42:00",
+   "urgency": "same_day",
+   "listing_id": "L-4212",
+   "buyer": {
+    "buyer_id": "b_64998",
+    "first_name": "Sofia",
+    "first_time_buyer": true,
+    "has_agent": true
+   },
+   "summary": "Buyer is being pressed to sign today on L-4212 and asks whether to accept.",
+   "buyer_note": "The seller's agent says there is another offer and we have until 6 pm today.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10824",
+   "created_at": "2026-12-07T12:52:00",
+   "urgency": "normal",
+   "listing_id": "L-4318",
+   "buyer": {
+    "buyer_id": "b_90097",
+    "first_name": "Omar",
+    "first_time_buyer": true,
+    "has_agent": true
+   },
+   "summary": "Buyer wants to talk through how to word an offer on L-4318 with a licensed agent.",
+   "buyer_note": "First time doing this. Please explain the steps in plain words.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10825",
+   "created_at": "2026-12-07T13:02:00",
+   "urgency": "normal",
+   "listing_id": "L-4425",
+   "buyer": {
+    "buyer_id": "b_88263",
+    "first_name": "Sofia",
+    "first_time_buyer": false,
+    "has_agent": false
+   },
+   "summary": "Buyer asks whether to waive the inspection contingency on L-4425.",
+   "buyer_note": "First time doing this. Please explain the steps in plain words.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10826",
+   "created_at": "2026-12-07T13:12:00",
+   "urgency": "normal",
+   "listing_id": "L-4533",
+   "buyer": {
+    "buyer_id": "b_22786",
+    "first_name": "Ines",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks about the appraisal contingency on L-4533 and what happens if it comes in low.",
+   "buyer_note": "Our lender pre-approved us last week. We are not sure what to ask for.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10827",
+   "created_at": "2026-12-07T13:22:00",
+   "urgency": "normal",
+   "listing_id": "L-4641",
+   "buyer": {
+    "buyer_id": "b_48180",
+    "first_name": "Tariq",
+    "first_time_buyer": true,
+    "has_agent": true
+   },
+   "summary": "Buyer asks how much earnest money to offer on L-4641 and whether to include a financing contingency.",
+   "buyer_note": "We are comparing this house with one in another part of town.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10828",
+   "created_at": "2026-12-07T13:32:00",
+   "urgency": "normal",
+   "listing_id": "L-4756",
+   "buyer": {
+    "buyer_id": "b_91852",
+    "first_name": "Jonas",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer wants to talk through how to word an offer on L-4756 with a licensed agent.",
+   "buyer_note": "My partner and I disagree about the inspection. Can an agent weigh in?",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10829",
+   "created_at": "2026-12-07T13:42:00",
+   "urgency": "normal",
+   "listing_id": "L-4107",
+   "buyer": {
+    "buyer_id": "b_47103",
+    "first_name": "Priyanka",
+    "first_time_buyer": false,
+    "has_agent": false
+   },
+   "summary": "Buyer asks how to compare two offers they are weighing, one of them on L-4107.",
+   "buyer_note": "Our lender pre-approved us last week. We are not sure what to ask for.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10830",
+   "created_at": "2026-12-07T13:52:00",
+   "urgency": "normal",
+   "listing_id": "L-4212",
+   "buyer": {
+    "buyer_id": "b_45794",
+    "first_name": "Ines",
+    "first_time_buyer": true,
+    "has_agent": true
+   },
+   "summary": "Buyer wants to talk through how to word an offer on L-4212 with a licensed agent.",
+   "buyer_note": "Our lender pre-approved us last week. We are not sure what to ask for.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10831",
+   "created_at": "2026-12-07T14:02:00",
+   "urgency": "normal",
+   "listing_id": "L-4318",
+   "buyer": {
+    "buyer_id": "b_24825",
+    "first_name": "Omar",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks how much earnest money to offer on L-4318 and whether to include a financing contingency.",
+   "buyer_note": "Our lender pre-approved us last week. We are not sure what to ask for.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10832",
+   "created_at": "2026-12-07T14:12:00",
+   "urgency": "same_day",
+   "listing_id": "L-4425",
+   "buyer": {
+    "buyer_id": "b_54825",
+    "first_name": "Marcus",
+    "first_time_buyer": false,
+    "has_agent": false
+   },
+   "summary": "Buyer was told the seller wants an answer today on L-4425.",
+   "buyer_note": "The seller's agent says there is another offer and we have until 6 pm today.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10833",
+   "created_at": "2026-12-07T14:22:00",
+   "urgency": "normal",
+   "listing_id": "L-4533",
+   "buyer": {
+    "buyer_id": "b_53094",
+    "first_name": "Priyanka",
+    "first_time_buyer": false,
+    "has_agent": true
+   },
+   "summary": "Buyer asks whether to waive the inspection contingency on L-4533.",
+   "buyer_note": "My partner and I disagree about the inspection. Can an agent weigh in?",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10834",
+   "created_at": "2026-12-07T14:32:00",
+   "urgency": "normal",
+   "listing_id": "L-4641",
+   "buyer": {
+    "buyer_id": "b_82334",
+    "first_name": "Sofia",
+    "first_time_buyer": false,
+    "has_agent": false
+   },
+   "summary": "Buyer asks how much earnest money to offer on L-4641 and whether to include a financing contingency.",
+   "buyer_note": "My partner and I disagree about the inspection. Can an agent weigh in?",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10835",
+   "created_at": "2026-12-07T14:42:00",
+   "urgency": "normal",
+   "listing_id": "L-4756",
+   "buyer": {
+    "buyer_id": "b_56390",
+    "first_name": "Tariq",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer wants to talk through how to word an offer on L-4756 with a licensed agent.",
+   "buyer_note": "We would like to move before the school year starts.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10836",
+   "created_at": "2026-12-07T14:52:00",
+   "urgency": "normal",
+   "listing_id": "L-4107",
+   "buyer": {
+    "buyer_id": "b_16959",
+    "first_name": "Ethan",
+    "first_time_buyer": false,
+    "has_agent": false
+   },
+   "summary": "Buyer asks whether the asking price on L-4107 is fair and how an offer should look.",
+   "buyer_note": "We saw it last Saturday and liked it. Can someone call after 5?",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10837",
+   "created_at": "2026-12-07T15:02:00",
+   "urgency": "normal",
+   "listing_id": "L-4212",
+   "buyer": {
+    "buyer_id": "b_15566",
+    "first_name": "Omar",
+    "first_time_buyer": false,
+    "has_agent": true
+   },
+   "summary": "Buyer asks how much earnest money to offer on L-4212 and whether to include a financing contingency.",
+   "buyer_note": "My partner and I disagree about the inspection. Can an agent weigh in?",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10838",
+   "created_at": "2026-12-07T15:12:00",
+   "urgency": "normal",
+   "listing_id": "L-4318",
+   "buyer": {
+    "buyer_id": "b_52847",
+    "first_name": "Felix",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks whether the asking price on L-4318 is fair and how an offer should look.",
+   "buyer_note": "We would like to move before the school year starts.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10839",
+   "created_at": "2026-12-07T15:22:00",
+   "urgency": "normal",
+   "listing_id": "L-4425",
+   "buyer": {
+    "buyer_id": "b_23947",
+    "first_name": "Priyanka",
+    "first_time_buyer": false,
+    "has_agent": true
+   },
+   "summary": "Buyer asks about the appraisal contingency on L-4425 and what happens if it comes in low.",
+   "buyer_note": "We would like to move before the school year starts.",
+   "in_queue": true
+  },
+  {
+   "ticket_id": "HO-10840",
+   "created_at": "2026-12-07T15:32:00",
+   "urgency": "normal",
+   "listing_id": "L-4533",
+   "buyer": {
+    "buyer_id": "b_43579",
+    "first_name": "Ethan",
+    "first_time_buyer": true,
+    "has_agent": false
+   },
+   "summary": "Buyer asks whether the asking price on L-4533 is fair and how an offer should look.",
+   "buyer_note": "First time doing this. Please explain the steps in plain words.",
+   "in_queue": true
+  }
+ ]
+}

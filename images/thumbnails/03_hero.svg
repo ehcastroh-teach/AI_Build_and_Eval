@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="t03 d03" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif">
+  <title id="t03">Agents: a tool loop you can read</title>
+  <desc id="d03">Cover banner for notebook 03. Dark gradient banner with the title Agents, a tool loop you can read. On the right, four nodes, Model, Tool call, Run tool and History, joined by clockwise arrows that form a repeating loop.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6B46C1" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#6B46C1" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="480" fill="url(#bg)"/>
+  <circle cx="960" cy="250" r="280" fill="url(#glow)"/>
+
+  <g opacity="0.06" stroke="#FFFFFF" stroke-width="0.5">
+    <line x1="0" y1="60" x2="1200" y2="60"/>
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="180" x2="1200" y2="180"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="0" y1="360" x2="1200" y2="360"/>
+    <line x1="0" y1="420" x2="1200" y2="420"/>
+  </g>
+
+  <!-- Left column -->
+  <g>
+    <text x="80" y="140" font-size="16" font-weight="500" fill="#F59E0B" letter-spacing="4">A TEACHING REPOSITORY</text>
+    <text x="80" y="210" font-size="64" font-weight="700" fill="#FFFFFF"><tspan fill="url(#accent)">Agents:</tspan> a tool loop</text>
+    <text x="80" y="278" font-size="64" font-weight="700" fill="#FFFFFF">you can read</text>
+    <text x="80" y="326" font-size="22" fill="#CBD5E1">Reggie calls tools; you read every step</text>
+
+    <g font-size="12" font-weight="600">
+      <rect x="80" y="360" width="90" height="26" rx="13" fill="#6B46C1" fill-opacity="0.25" stroke="#6B46C1"/>
+      <text x="125" y="378" text-anchor="middle" fill="#C4B5FD">Gemini</text>
+
+      <rect x="180" y="360" width="100" height="26" rx="13" fill="#059669" fill-opacity="0.25" stroke="#059669"/>
+      <text x="230" y="378" text-anchor="middle" fill="#6EE7B7">GodZillow</text>
+
+      <rect x="290" y="360" width="120" height="26" rx="13" fill="#0369A1" fill-opacity="0.25" stroke="#0369A1"/>
+      <text x="350" y="378" text-anchor="middle" fill="#7DD3FC">Offline replay</text>
+
+      <rect x="420" y="360" width="90" height="26" rx="13" fill="#F59E0B" fill-opacity="0.25" stroke="#F59E0B"/>
+      <text x="465" y="378" text-anchor="middle" fill="#FCD34D">Agents</text>
+    </g>
+
+    <text x="80" y="430" font-size="13" fill="#94A3B8" font-style="italic">Notebook 03 | tool declarations, the loop, guards</text>
+  </g>
+
+  <!-- Right column motif: loop arrows -->
+  <g transform="translate(800, 100)">
+    <g fill="none" stroke="#F59E0B" stroke-width="2" marker-end="url(#ah)">
+      <path d="M224.3 73.4 A100 100 0 0 1 252.7 112.5"/>
+      <path d="M252.7 187.5 A100 100 0 0 1 224.3 226.6"/>
+      <path d="M95.7 226.6 A100 100 0 0 1 67.3 187.5"/>
+      <path d="M67.3 112.5 A100 100 0 0 1 95.7 73.4"/>
+    </g>
+
+    <g font-size="13" font-weight="700" text-anchor="middle">
+      <rect x="110" y="33" width="100" height="34" rx="17" fill="#4C1D95" stroke="#C4B5FD" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="160" y="55" fill="#EDE9FE">Model</text>
+
+      <rect x="210" y="133" width="100" height="34" rx="17" fill="#1E293B" stroke="#818CF8" stroke-width="1.5"/>
+      <text x="260" y="155" fill="#C7D2FE">Tool call</text>
+
+      <rect x="110" y="233" width="100" height="34" rx="17" fill="#064E3B" stroke="#34D399" stroke-width="1.5"/>
+      <text x="160" y="255" fill="#D1FAE5">Run tool</text>
+
+      <rect x="10" y="133" width="100" height="34" rx="17" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/>
+      <text x="60" y="155" fill="#FEF3C7">History</text>
+    </g>
+
+    <text x="160" y="155" text-anchor="middle" font-size="14" fill="#F59E0B" font-style="italic">repeat</text>
+    <text x="160" y="304" text-anchor="middle" font-size="13" fill="#94A3B8" font-style="italic">ask, call, run, record, repeat</text>
+  </g>
+
+  <!-- Footer badge and house-colour rule -->
+  <g>
+    <rect x="80" y="446" width="330" height="20" rx="10" fill="#003262" stroke="#F59E0B" stroke-width="1"/>
+    <text x="245" y="460" text-anchor="middle" font-size="11" font-weight="600" fill="#F59E0B">ehcastroh-teach | prompts, agents, skills, evals</text>
+  </g>
+  <rect x="0" y="472" width="1200" height="8" fill="#003262"/>
+</svg>

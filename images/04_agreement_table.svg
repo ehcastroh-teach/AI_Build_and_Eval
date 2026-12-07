@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 780" role="img" aria-labelledby="t-ag d-ag" font-family="'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title id="t-ag">Two labelers, one table</title>
+  <desc id="d-ag">The same items go to Labeler A and Labeler B, who each give pass or fail. Their labels merge into a two by two table with cells a for both pass, b for A only passes, c for B only passes and d for both fail. Cells a and d are agreements. Arrows lead from the table to percent agreement, which is a plus d over a plus b plus c plus d, and to kappa, agreement beyond chance.</desc>
+  <rect width="900" height="780" fill="#FAFAF9"/>
+  <text x="450" y="42" text-anchor="middle" font-size="22" font-weight="600" fill="#1A1A1A">Two labelers, one table</text>
+  <text x="450" y="66" text-anchor="middle" font-size="13" fill="#6B7280">Same items, a pass or fail label from each person, merged item by item</text>
+
+  <!-- Items -->
+  <g>
+    <rect x="325" y="92" width="250" height="52" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+    <rect x="325" y="92" width="6" height="52" rx="3" fill="#B45309"/>
+    <text x="350" y="116" font-size="14" font-weight="600" fill="#B45309">Same items</text>
+    <text x="350" y="134" font-size="12" fill="#374151">one set of Reggie answers</text>
+  </g>
+
+  <!-- Items to labelers -->
+  <g stroke="#B45309" stroke-width="1.5" fill="none">
+    <polyline points="450,144 450,163 200,163 200,174"/>
+    <polyline points="450,163 700,163 700,174"/>
+  </g>
+  <polygon points="200,182 196,174 204,174" fill="#B45309"/>
+  <polygon points="700,182 696,174 704,174" fill="#B45309"/>
+
+  <!-- Labeler A -->
+  <g>
+    <rect x="70" y="182" width="260" height="80" rx="10" fill="#FFFFFF" stroke="#2D3748" stroke-width="1.5"/>
+    <rect x="70" y="182" width="6" height="80" rx="3" fill="#2D3748"/>
+    <text x="96" y="210" font-size="14" font-weight="600" fill="#2D3748">Labeler A</text>
+    <text x="96" y="232" font-size="13" fill="#374151">pass or fail for each item</text>
+    <text x="96" y="250" font-size="12" fill="#6B7280" font-style="italic">one label per item</text>
+  </g>
+
+  <!-- Labeler B -->
+  <g>
+    <rect x="570" y="182" width="260" height="80" rx="10" fill="#FFFFFF" stroke="#2D3748" stroke-width="1.5"/>
+    <rect x="570" y="182" width="6" height="80" rx="3" fill="#2D3748"/>
+    <text x="596" y="210" font-size="14" font-weight="600" fill="#2D3748">Labeler B</text>
+    <text x="596" y="232" font-size="13" fill="#374151">pass or fail for each item</text>
+    <text x="596" y="250" font-size="12" fill="#6B7280" font-style="italic">one label per item</text>
+  </g>
+
+  <!-- Labelers to table -->
+  <g stroke="#2D3748" stroke-width="1.5" fill="none">
+    <polyline points="200,262 200,277 330,277 330,284"/>
+    <polyline points="700,262 700,277 570,277 570,284"/>
+  </g>
+  <polygon points="330,292 326,284 334,284" fill="#2D3748"/>
+  <polygon points="570,292 566,284 574,284" fill="#2D3748"/>
+  <text x="450" y="281" text-anchor="middle" font-size="11" fill="#6B7280" font-style="italic">merge by item</text>
+
+  <!-- 2x2 table -->
+  <g>
+    <rect x="200" y="292" width="500" height="250" rx="10" fill="#FFFFFF" stroke="#4C51BF" stroke-width="1.5"/>
+    <rect x="200" y="292" width="6" height="250" rx="3" fill="#4C51BF"/>
+    <text x="224" y="318" font-size="14" font-weight="600" fill="#4C51BF">Table of the same items</text>
+
+    <g font-size="12" font-weight="600" fill="#374151">
+      <text x="437" y="350" text-anchor="middle">B passes</text>
+      <text x="607" y="350" text-anchor="middle">B fails</text>
+      <text x="340" y="404" text-anchor="end">A passes</text>
+      <text x="340" y="484" text-anchor="end">A fails</text>
+    </g>
+
+    <!-- a: both pass -->
+    <rect x="354" y="360" width="166" height="76" rx="6" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-width="1"/>
+    <text x="437" y="392" text-anchor="middle" font-size="22" font-weight="600" fill="#059669">a</text>
+    <text x="437" y="412" text-anchor="middle" font-size="12" font-weight="600" fill="#374151">both pass</text>
+    <text x="437" y="427" text-anchor="middle" font-size="10" fill="#059669" font-style="italic">agree</text>
+
+    <!-- b: A only -->
+    <rect x="524" y="360" width="166" height="76" rx="6" fill="#B45309" fill-opacity="0.08" stroke="#B45309" stroke-width="1"/>
+    <text x="607" y="392" text-anchor="middle" font-size="22" font-weight="600" fill="#B45309">b</text>
+    <text x="607" y="412" text-anchor="middle" font-size="12" font-weight="600" fill="#374151">A only passes</text>
+    <text x="607" y="427" text-anchor="middle" font-size="10" fill="#B45309" font-style="italic">disagree</text>
+
+    <!-- c: B only -->
+    <rect x="354" y="440" width="166" height="76" rx="6" fill="#B45309" fill-opacity="0.08" stroke="#B45309" stroke-width="1"/>
+    <text x="437" y="472" text-anchor="middle" font-size="22" font-weight="600" fill="#B45309">c</text>
+    <text x="437" y="492" text-anchor="middle" font-size="12" font-weight="600" fill="#374151">B only passes</text>
+    <text x="437" y="507" text-anchor="middle" font-size="10" fill="#B45309" font-style="italic">disagree</text>
+
+    <!-- d: both fail -->
+    <rect x="524" y="440" width="166" height="76" rx="6" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-width="1"/>
+    <text x="607" y="472" text-anchor="middle" font-size="22" font-weight="600" fill="#059669">d</text>
+    <text x="607" y="492" text-anchor="middle" font-size="12" font-weight="600" fill="#374151">both fail</text>
+    <text x="607" y="507" text-anchor="middle" font-size="10" fill="#059669" font-style="italic">agree</text>
+  </g>
+
+  <!-- Table to results -->
+  <g stroke="#4C51BF" stroke-width="1.5">
+    <line x1="320" y1="542" x2="262" y2="576"/>
+    <line x1="580" y1="542" x2="638" y2="576"/>
+  </g>
+  <polygon points="254,581 264,579.5 260,572.5" fill="#4C51BF"/>
+  <polygon points="646,581 636,579.5 640,572.5" fill="#4C51BF"/>
+
+  <!-- Percent agreement -->
+  <g>
+    <rect x="70" y="584" width="320" height="84" rx="10" fill="#FFFFFF" stroke="#4C51BF" stroke-width="1.5"/>
+    <rect x="70" y="584" width="6" height="84" rx="3" fill="#4C51BF"/>
+    <text x="94" y="610" font-size="14" font-weight="600" fill="#4C51BF">Percent agreement</text>
+    <text x="94" y="632" font-size="12" fill="#374151" font-family="'SF Mono', Menlo, Consolas, monospace">(a + d) / (a + b + c + d)</text>
+    <text x="94" y="654" font-size="11" fill="#6B7280" font-style="italic">share of items with the same label</text>
+  </g>
+
+  <!-- Kappa -->
+  <g>
+    <rect x="450" y="584" width="380" height="84" rx="10" fill="#FFFFFF" stroke="#4C51BF" stroke-width="1.5"/>
+    <rect x="450" y="584" width="6" height="84" rx="3" fill="#4C51BF"/>
+    <text x="474" y="610" font-size="14" font-weight="600" fill="#4C51BF">kappa (agreement beyond chance)</text>
+    <text x="474" y="632" font-size="12" fill="#374151" font-family="'SF Mono', Menlo, Consolas, monospace">(p_o - p_e) / (1 - p_e)</text>
+    <text x="474" y="654" font-size="11" fill="#6B7280" font-style="italic">p_o = percent agreement, p_e = chance agreement</text>
+  </g>
+
+  <!-- Key insight -->
+  <g>
+    <rect x="80" y="692" width="740" height="64" rx="8" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1"/>
+    <text x="100" y="716" font-size="12" font-weight="600" fill="#92400E">Why two numbers</text>
+    <text x="100" y="736" font-size="11" fill="#78350F">Percent agreement counts matches, but two labelers who guess will still match some of the time.</text>
+    <text x="100" y="750" font-size="11" fill="#78350F">Kappa subtracts that chance matching, so report it next to percent agreement.</text>
+  </g>
+</svg>

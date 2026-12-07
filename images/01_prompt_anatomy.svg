@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 820" role="img" aria-labelledby="t-pa d-pa" font-family="'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title id="t-pa">Anatomy of a prompt</title>
+  <desc id="d-pa">A prompt drawn as four stacked parts, top to bottom: Role, Data, Task and Output contract. The Data part is fenced off with listing tags so it stays apart from the instructions. Numbered callouts say that data is not instructions and that you should ask for a format your code can parse.</desc>
+  <rect width="900" height="820" fill="#FAFAF9"/>
+
+  <!-- Title -->
+  <rect x="40" y="28" width="6" height="34" fill="#F59E0B"/>
+  <text x="58" y="46" font-size="22" font-weight="600" fill="#1A1A1A">Anatomy of a prompt</text>
+  <text x="58" y="66" font-size="13" fill="#6B7280">Four parts, in order: the shape of every call Reggie gets</text>
+
+  <!-- Outer frame -->
+  <rect x="20" y="90" width="860" height="700" rx="14" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <rect x="360" y="78" width="180" height="24" rx="6" fill="#1A1A1A"/>
+  <text x="450" y="95" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">Four stacked parts</text>
+
+  <!-- Dashed connectors (drawn first so badges sit on top) -->
+  <g stroke-width="1.5" stroke-dasharray="4,3" fill="none">
+    <line x1="255" y1="150" x2="308" y2="180" stroke="#2D3748"/>
+    <line x1="645" y1="290" x2="592" y2="320" stroke="#B45309"/>
+    <line x1="255" y1="430" x2="308" y2="460" stroke="#4C51BF"/>
+    <line x1="645" y1="570" x2="592" y2="600" stroke="#059669"/>
+  </g>
+
+  <!-- Central stack -->
+  <g>
+    <rect x="310" y="130" width="280" height="120" rx="12" fill="#2D3748" fill-opacity="0.08" stroke="#2D3748" stroke-width="1.5"/>
+    <text x="328" y="156" font-size="13" font-weight="600" fill="#2D3748">Role</text>
+    <g font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#374151">
+      <text x="328" y="188">You are Reggie, the assistant</text>
+      <text x="328" y="206">for GodZillow home shoppers.</text>
+    </g>
+  </g>
+  <g>
+    <rect x="310" y="270" width="280" height="120" rx="12" fill="#B45309" fill-opacity="0.08" stroke="#B45309" stroke-width="1.5"/>
+    <text x="328" y="296" font-size="13" font-weight="600" fill="#B45309">Data (fenced off)</text>
+    <g font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#374151">
+      <text x="328" y="326" fill="#B45309">&lt;listing&gt;</text>
+      <text x="328" y="344">  Cozy 3 bed ranch near campus.</text>
+      <text x="328" y="362" fill="#B45309">&lt;/listing&gt;</text>
+    </g>
+  </g>
+  <g>
+    <rect x="310" y="410" width="280" height="120" rx="12" fill="#4C51BF" fill-opacity="0.08" stroke="#4C51BF" stroke-width="1.5"/>
+    <text x="328" y="436" font-size="13" font-weight="600" fill="#4C51BF">Task</text>
+    <g font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#374151">
+      <text x="328" y="468">Extract the asking price and</text>
+      <text x="328" y="486">the number of bedrooms from</text>
+      <text x="328" y="504">the listing above.</text>
+    </g>
+  </g>
+  <g>
+    <rect x="310" y="550" width="280" height="120" rx="12" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-width="1.5"/>
+    <text x="328" y="576" font-size="13" font-weight="600" fill="#059669">Output contract</text>
+    <g font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#374151">
+      <text x="328" y="608">Reply with JSON only, no prose:</text>
+      <text x="328" y="628">{"price": int, "bedrooms": int}</text>
+    </g>
+  </g>
+
+  <!-- Callout 1 (left, Role) -->
+  <g>
+    <rect x="30" y="130" width="210" height="96" rx="10" fill="#FFFFFF" stroke="#2D3748" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="46" y="156" font-size="13" font-weight="600" fill="#2D3748">Role</text>
+    <text x="46" y="178" font-size="11" fill="#374151">- Who Reggie is, who asks</text>
+    <text x="46" y="196" font-size="11" fill="#374151">- Keep it to a line or two</text>
+    <circle cx="240" cy="150" r="15" fill="#2D3748"/>
+    <text x="240" y="155" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">1</text>
+  </g>
+
+  <!-- Callout 2 (right, Data) -->
+  <g>
+    <rect x="660" y="270" width="210" height="96" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="684" y="296" font-size="13" font-weight="600" fill="#B45309">Data, kept apart</text>
+    <text x="684" y="318" font-size="11" fill="#374151">- Data is not instructions</text>
+    <text x="684" y="336" font-size="11" fill="#374151">- Fence it with delimiters</text>
+    <circle cx="660" cy="290" r="15" fill="#B45309"/>
+    <text x="660" y="295" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">2</text>
+  </g>
+
+  <!-- Callout 3 (left, Task) -->
+  <g>
+    <rect x="30" y="410" width="210" height="96" rx="10" fill="#FFFFFF" stroke="#4C51BF" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="46" y="436" font-size="13" font-weight="600" fill="#4C51BF">Task</text>
+    <text x="46" y="458" font-size="11" fill="#374151">- One clear job per prompt</text>
+    <text x="46" y="476" font-size="11" fill="#374151">- Start with an action verb</text>
+    <circle cx="240" cy="430" r="15" fill="#4C51BF"/>
+    <text x="240" y="435" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">3</text>
+  </g>
+
+  <!-- Callout 4 (right, Output contract) -->
+  <g>
+    <rect x="660" y="550" width="210" height="110" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="684" y="576" font-size="13" font-weight="600" fill="#059669">Output contract</text>
+    <text x="684" y="598" font-size="11" fill="#374151">- Ask for a format code</text>
+    <text x="694" y="613" font-size="11" fill="#374151">can parse</text>
+    <text x="684" y="633" font-size="11" fill="#374151">- Name the exact keys</text>
+    <circle cx="660" cy="570" r="15" fill="#059669"/>
+    <text x="660" y="575" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">4</text>
+  </g>
+
+  <!-- Bottom key-insight banner -->
+  <g>
+    <rect x="60" y="700" width="780" height="66" rx="8" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1"/>
+    <text x="80" y="724" font-size="12" font-weight="600" fill="#92400E">Why the parts stay separate</text>
+    <text x="80" y="744" font-size="11" fill="#78350F">To the model a prompt is one stream of text, so data inside it can read like an instruction.</text>
+    <text x="80" y="760" font-size="11" fill="#78350F">Fence the data and state the output format, and your code can check the reply without guessing.</text>
+  </g>
+</svg>

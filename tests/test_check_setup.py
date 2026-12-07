@@ -1,0 +1,178 @@
+"""The first-run smoke test: each check, the exit code, and the key never being shown."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from pase import check_setup as cs
+from pase.config import Settings
+from pase.llm import ModelTurn, make_record
+from pase.llm.replay import recording_file
+
+SECRET = "SECRET-TEST-VALUE-0123456789"
+REPLAY = Settings(False, "model-a", "model-b", {}, 4, 60, 5)
+LIVE = Settings(True, "model-a", "model-b", {}, 4, 60, 5)
+
+
+@pytest.fixture(autouse=True)
+def clean_env(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+
+
+def _manifest(root: Path) -> None:
+    (root / "recordings").mkdir(parents=True, exist_ok=True)
+    (root / "recordings" / "MANIFEST.json").write_text(json.dumps({"files": []}), encoding="utf-8")
+
+
+def _good_record(provenance="illustrative") -> dict:
+    return make_record(
+        experiment="x/y", item_id="a", trial=0, turn=0, model="m", system="s", history=[{"role": "user", "text": "q"}],
+        tools=None, settings_sent={}, model_turn=ModelTurn(text="t", provenance=provenance),
+        recorded_at="2026-12-07", sdk_version="none", api_surface="none",
+    )
+
+
+def test_python_check():
+    assert cs.check_python((3, 12, 4)).status == "ok"
+    bad = cs.check_python((3, 13, 0))
+    assert bad.status == "fail" and "3.13.0" in bad.message and "uv run" in bad.fix
+
+
+def test_package_check():
+    assert cs.check_package("numpy", "numpy").status == "ok"
+    missing = cs.check_package("not-a-package", "pase_no_such_module")
+    assert missing.status == "fail" and "uv sync" in missing.fix
+
+
+def test_ames_missing_is_reported_clearly_not_a_crash(tmp_path):
+    result = cs.check_ames(tmp_path)
+    assert result.status == "fail" and "missing" in result.message and result.fix.startswith("Fix:")
+
+
+def test_ames_ok_wrong_and_crlf(tmp_path, monkeypatch):
+    data = tmp_path / "data"
+    data.mkdir()
+    content = b"a,b\n1,2\n3,4\n"
+    (data / "ames.csv").write_bytes(content)
+    import hashlib
+    monkeypatch.setattr(cs, "AMES_SHA256", hashlib.sha256(content).hexdigest())
+    monkeypatch.setattr(cs, "AMES_ROWS", 2)
+    assert cs.check_ames(tmp_path).status == "ok"
+    (data / "ames.csv").write_bytes(content.replace(b"\n", b"\r\n"))
+    crlf = cs.check_ames(tmp_path)
+    assert crlf.status == "warn" and "line endings" in crlf.message
+    (data / "ames.csv").write_bytes(b"a,b\n1,2\n")
+    assert cs.check_ames(tmp_path).status == "fail"
+
+
+def test_recordings_missing_manifest_is_tolerated_with_a_plain_sentence(tmp_path):
+    result = cs.check_recordings(tmp_path)
+    assert result.status == "warn" and "not there yet" in result.message
+
+
+def test_recordings_valid_and_invalid(tmp_path):
+    _manifest(tmp_path)
+    file = recording_file("x/y", tmp_path / "recordings")
+    file.parent.mkdir(parents=True)
+    file.write_text(json.dumps(_good_record()) + "\n", encoding="utf-8")
+    ok = cs.check_recordings(tmp_path)
+    assert ok.status == "ok" and "1 records" in ok.message
+    broken = _good_record()
+    del broken["provenance"]
+    file.write_text(json.dumps(broken) + "\n", encoding="utf-8")
+    assert cs.check_recordings(tmp_path).status == "fail"
+
+
+def test_recordings_unreadable_manifest(tmp_path):
+    (tmp_path / "recordings").mkdir()
+    (tmp_path / "recordings" / "MANIFEST.json").write_text("{nope", encoding="utf-8")
+    assert cs.check_recordings(tmp_path).status == "fail"
+
+
+def test_cache_check_creates_and_detects_a_problem(tmp_path):
+    assert cs.check_cache(tmp_path).status == "ok" and (tmp_path / "cache").is_dir()
+    assert not (tmp_path / "cache" / ".write_test").exists()
+    blocked = tmp_path / "blocked"
+    blocked.mkdir()
+    (blocked / "cache").write_text("a file where the folder should be", encoding="utf-8")
+    assert cs.check_cache(blocked).status == "fail"
+
+
+def test_path_length_warning(tmp_path):
+    assert cs.check_path_length(Path("short"), windows=True).status == "ok"
+    long_root = Path("x" * 90)
+    on_windows = cs.check_path_length(long_root, windows=True)
+    assert on_windows.status == "warn" and "90 characters" in on_windows.message and "short path" in on_windows.fix
+    assert cs.check_path_length(long_root, windows=False).status == "warn"
+
+
+def test_key_check_never_shows_the_key(monkeypatch):
+    monkeypatch.setenv("GOOGLE_API_KEY", SECRET)
+    result, found = cs.check_key(REPLAY)
+    assert found and "yes" in result.message and SECRET not in result.message + result.fix
+
+
+def test_live_without_key_fails_and_adds_the_macos_note(monkeypatch):
+    monkeypatch.setattr(cs, "check_genai", lambda: cs.CheckResult("ok", "google-genai (stubbed)"))
+    results = cs.run_checks(Path("."), LIVE)
+    messages = [r.message for r in results]
+    assert any("no API key was found" in m for m in messages)
+    assert any("start_mac.command" in m for m in messages)
+
+
+def test_replay_without_key_has_no_macos_note_and_is_fine():
+    messages = [r.message for r in cs.run_checks(Path("."), REPLAY)]
+    assert not any("start_mac.command" in m for m in messages)
+    assert any("API key detected: no" in m for m in messages)
+
+
+def _patch_main(monkeypatch, tmp_path, settings):
+    monkeypatch.setattr(cs, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(cs, "load_settings", lambda: settings)
+
+
+def test_main_exit_codes_and_plain_output(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("GEMINI_API_KEY", SECRET)
+    _patch_main(monkeypatch, tmp_path, REPLAY)
+    assert cs.main([]) == 1  # no data/ames.csv in the temp folder: a hard failure
+    out = capsys.readouterr().out
+    assert "FAIL" in out and "Fix:" in out and "data/ames.csv is missing" in out
+    assert SECRET not in out
+    assert out.isascii()
+    # now make the hard checks pass
+    data = tmp_path / "data"
+    data.mkdir()
+    body = b"a\n1\n"
+    (data / "ames.csv").write_bytes(body)
+    import hashlib
+    monkeypatch.setattr(cs, "AMES_SHA256", hashlib.sha256(body).hexdigest())
+    monkeypatch.setattr(cs, "AMES_ROWS", 1)
+    assert cs.main([]) == 0
+    out = capsys.readouterr().out
+    assert "all hard checks passed" in out and SECRET not in out
+
+
+def test_ping_is_skipped_in_replay_mode_and_never_calls_the_model(tmp_path, monkeypatch, capsys):
+    def explode(settings):
+        raise AssertionError("ping must not run in replay mode")
+
+    monkeypatch.setattr(cs, "run_ping", explode)
+    _patch_main(monkeypatch, tmp_path, REPLAY)
+    cs.main(["--ping"])
+    assert "The ping was skipped" in capsys.readouterr().out
+
+
+def test_ping_is_skipped_in_live_mode_without_a_key(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(cs, "run_ping", lambda s: (_ for _ in ()).throw(AssertionError("no key, no ping")))
+    monkeypatch.setattr(cs, "check_genai", lambda: cs.CheckResult("ok", "stub"))
+    _patch_main(monkeypatch, tmp_path, LIVE)
+    assert cs.main(["--ping"]) == 1
+    assert "The ping was skipped" in capsys.readouterr().out
+
+
+def test_real_repo_run_never_crashes(capsys):
+    """Whatever state the repo is in, the smoke test prints lines and returns 0 or 1."""
+    assert cs.main([]) in (0, 1)
+    assert "Python" in capsys.readouterr().out

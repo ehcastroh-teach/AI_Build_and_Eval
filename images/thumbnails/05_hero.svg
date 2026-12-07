@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="t05h d05h" font-family="'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title id="t05h">Skills as folders - hero banner</title>
+  <desc id="d05h">Dark blue banner for notebook 05. A folder with a SKILL.md page sticking out of it, with scripts and references tags on the folder front.</desc>
+  <defs>
+    <linearGradient id="bg05" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#003262"/>
+    </linearGradient>
+    <radialGradient id="glow05" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F59E0B" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amber05" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FCD34D"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="480" fill="url(#bg05)"/>
+  <circle cx="900" cy="240" r="400" fill="url(#glow05)"/>
+
+  <!-- Left column -->
+  <text x="70" y="86" font-size="13" font-weight="600" letter-spacing="3" fill="#F59E0B">A TEACHING REPOSITORY</text>
+  <text x="70" y="172" font-size="64" font-weight="700" fill="#FFFFFF">Skills as</text>
+  <text x="70" y="246" font-size="64" font-weight="700" fill="url(#amber05)">folders</text>
+  <text x="70" y="296" font-size="22" fill="#CBD5E1">Load only what the task needs</text>
+
+  <g font-size="13" fill="#E2E8F0">
+    <rect x="70" y="328" width="87" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.25"/>
+    <text x="84" y="347">SKILL.md</text>
+    <rect x="169" y="328" width="87" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.25"/>
+    <text x="183" y="347">scripts/</text>
+    <rect x="268" y="328" width="191" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.25"/>
+    <text x="282" y="347">progressive disclosure</text>
+  </g>
+
+  <!-- Bottom-left badge -->
+  <rect x="70" y="414" width="372" height="30" rx="6" fill="#000000" fill-opacity="0.3" stroke="#F59E0B" stroke-opacity="0.5"/>
+  <text x="86" y="434" font-size="13" fill="#F59E0B">ehcastroh-teach | Prompts, Agents, Skills, Evals</text>
+
+  <!-- Right column motif: folder with a SKILL.md page -->
+  <g>
+    <!-- folder back panel and tab -->
+    <rect x="760" y="196" width="120" height="36" rx="8" fill="#F59E0B" fill-opacity="0.6"/>
+    <rect x="760" y="214" width="300" height="186" rx="14" fill="#F59E0B" fill-opacity="0.6"/>
+    <!-- SKILL.md page -->
+    <rect x="790" y="120" width="210" height="220" rx="8" fill="#FFFFFF"/>
+    <text x="808" y="148" font-size="14" font-weight="700" fill="#003262" font-family="'SF Mono', Menlo, Consolas, monospace">SKILL.md</text>
+    <rect x="808" y="162" width="90" height="7" rx="3" fill="#0891B2"/>
+    <rect x="808" y="176" width="150" height="7" rx="3" fill="#0891B2"/>
+    <rect x="808" y="196" width="170" height="6" rx="3" fill="#CBD5E1"/>
+    <rect x="808" y="210" width="150" height="6" rx="3" fill="#CBD5E1"/>
+    <rect x="808" y="224" width="165" height="6" rx="3" fill="#CBD5E1"/>
+    <rect x="808" y="238" width="120" height="6" rx="3" fill="#CBD5E1"/>
+    <!-- folder front panel -->
+    <rect x="760" y="250" width="300" height="150" rx="14" fill="#F59E0B"/>
+    <text x="784" y="285" font-size="16" font-weight="700" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, monospace">my_skill/</text>
+    <rect x="784" y="322" width="110" height="30" rx="8" fill="#FFFFFF" fill-opacity="0.92"/>
+    <text x="839" y="342" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" font-family="'SF Mono', Menlo, Consolas, monospace">scripts/</text>
+    <rect x="906" y="322" width="130" height="30" rx="8" fill="#FFFFFF" fill-opacity="0.92"/>
+    <text x="971" y="342" text-anchor="middle" font-size="13" font-weight="600" fill="#B45309" font-family="'SF Mono', Menlo, Consolas, monospace">references/</text>
+  </g>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" role="img" aria-labelledby="t-wg d-wg" font-family="'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title id="t-wg">Which grader?</title>
+  <desc id="d-wg">A decision tree. First question: can code decide it exactly? If yes, use a code grader. If no, second question: is it a judgment on quality or tone? If yes, get human labels first, then calibrate an LLM judge. If no, rewrite the check. A side rule says to check the outcome, not the path, unless the path is the rule. An amber box lists two trip hazards.</desc>
+  <rect width="900" height="660" fill="#FAFAF9"/>
+
+  <text x="450" y="40" text-anchor="middle" font-size="22" font-weight="600" fill="#1A1A1A">Which grader?</text>
+  <text x="450" y="62" text-anchor="middle" font-size="13" fill="#6B7280">Ask the questions in order and stop at the first answer</text>
+
+  <!-- Question 1 -->
+  <g>
+    <rect x="320" y="100" width="300" height="84" rx="10" fill="#2D3748" fill-opacity="0.08" stroke="#2D3748" stroke-width="1.5"/>
+    <text x="470" y="128" text-anchor="middle" font-size="14" font-weight="600" fill="#2D3748">Can code decide it exactly?</text>
+    <text x="470" y="150" text-anchor="middle" font-size="11" fill="#2D3748">same input, same verdict, no opinion needed</text>
+    <text x="470" y="168" text-anchor="middle" font-size="10" fill="#6B7280" font-style="italic">e.g. exact value, valid JSON, tool was called</text>
+  </g>
+
+  <!-- Q1 yes -> code grader -->
+  <line x1="320" y1="142" x2="268" y2="142" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="260,142 268,138 268,146" fill="#9CA3AF"/>
+  <text x="290" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">yes</text>
+  <g>
+    <rect x="30" y="100" width="230" height="84" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+    <rect x="30" y="100" width="230" height="32" rx="10" fill="#059669"/>
+    <rect x="30" y="124" width="230" height="8" fill="#059669"/>
+    <text x="145" y="121" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">Code grader</text>
+    <text x="145" y="156" text-anchor="middle" font-size="12" font-weight="600" fill="#059669">Exact and repeatable</text>
+    <text x="145" y="173" text-anchor="middle" font-size="11" fill="#374151">same answer on every run</text>
+  </g>
+
+  <!-- Q1 no -> Q2 -->
+  <line x1="470" y1="184" x2="470" y2="242" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="470,250 466,242 474,242" fill="#9CA3AF"/>
+  <text x="484" y="222" font-size="11" font-weight="600" fill="#374151">no</text>
+
+  <!-- Side branch: outcome, not path -->
+  <line x1="620" y1="142" x2="657" y2="142" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="665,142 657,138 657,146" fill="#9CA3AF"/>
+  <g>
+    <rect x="665" y="100" width="210" height="138" rx="10" fill="#FFFFFF" stroke="#2D3748" stroke-width="1.5"/>
+    <rect x="665" y="100" width="210" height="32" rx="10" fill="#2D3748"/>
+    <rect x="665" y="124" width="210" height="8" fill="#2D3748"/>
+    <text x="770" y="121" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">Side rule: what to check</text>
+    <text x="770" y="160" text-anchor="middle" font-size="13" font-weight="600" fill="#2D3748">Check the outcome,</text>
+    <text x="770" y="178" text-anchor="middle" font-size="13" font-weight="600" fill="#2D3748">not the path.</text>
+    <text x="770" y="202" text-anchor="middle" font-size="11" fill="#374151">(unless the path is the rule)</text>
+    <text x="770" y="224" text-anchor="middle" font-size="10" fill="#6B7280" font-style="italic">applies to every grader here</text>
+  </g>
+
+  <!-- Question 2 -->
+  <g>
+    <rect x="320" y="250" width="300" height="84" rx="10" fill="#2D3748" fill-opacity="0.08" stroke="#2D3748" stroke-width="1.5"/>
+    <text x="470" y="278" text-anchor="middle" font-size="14" font-weight="600" fill="#2D3748">Is it a judgment on quality or tone?</text>
+    <text x="470" y="300" text-anchor="middle" font-size="11" fill="#2D3748">no exact answer; reasonable readers differ</text>
+    <text x="470" y="318" text-anchor="middle" font-size="10" fill="#6B7280" font-style="italic">e.g. is the reply friendly, clear, helpful</text>
+  </g>
+
+  <!-- Q2 yes -> human label, then LLM judge -->
+  <line x1="320" y1="292" x2="268" y2="292" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="260,292 268,288 268,296" fill="#9CA3AF"/>
+  <text x="290" y="284" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">yes</text>
+  <g>
+    <rect x="30" y="240" width="230" height="110" rx="10" fill="#FFFFFF" stroke="#6B46C1" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <rect x="30" y="240" width="230" height="32" rx="10" fill="#6B46C1"/>
+    <rect x="30" y="264" width="230" height="8" fill="#6B46C1"/>
+    <text x="145" y="261" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">Human label, then LLM judge</text>
+    <text x="46" y="298" font-size="11" fill="#374151">1. People label a sample first</text>
+    <text x="46" y="318" font-size="11" fill="#374151">2. Calibrate an LLM judge</text>
+    <text x="62" y="334" font-size="11" fill="#374151">against those labels</text>
+  </g>
+
+  <!-- Q2 no -> rewrite -->
+  <line x1="470" y1="334" x2="470" y2="412" stroke="#9CA3AF" stroke-width="1.5"/>
+  <polygon points="470,420 466,412 474,412" fill="#9CA3AF"/>
+  <text x="484" y="378" font-size="11" font-weight="600" fill="#374151">no</text>
+  <g>
+    <rect x="320" y="420" width="300" height="84" rx="10" fill="#FFFFFF" stroke="#2D3748" stroke-width="1.5"/>
+    <rect x="320" y="420" width="300" height="32" rx="10" fill="#2D3748"/>
+    <rect x="320" y="444" width="300" height="8" fill="#2D3748"/>
+    <text x="470" y="441" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">Rewrite the check</text>
+    <text x="470" y="476" text-anchor="middle" font-size="11" fill="#374151">Narrow the question until one of</text>
+    <text x="470" y="492" text-anchor="middle" font-size="11" fill="#374151">the branches above fits.</text>
+  </g>
+
+  <!-- Callout: trip hazards -->
+  <g>
+    <rect x="60" y="540" width="780" height="96" rx="8" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1"/>
+    <text x="80" y="564" font-size="12" font-weight="600" fill="#92400E">Two common trip-hazards</text>
+    <text x="80" y="584" font-size="11" fill="#78350F">Reaching for an LLM judge when code can decide it exactly: you trade an exact answer for a noisy one.</text>
+    <text x="80" y="600" font-size="11" fill="#78350F">Skipping the human labels: without them you cannot tell whether the judge is any good.</text>
+    <text x="80" y="620" font-size="10" fill="#B45309" font-style="italic">Order of preference: code grader, then human label, then a calibrated LLM judge.</text>
+  </g>
+</svg>

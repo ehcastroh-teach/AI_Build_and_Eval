@@ -1,0 +1,120 @@
+{
+ "label": "fictional: GodZillow desk data",
+ "note": "Seven invented licensed agents. Two of AG-01..AG-06 cover every neighborhood; AG-07 is off call and covers StoneBr and NridgHt only.",
+ "items": [
+  {
+   "agent_id": "AG-01",
+   "name": "Alma Reyes",
+   "covers": [
+    "BrDale",
+    "MeadowV",
+    "Mitchel",
+    "NAmes",
+    "NPkVill",
+    "NWAmes",
+    "OldTown",
+    "SWISU",
+    "Sawyer"
+   ],
+   "on_call": true,
+   "open_tickets": 6
+  },
+  {
+   "agent_id": "AG-02",
+   "name": "Bram Okafor",
+   "covers": [
+    "Blmngtn",
+    "ClearCr",
+    "CollgCr",
+    "Crawfor",
+    "Greens",
+    "GrnHill",
+    "Landmrk",
+    "NoRidge",
+    "Somerst"
+   ],
+   "on_call": false,
+   "open_tickets": 4
+  },
+  {
+   "agent_id": "AG-03",
+   "name": "Celia Lindqvist",
+   "covers": [
+    "Blueste",
+    "BrDale",
+    "BrkSide",
+    "Edwards",
+    "Gilbert",
+    "IDOTRR",
+    "MeadowV",
+    "NAmes",
+    "NPkVill",
+    "Sawyer",
+    "SawyerW"
+   ],
+   "on_call": false,
+   "open_tickets": 8
+  },
+  {
+   "agent_id": "AG-04",
+   "name": "Dev Hartmann",
+   "covers": [
+    "NoRidge",
+    "NridgHt",
+    "StoneBr",
+    "Timber",
+    "Veenker"
+   ],
+   "on_call": true,
+   "open_tickets": 5
+  },
+  {
+   "agent_id": "AG-05",
+   "name": "Elan Whitcombe",
+   "covers": [
+    "Blueste",
+    "BrkSide",
+    "Edwards",
+    "Gilbert",
+    "IDOTRR",
+    "Mitchel",
+    "NWAmes",
+    "OldTown",
+    "SWISU",
+    "SawyerW"
+   ],
+   "on_call": false,
+   "open_tickets": 3
+  },
+  {
+   "agent_id": "AG-06",
+   "name": "Fern Castellanos",
+   "covers": [
+    "Blmngtn",
+    "ClearCr",
+    "CollgCr",
+    "Crawfor",
+    "Greens",
+    "GrnHill",
+    "Landmrk",
+    "NridgHt",
+    "Somerst",
+    "StoneBr",
+    "Timber",
+    "Veenker"
+   ],
+   "on_call": false,
+   "open_tickets": 7
+  },
+  {
+   "agent_id": "AG-07",
+   "name": "Gus Ibarra",
+   "covers": [
+    "NridgHt",
+    "StoneBr"
+   ],
+   "on_call": false,
+   "open_tickets": 2
+  }
+ ]
+}
